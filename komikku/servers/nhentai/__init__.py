@@ -10,234 +10,234 @@ from komikku.utils import get_buffer_mime_type
 
 
 class Nhentai(Server):
-  id = 'nhentai'
-  name = 'NHentai'
-  lang = 'en'
-  lang_code = 'english'
-  is_nsfw_only = True
+    id = 'nhentai'
+    name = 'NHentai'
+    lang = 'en'
+    lang_code = 'english'
+    is_nsfw_only = True
 
-  has_cf = False
+    has_cf = False
 
-  web_url = 'https://nhentai.net'
-  base_url = web_url + '/api/v2'
-  galleries_url = base_url + '/galleries'
-  gallery_url = base_url + '/galleries/{0}'
-  search_url = base_url + '/search'
+    web_url = 'https://nhentai.net'
+    base_url = web_url + '/api/v2'
+    galleries_url = base_url + '/galleries'
+    gallery_url = base_url + '/galleries/{0}'
+    search_url = base_url + '/search'
 
-  image_servers = []
-  thumb_servers = []
+    image_servers = []
+    thumb_servers = []
 
-  def __init__(self):
-    r = self.session_get(f"{self.base_url}/cdn")
-    if r.status_code != 200:
-      return
+    def __init__(self):
+        r = self.session_get(f"{self.base_url}/cdn")
+        if r.status_code != 200:
+            return
 
-    try:
-      cdn = json.loads(r.text)
-    except (json.JSONDecodeError, ValueError):
-      pass
+        try:
+            cdn = json.loads(r.text)
+        except (json.JSONDecodeError, ValueError):
+            pass
 
-    self.image_servers = cdn["image_servers"]
-    self.thumb_servers = cdn["thumb_servers"]
+        self.image_servers = cdn["image_servers"]
+        self.thumb_servers = cdn["thumb_servers"]
 
-  def get_manga_data(self, initial_data):
-    """
-    Returns manga data by fetching from the nhentai API.
+    def get_manga_data(self, initial_data):
+        """
+        Returns manga data by fetching from the nhentai API.
 
-    Initial data should contain at least manga's slug (provided by search).
-    """
-    assert 'slug' in initial_data, 'Manga slug is missing in initial data'
+        Initial data should contain at least manga's slug (provided by search).
+        """
+        assert 'slug' in initial_data, 'Manga slug is missing in initial data'
 
-    r = self.session_get(self.gallery_url.format(initial_data['slug']))
-    if r.status_code != 200:
-      return None
+        r = self.session_get(self.gallery_url.format(initial_data['slug']))
+        if r.status_code != 200:
+            return None
 
-    try:
-      info = json.loads(r.text)
-    except (json.JSONDecodeError, ValueError):
-      return None
+        try:
+            info = json.loads(r.text)
+        except (json.JSONDecodeError, ValueError):
+            return None
 
-    data = initial_data.copy()
-    data.update({
-        'authors': [],
-        'scanlators': [],
-        'genres': [],
-        'status': 'complete',
-        'synopsis': None,
-        'chapters': [],
-        'server_id': self.id,
-    })
+        data = initial_data.copy()
+        data.update({
+            'authors': [],
+            'scanlators': [],
+            'genres': [],
+            'status': 'complete',
+            'synopsis': None,
+            'chapters': [],
+            'server_id': self.id,
+        })
 
-    # Title
-    title = info.get('title', {})
-    data['name'] = title.get('pretty') or (title.get(
-      'japanese') if self.lang == 'ja' else title.get('english')) or 'Unknown'
+        # Title
+        title = info.get('title', {})
+        data['name'] = title.get('pretty') or (title.get(
+            'japanese') if self.lang == 'ja' else title.get('english')) or 'Unknown'
 
-    # Scanlator
-    if len(info.get("scanlator", "")) > 0:
-      data['scanlator'].append(info.get("scanlator", ""))
+        # Scanlator
+        if len(info.get("scanlator", "")) > 0:
+            data['scanlator'].append(info.get("scanlator", ""))
 
-    for t in info.get("tags", []):
-      ty = t.get("type", "")
-      name = t.get("name", "")
+        for t in info.get("tags", []):
+            ty = t.get("type", "")
+            name = t.get("name", "")
 
-      match ty:
-        case "group" | "artist":
-          data["authors"].append(name)
-        case "tag":
-          data['genres'].append(name)
+            match ty:
+                case "group" | "artist":
+                    data["authors"].append(name)
+                case "tag":
+                    data['genres'].append(name)
 
-    data['cover'] = f"{self.thumb_servers[0]}/{info.get('cover', {}).get('path', '')}"
+        data['cover'] = f"{self.thumb_servers[0]}/{info.get('cover', {}).get('path', '')}"
 
-    chapter = {
-      'slug': str(initial_data['slug']),
-      'url': initial_data['url'],
-      'title': data['name'],
-      'scanlators': data['scanlators']
-    }
+        chapter = {
+            'slug': str(initial_data['slug']),
+            'url': initial_data['url'],
+            'title': data['name'],
+            'scanlators': data['scanlators']
+        }
 
-    # Upload date
-    upload = info.get('upload_date', None)
-    if upload:
-      chapter['date'] = datetime.fromtimestamp(upload).date()
+        # Upload date
+        upload = info.get('upload_date', None)
+        if upload:
+            chapter['date'] = datetime.fromtimestamp(upload).date()
 
-    data['chapters'].append(chapter)
+        data['chapters'].append(chapter)
 
-    return data
+        return data
 
-  def get_manga_chapter_data(self, manga_slug, manga_name, chapter_slug, chapter_url):
-    """
-    Returns manga chapter data by fetching from the nhentai API.
-    """
-    r = self.session_get(self.gallery_url.format(manga_slug))
-    if r.status_code != 200:
-      return None
+    def get_manga_chapter_data(self, manga_slug, manga_name, chapter_slug, chapter_url):
+        """
+        Returns manga chapter data by fetching from the nhentai API.
+        """
+        r = self.session_get(self.gallery_url.format(manga_slug))
+        if r.status_code != 200:
+            return None
 
-    try:
-      info = json.loads(r.text)
-    except (json.JSONDecodeError, ValueError):
-      return None
+        try:
+            info = json.loads(r.text)
+        except (json.JSONDecodeError, ValueError):
+            return None
 
-    pages = info.get("pages", [])
+        pages = info.get("pages", [])
 
-    return {
-      'pages':
-        list(map(lambda page: {
-          'slug': f"{page.get('path')}",
-          'image': f"{self.image_servers[0]}/{page.get('path')}",
-          'url': f"{self.web_url}/g/{manga_slug}/{page.get('number')}/"
-        }, pages))
-    }
+        return {
+            'pages':
+                list(map(lambda page: {
+                    'slug': f"{page.get('path')}",
+                    'image': f"{self.image_servers[0]}/{page.get('path')}",
+                    'url': f"{self.web_url}/g/{manga_slug}/{page.get('number')}/"
+                }, pages))
+        }
 
-  def get_manga_chapter_page_image(self, manga_slug, manga_name, chapter_slug, page):
-    """
-    Returns chapter page scan (image) content.
-    """
-    r = self.session_get(page['image'])
-    if r.status_code != 200:
-      return None
+    def get_manga_chapter_page_image(self, manga_slug, manga_name, chapter_slug, page):
+        """
+        Returns chapter page scan (image) content.
+        """
+        r = self.session_get(page['image'])
+        if r.status_code != 200:
+            return None
 
-    mime_type = get_buffer_mime_type(r.content)
-    if not mime_type.startswith('image'):
-      return None
+        mime_type = get_buffer_mime_type(r.content)
+        if not mime_type.startswith('image'):
+            return None
 
-    return {
-      'buffer': r.content,
-      'mime_type': mime_type,
-      'name': page['slug'].split('/')[-1],
-    }
+        return {
+            'buffer': r.content,
+            'mime_type': mime_type,
+            'name': page['slug'].split('/')[-1],
+        }
 
-  def get_manga_url(self, slug, url):
-    """
-    Returns manga absolute URL.
-    """
-    return url
+    def get_manga_url(self, slug, url):
+        """
+        Returns manga absolute URL.
+        """
+        return url
 
-  def _parse_search_results(self, data):
-    """Parse search results from API response."""
-    results = []
-    for item in data.get('result', []):
-      # This breaks the html unescape
-      # title = item.get('japanese_title' if self.lang ==
-      #                  'ja' else 'english_title', 'Unknown')
-      title = item.get('english_title', 'Unknown')
-      cover = f"{self.thumb_servers[0]}/{item.get('thumbnail')}"
-      results.append({
-          'slug': str(item.get('id')),
-          'url': f"{self.web_url}/g/{item.get('id')}",
-          'name': title,
-          'cover': cover,
-      })
-    return results
+    def _parse_search_results(self, data):
+        """Parse search results from API response."""
+        results = []
+        for item in data.get('result', []):
+            # This breaks the html unescape
+            # title = item.get('japanese_title' if self.lang ==
+            #                  'ja' else 'english_title', 'Unknown')
+            title = item.get('english_title', 'Unknown')
+            cover = f"{self.thumb_servers[0]}/{item.get('thumbnail')}"
+            results.append({
+                'slug': str(item.get('id')),
+                'url': f"{self.web_url}/g/{item.get('id')}",
+                'name': title,
+                'cover': cover,
+            })
+        return results
 
-  def get_most_populars(self):
-    """
-    Returns most popular mangas.
-    """
+    def get_most_populars(self):
+        """
+        Returns most popular mangas.
+        """
 
-    params = {
-        'query': f'language:{self.lang_code}',
-        'sort': 'popular',
-    }
-    r = self.session_get(self.search_url, params=params)
+        params = {
+            'query': f'language:{self.lang_code}',
+            'sort': 'popular',
+        }
+        r = self.session_get(self.search_url, params=params)
 
-    if r.status_code == 200:
-      try:
-        data = json.loads(r.text)
-        return self._parse_search_results(data)
-      except (json.JSONDecodeError, ValueError):
+        if r.status_code == 200:
+            try:
+                data = json.loads(r.text)
+                return self._parse_search_results(data)
+            except (json.JSONDecodeError, ValueError):
+                return None
+
         return None
 
-    return None
+    def get_latest_updates(self):
+        """
+        Returns latest released mangas.
+        """
 
-  def get_latest_updates(self):
-    """
-    Returns latest released mangas.
-    """
+        params = {
+            'query': f'language:{self.lang_code}',
+            'sort': 'date',
+        }
+        r = self.session_get(self.search_url, params=params)
 
-    params = {
-      'query': f'language:{self.lang_code}',
-      'sort': 'date',
-    }
-    r = self.session_get(self.search_url, params=params)
+        if r.status_code == 200:
+            try:
+                data = json.loads(r.text)
+                return self._parse_search_results(data)
+            except (json.JSONDecodeError, ValueError):
+                return None
 
-    if r.status_code == 200:
-      try:
-        data = json.loads(r.text)
-        return self._parse_search_results(data)
-      except (json.JSONDecodeError, ValueError):
         return None
 
-    return None
+    def search(self, term):
+        """
+        Search for manga using the nhentai API search endpoint.
+        Supports keywords, exact phrases, negation, and tag filters.
+        """
 
-  def search(self, term):
-    """
-    Search for manga using the nhentai API search endpoint.
-    Supports keywords, exact phrases, negation, and tag filters.
-    """
+        params = {
+            'query': f'{term} language:{self.lang_code}',
+        }
+        r = self.session_get(self.search_url, params=params)
 
-    params = {
-        'query': f'{term} language:{self.lang_code}',
-    }
-    r = self.session_get(self.search_url, params=params)
+        if r.status_code == 200:
+            try:
+                data = json.loads(r.text)
+                return self._parse_search_results(data)
+            except (json.JSONDecodeError, ValueError):
+                return None
 
-    if r.status_code == 200:
-      try:
-        data = json.loads(r.text)
-        return self._parse_search_results(data)
-      except (json.JSONDecodeError, ValueError):
         return None
-
-    return None
 
 
 class Nhentai_chinese(Nhentai):
-  id = 'nhentai_chinese'
-  lang = 'zh_Hans'
-  lang_code = 'chinese'
+    id = 'nhentai_chinese'
+    lang = 'zh_Hans'
+    lang_code = 'chinese'
 
 
 class Nhentai_japanese(Nhentai):
-  id = 'nhentai_japanese'
-  lang = 'ja'
-  lang_code = 'japanese'
+    id = 'nhentai_japanese'
+    lang = 'ja'
+    lang_code = 'japanese'
