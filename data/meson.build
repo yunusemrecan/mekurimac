@@ -161,7 +161,7 @@ app_resources = gnome.compile_resources(app_id,
         configuration: conf
     ),
     gresource_bundle: true,
-    dependencies: blueprints,
+    dependencies: [ blueprints, metainfo_file ],
     install: true,
     install_dir: pkgdatadir
 )
