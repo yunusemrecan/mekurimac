@@ -28,7 +28,7 @@ class Nhentai(Server):
     thumb_servers = []
 
     def __init__(self):
-        r = self.session_get(f"{self.base_url}/cdn")
+        r = self.session_get(f'{self.base_url}/cdn')
         if r.status_code != 200:
             return
 
@@ -37,8 +37,8 @@ class Nhentai(Server):
         except (json.JSONDecodeError, ValueError):
             pass
 
-        self.image_servers = cdn["image_servers"]
-        self.thumb_servers = cdn["thumb_servers"]
+        self.image_servers = cdn['image_servers']
+        self.thumb_servers = cdn['thumb_servers']
 
     def get_manga_data(self, initial_data):
         """
@@ -74,17 +74,17 @@ class Nhentai(Server):
             'japanese') if self.lang == 'ja' else title.get('english')) or 'Unknown'
 
         # Scanlator
-        if len(info.get("scanlator", "")) > 0:
-            data['scanlator'].append(info.get("scanlator", ""))
+        if len(info.get('scanlator', '')) > 0:
+            data['scanlator'].append(info.get('scanlator', ''))
 
-        for t in info.get("tags", []):
-            ty = t.get("type", "")
-            name = t.get("name", "")
+        for t in info.get('tags', []):
+            ty = t.get('type', '')
+            name = t.get('name', '')
 
             match ty:
-                case "group" | "artist":
-                    data["authors"].append(name)
-                case "tag":
+                case 'group' | 'artist':
+                    data['authors'].append(name)
+                case 'tag':
                     data['genres'].append(name)
 
         data['cover'] = f"{self.thumb_servers[0]}/{info.get('cover', {}).get('path', '')}"
@@ -118,7 +118,7 @@ class Nhentai(Server):
         except (json.JSONDecodeError, ValueError):
             return None
 
-        pages = info.get("pages", [])
+        pages = info.get('pages', [])
 
         return {
             'pages':
