@@ -33,7 +33,7 @@ i18n.merge_file(
 )
 
 # Validating the .desktop file
-desktop_file_validate = find_program('desktop-file-validate', required:false)
+desktop_file_validate = find_program('desktop-file-validate', required: false)
 if desktop_file_validate.found()
 test (
     'Validate desktop file',
@@ -69,7 +69,7 @@ configure_file(
 )
 
 # Validating schemas
-compile_schemas = find_program('glib-compile-schemas', required: false)
+compile_schemas = find_program('glib-compile-schemas')
 if compile_schemas.found()
     test('Validate schema file', compile_schemas,
         args: ['--strict', '--dry-run', meson.current_source_dir()]
@@ -104,7 +104,7 @@ metainfo_file = i18n.merge_file(
   install_dir: join_paths(datadir, 'metainfo')
 )
 
-appstreamcli = find_program('appstreamcli', required: false)
+appstreamcli = find_program('appstreamcli')
 if appstreamcli.found()
     test (
         'Validate metainfo file',
