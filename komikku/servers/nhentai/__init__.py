@@ -122,7 +122,6 @@ class Nhentai(Server):
 
         return data
 
-    @get_image_and_thumb_servers
     def get_manga_chapter_data(self, manga_slug, manga_name, chapter_slug, chapter_url):
         """
         Returns manga chapter data by fetching from the nhentai API.
@@ -141,16 +140,16 @@ class Nhentai(Server):
         return {
             'pages':
                 list(map(lambda page: {
-                    'slug': None,
-                    'image': f"{self.image_servers[0]}/{page.get('path')}",
+                    'slug': page.get('path'),
                 }, pages))
         }
 
+    @get_image_and_thumb_servers
     def get_manga_chapter_page_image(self, manga_slug, manga_name, chapter_slug, page):
         """
         Returns chapter page scan (image) content.
         """
-        r = self.session_get(page['image'])
+        r = self.session_get(f"{self.image_servers[0]}/{page.get('slug')}")
         if r.status_code != 200:
             return None
 
@@ -161,7 +160,7 @@ class Nhentai(Server):
         return {
             'buffer': r.content,
             'mime_type': mime_type,
-            'name': page['image'].split('/')[-1],
+            'name': page.get('slug').split('/')[-1],
         }
 
     def get_manga_url(self, slug, url):
