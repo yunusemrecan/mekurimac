@@ -218,6 +218,7 @@ class Nhentai(Server):
 
         params = {
             'query': f'{term} language:{self.lang_code}',
+            'sort': 'popular'
         }
         r = self.session_get(self.search_url, params=params)
 
