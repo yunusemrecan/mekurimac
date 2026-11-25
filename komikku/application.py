@@ -73,7 +73,7 @@ class Application(Adw.Application):
     def __init__(self):
         super().__init__(
             application_id=self.application_id,
-            flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE | Gio.ApplicationFlags.REPLACE | Gio.ApplicationFlags.ALLOW_REPLACEMENT
+            flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE | Gio.ApplicationFlags.ALLOW_REPLACEMENT
         )
 
         self.window = None
