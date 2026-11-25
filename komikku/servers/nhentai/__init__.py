@@ -3,10 +3,13 @@
 # Author: Liliana Prikler <liliana.prikler@gmail.com>
 
 import json
+import requests
 from datetime import datetime
+from functools import wraps
 
 from komikku.servers import Server
 from komikku.utils import get_buffer_mime_type
+from komikku.consts import USER_AGENT
 
 
 class Nhentai(Server):
@@ -16,30 +19,44 @@ class Nhentai(Server):
     lang_code = 'english'
     is_nsfw_only = True
 
-    has_cf = False
-
     web_url = 'https://nhentai.net'
     base_url = web_url + '/api/v2'
+    manga_url = web_url + '/g/{0}'
     galleries_url = base_url + '/galleries'
     gallery_url = base_url + '/galleries/{0}'
     search_url = base_url + '/search'
 
-    image_servers = []
-    thumb_servers = []
+    # default values so indexing at 0 doesn't break
+    image_servers = ['']
+    thumb_servers = ['']
 
     def __init__(self):
-        r = self.session_get(f'{self.base_url}/cdn')
-        if r.status_code != 200:
-            return
+        if self.session is None:
+            self.session = requests.Session()
+            self.session.headers.update({'User-Agent': USER_AGENT})
 
-        try:
-            cdn = json.loads(r.text)
-        except (json.JSONDecodeError, ValueError):
-            pass
+    def get_image_and_thumb_servers(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            server = args[0]
+            if server.image_servers[0] == '' or server.thumb_servers[0] == '':
+                r = server.session_get(f'{server.base_url}/cdn')
+                if r.status_code != 200:
+                    return func(*args, **kwargs)
 
-        self.image_servers = cdn['image_servers']
-        self.thumb_servers = cdn['thumb_servers']
+                try:
+                    cdn = json.loads(r.text)
+                except (json.JSONDecodeError, ValueError):
+                    return func(*args, **kwargs)
 
+                server.image_servers = cdn['image_servers']
+                server.thumb_servers = cdn['thumb_servers']
+
+            return func(*args, **kwargs)
+
+        return wrapper
+
+    @get_image_and_thumb_servers
     def get_manga_data(self, initial_data):
         """
         Returns manga data by fetching from the nhentai API.
@@ -75,7 +92,7 @@ class Nhentai(Server):
 
         # Scanlator
         if len(info.get('scanlator', '')) > 0:
-            data['scanlator'].append(info.get('scanlator', ''))
+            data['scanlator'].append(info.get('scanlators', ''))
 
         for t in info.get('tags', []):
             ty = t.get('type', '')
@@ -105,6 +122,7 @@ class Nhentai(Server):
 
         return data
 
+    @get_image_and_thumb_servers
     def get_manga_chapter_data(self, manga_slug, manga_name, chapter_slug, chapter_url):
         """
         Returns manga chapter data by fetching from the nhentai API.
@@ -123,9 +141,8 @@ class Nhentai(Server):
         return {
             'pages':
                 list(map(lambda page: {
-                    'slug': f"{page.get('path')}",
+                    'slug': None,
                     'image': f"{self.image_servers[0]}/{page.get('path')}",
-                    'url': f"{self.web_url}/g/{manga_slug}/{page.get('number')}/"
                 }, pages))
         }
 
@@ -144,15 +161,16 @@ class Nhentai(Server):
         return {
             'buffer': r.content,
             'mime_type': mime_type,
-            'name': page['slug'].split('/')[-1],
+            'name': page['image'].split('/')[-1],
         }
 
     def get_manga_url(self, slug, url):
         """
         Returns manga absolute URL.
         """
-        return url
+        return self.manga_url.format(slug)
 
+    @get_image_and_thumb_servers
     def _parse_search_results(self, data):
         """Parse search results from API response."""
         results = []
