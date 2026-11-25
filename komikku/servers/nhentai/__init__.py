@@ -92,7 +92,7 @@ class Nhentai(Server):
 
         # Scanlator
         if len(info.get('scanlator', '')) > 0:
-            data['scanlator'].append(info.get('scanlators', ''))
+            data['scanlators'].append(info.get('scanlator', ''))
 
         for t in info.get('tags', []):
             ty = t.get('type', '')
