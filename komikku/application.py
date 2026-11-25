@@ -763,6 +763,8 @@ available in your region/language."""))
 
     def restart(self, message):
         def confirm_callback():
+            self.activity_indicator.set_visible(True)
+
             try:
                 Gio.Subprocess.new(['flatpak-spawn', '/app/bin/komikku', '--gapplication-replace'], Gio.SubprocessFlags.NONE)
             except GLib.Error:
