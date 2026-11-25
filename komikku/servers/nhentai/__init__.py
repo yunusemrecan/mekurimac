@@ -149,7 +149,11 @@ class Nhentai(Server):
         """
         Returns chapter page scan (image) content.
         """
-        r = self.session_get(f"{self.image_servers[0]}/{page.get('slug')}")
+        for server in self.image_servers:
+            try:
+                r = self.session_get(f"{server}/{page.get('slug')}")
+            except ConnectionError:
+                pass
         if r.status_code != 200:
             return None
 
