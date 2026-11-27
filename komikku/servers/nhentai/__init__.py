@@ -1,15 +1,38 @@
-# SPDX-FileCopyrightText: 2020-2024 Liliana Prikler
+# SPDX-FileCopyrightText: 2020-2026 Liliana Prikler
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Author: Liliana Prikler <liliana.prikler@gmail.com>
 
-import json
-import requests
 from datetime import datetime
 from functools import wraps
+import json
+import random
 
+from komikku.consts import USER_AGENT
 from komikku.servers import Server
 from komikku.utils import get_buffer_mime_type
-from komikku.consts import USER_AGENT
+from komikku.utils import retry_session
+
+
+def get_image_and_thumb_servers(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        server = args[0]
+        if len(server.image_servers) == 0 or len(server.thumb_servers) == 0:
+            r = server.session_get(f'{server.base_url}/cdn')
+            if r.status_code != 200:
+                return func(*args, **kwargs)
+
+            try:
+                cdn = json.loads(r.text)
+            except (json.JSONDecodeError, ValueError):
+                return func(*args, **kwargs)
+
+            server.image_servers = cdn['image_servers']
+            server.thumb_servers = cdn['thumb_servers']
+
+        return func(*args, **kwargs)
+
+    return wrapper
 
 
 class Nhentai(Server):
@@ -21,40 +44,20 @@ class Nhentai(Server):
 
     web_url = 'https://nhentai.net'
     base_url = web_url + '/api/v2'
-    manga_url = web_url + '/g/{0}'
     galleries_url = base_url + '/galleries'
     gallery_url = base_url + '/galleries/{0}'
     search_url = base_url + '/search'
+    manga_url = web_url + '/g/{0}'
 
-    # default values so indexing at 0 doesn't break
-    image_servers = ['']
-    thumb_servers = ['']
+    # Default values so indexing at 0 doesn't break
+    image_servers = []
+    thumb_servers = []
 
     def __init__(self):
         if self.session is None:
-            self.session = requests.Session()
+            # Session with custom retry strategy to not spam on 429, server will ban if no backoff
+            self.session = retry_session(retries=1, backoff_factor=10, status_forcelist=[500, 502, 503, 504])
             self.session.headers.update({'User-Agent': USER_AGENT})
-
-    def get_image_and_thumb_servers(func):
-        @wraps(func)
-        def wrapper(*args, **kwargs):
-            server = args[0]
-            if server.image_servers[0] == '' or server.thumb_servers[0] == '':
-                r = server.session_get(f'{server.base_url}/cdn')
-                if r.status_code != 200:
-                    return func(*args, **kwargs)
-
-                try:
-                    cdn = json.loads(r.text)
-                except (json.JSONDecodeError, ValueError):
-                    return func(*args, **kwargs)
-
-                server.image_servers = cdn['image_servers']
-                server.thumb_servers = cdn['thumb_servers']
-
-            return func(*args, **kwargs)
-
-        return wrapper
 
     @get_image_and_thumb_servers
     def get_manga_data(self, initial_data):
@@ -87,16 +90,16 @@ class Nhentai(Server):
 
         # Title
         title = info.get('title', {})
-        data['name'] = title.get('pretty') or (title.get(
-            'japanese') if self.lang == 'ja' else title.get('english')) or 'Unknown'
+        data['name'] = title.get('pretty') or (title.get('japanese') if self.lang == 'ja' else title.get('english')) or 'Unknown'
+        data['cover'] = f'{random.choice(self.thumb_servers) if self.thumb_servers else ""}/{info.get("cover", {}).get("path", "")}'
 
-        # Scanlator
-        if len(info.get('scanlator', '')) > 0:
-            data['scanlators'].append(info.get('scanlator', ''))
+        # Details
+        if scanlator := info.get('scanlator'):
+            data['scanlators'].append(scanlator)
 
         for t in info.get('tags', []):
-            ty = t.get('type', '')
-            name = t.get('name', '')
+            ty = t.get('type')
+            name = t.get('name')
 
             match ty:
                 case 'group' | 'artist':
@@ -104,18 +107,15 @@ class Nhentai(Server):
                 case 'tag':
                     data['genres'].append(name)
 
-        data['cover'] = f"{self.thumb_servers[0]}/{info.get('cover', {}).get('path', '')}"
-
+        # Chapters
         chapter = {
             'slug': str(initial_data['slug']),
-            'url': initial_data['url'],
             'title': data['name'],
-            'scanlators': data['scanlators']
+            'scanlators': data['scanlators'],
         }
 
         # Upload date
-        upload = info.get('upload_date', None)
-        if upload:
+        if upload := info.get('upload_date'):
             chapter['date'] = datetime.fromtimestamp(upload).date()
 
         data['chapters'].append(chapter)
@@ -135,26 +135,27 @@ class Nhentai(Server):
         except (json.JSONDecodeError, ValueError):
             return None
 
-        pages = info.get('pages', [])
+        if pages := info.get('pages'):
+            return {
+                'pages': list(map(lambda page: {'slug': page['path']}, pages))
+            }
 
-        return {
-            'pages':
-                list(map(lambda page: {
-                    'slug': page.get('path'),
-                }, pages))
-        }
+        return None
 
     @get_image_and_thumb_servers
     def get_manga_chapter_page_image(self, manga_slug, manga_name, chapter_slug, page):
         """
         Returns chapter page scan (image) content.
         """
-        for server in self.image_servers:
+        r = None
+        for server in random.sample(self.image_servers, len(self.image_servers)):
             try:
-                r = self.session_get(f"{server}/{page.get('slug')}")
+                r = self.session_get(f"{server}/{page['slug']}")
             except ConnectionError:
-                pass
-        if r.status_code != 200:
+                continue
+            if r.status_code == 200:
+                break
+        if r is None or r.status_code != 200:
             return None
 
         mime_type = get_buffer_mime_type(r.content)
@@ -164,7 +165,7 @@ class Nhentai(Server):
         return {
             'buffer': r.content,
             'mime_type': mime_type,
-            'name': page.get('slug').split('/')[-1],
+            'name': page['slug'].split('/')[-1],
         }
 
     def get_manga_url(self, slug, url):
@@ -182,13 +183,13 @@ class Nhentai(Server):
             # title = item.get('japanese_title' if self.lang ==
             #                  'ja' else 'english_title', 'Unknown')
             title = item.get('english_title', 'Unknown')
-            cover = f"{self.thumb_servers[0]}/{item.get('thumbnail')}"
+            cover = f'{random.choice(self.thumb_servers) if self.thumb_servers else ""}/{item.get("thumbnail")}'
             results.append({
-                'slug': str(item.get('id')),
-                'url': f"{self.web_url}/g/{item.get('id')}",
+                'slug': str(item['id']),
                 'name': title,
                 'cover': cover,
             })
+
         return results
 
     def get_most_populars(self):
@@ -201,15 +202,14 @@ class Nhentai(Server):
             'sort': 'popular',
         }
         r = self.session_get(self.search_url, params=params)
+        if r.status_code != 200:
+            return None
 
-        if r.status_code == 200:
-            try:
-                data = json.loads(r.text)
-                return self._parse_search_results(data)
-            except (json.JSONDecodeError, ValueError):
-                return None
-
-        return None
+        try:
+            data = json.loads(r.text)
+            return self._parse_search_results(data)
+        except (json.JSONDecodeError, ValueError):
+            return None
 
     def get_latest_updates(self):
         """
@@ -221,15 +221,14 @@ class Nhentai(Server):
             'sort': 'date',
         }
         r = self.session_get(self.search_url, params=params)
+        if r.status_code != 200:
+            return None
 
-        if r.status_code == 200:
-            try:
-                data = json.loads(r.text)
-                return self._parse_search_results(data)
-            except (json.JSONDecodeError, ValueError):
-                return None
-
-        return None
+        try:
+            data = json.loads(r.text)
+            return self._parse_search_results(data)
+        except (json.JSONDecodeError, ValueError):
+            return None
 
     def search(self, term):
         """
@@ -239,18 +238,17 @@ class Nhentai(Server):
 
         params = {
             'query': f'{term} language:{self.lang_code}',
-            'sort': 'popular'
+            'sort': 'popular',
         }
         r = self.session_get(self.search_url, params=params)
+        if r.status_code != 200:
+            return None
 
-        if r.status_code == 200:
-            try:
-                data = json.loads(r.text)
-                return self._parse_search_results(data)
-            except (json.JSONDecodeError, ValueError):
-                return None
-
-        return None
+        try:
+            data = json.loads(r.text)
+            return self._parse_search_results(data)
+        except (json.JSONDecodeError, ValueError):
+            return None
 
 
 class Nhentai_chinese(Nhentai):
