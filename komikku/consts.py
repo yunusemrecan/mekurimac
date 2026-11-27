@@ -273,12 +273,13 @@ CREDITS = {
 
 RELEASE_NOTES = """
 <ul>
-    <li>[Card] Fixed Pull-to-Update</li>
-    <li>[Servers] Added Niadd (DE/ES/FR/IT/pt_BR/RU)</li>
-    <li>[Servers] MangaHub (EN): Update</li>
+    <li>[Servers] Anime-Sama (FR): Update</li>
+    <li>[Servers] Asura Scans (EN): Update</li>
+    <li>[Servers] Manga Mana (FR): Disabled</li>
     <li>[Servers] MangaWorld (IT): Update</li>
-    <li>[Servers] Rawkuma (JA): Disabled</li>
-    <li>[L10n] Updated Korean and Russian translations</li>
+    <li>[Servers] NHentai (EN//JA/ZH): Update</li>
+    <li>[Servers] Phenix Scans (FR): Disabled</li>
+    <li>[L10n] Updated French, Hindi, Italian, Korean, Portuguese (Brazil), Russian and Ukrainian translations</li>
 </ul>
 <p>Happy reading.</p>
 """

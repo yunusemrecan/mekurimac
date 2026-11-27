@@ -124,6 +124,20 @@
     <url type="donation">https://febvre.info/donate.html</url>
 
     <releases>
+        <release version="51.5.0" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                    <li>[Servers] Anime-Sama (FR): Update</li>
+                    <li>[Servers] Asura Scans (EN): Update</li>
+                    <li>[Servers] Manga Mana (FR): Disabled</li>
+                    <li>[Servers] MangaWorld (IT): Update</li>
+                    <li>[Servers] NHentai (EN//JA/ZH): Update</li>
+                    <li>[Servers] Phenix Scans (FR): Disabled</li>
+                    <li>[L10n] Updated French, Hindi, Italian, Korean, Portuguese (Brazil), Russian and Ukrainian translations</li>
+                </ul>
+                <p>Happy reading.</p>
+            </description>
+        </release>
         <release version="51.4.0" date="2026-11-15">
             <description translate="no">
                 <ul>
