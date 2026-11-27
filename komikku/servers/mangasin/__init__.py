@@ -16,6 +16,7 @@ from cryptography.hazmat.primitives.ciphers import modes
 from komikku.servers.multi.my_manga_reader_cms import MyMangaReaderCMS
 from komikku.servers.utils import convert_date_string
 from komikku.utils import get_buffer_mime_type
+from komikku.webview import CompleteChallenge
 
 
 def md5(text):
@@ -55,6 +56,7 @@ class Mangasin(MyMangaReaderCMS):
     lang = 'es'
     is_nsfw = True
 
+    has_cf = True
     search_query_param = 'q'
 
     base_url = 'https://m440.in'
@@ -65,6 +67,7 @@ class Mangasin(MyMangaReaderCMS):
     chapter_url = base_url + '/manga/{0}/{1}'
     image_url = None  # Images URLs can't be computed with manga/chapter/image slugs
     cover_url = base_url + '/uploads/manga/{0}/cover/cover_250x350.jpg'
+    bypass_cf_url = base_url + '/manga-list'
 
     def get_manga_chapters_data(self, soup):
         chapters_data = None
@@ -137,3 +140,7 @@ class Mangasin(MyMangaReaderCMS):
             ))
 
         return results
+
+    @CompleteChallenge()
+    def get_most_populars(self):
+        return MyMangaReaderCMS.get_most_populars(self)
