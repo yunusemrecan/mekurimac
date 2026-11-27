@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 1.44.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 14:36+0100\n"
+"POT-Creation-Date: 2026-11-27 00:53+0100\n"
 "PO-Revision-Date: 2026-05-02 13:51+0000\n"
 "Last-Translator: Loc Huynh <huynhloc.contact@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/komikku/main/"
@@ -180,18 +180,22 @@ msgid "The Reader page"
 msgstr "Trang Trình đọc"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:92
+msgid "The Reader double page view"
+msgstr ""
+
+#: ../data/info.febvre.Komikku.metainfo.xml.in.in:96
 msgid "The Reader page in mobile format"
 msgstr "Trang Trình đọc ở định dạng di động"
 
-#: ../data/info.febvre.Komikku.metainfo.xml.in.in:96
+#: ../data/info.febvre.Komikku.metainfo.xml.in.in:100
 msgid "The Reader page with the OCR Translator in use"
 msgstr ""
 
-#: ../data/info.febvre.Komikku.metainfo.xml.in.in:100
+#: ../data/info.febvre.Komikku.metainfo.xml.in.in:104
 msgid "The Category editor page in mobile format"
 msgstr "Trang Biên tập danh mục ở định dạng di động"
 
-#: ../data/info.febvre.Komikku.metainfo.xml.in.in:104
+#: ../data/info.febvre.Komikku.metainfo.xml.in.in:108
 msgid "The Reading history page in mobile format"
 msgstr "Trang Lịch sử đọc ở định dạng di động"
 
@@ -1165,24 +1169,24 @@ msgstr "Đóng góp một lần hoặc hàng tháng"
 msgid "Copy to Clipboard"
 msgstr "Sao chép vào bộ nhớ tạm"
 
-#: ../komikku/application.py:117
+#: ../komikku/application.py:126
 msgid "Multiple URLs not supported"
 msgstr "Nhiều URL không được hỗ trợ"
 
-#: ../komikku/application.py:133
+#: ../komikku/application.py:142
 #, python-brace-format
 msgid "Invalid URL {}, not handled by any server."
 msgstr "URL không hợp lệ {}, không được xử lý bởi bất kỳ máy chủ nào."
 
-#: ../komikku/application.py:441
+#: ../komikku/application.py:452
 msgid "Servers modules have been updated"
 msgstr "Các mô-đun máy chủ đã được cập nhật"
 
-#: ../komikku/application.py:448
+#: ../komikku/application.py:459
 msgid "External Servers Modules Update"
 msgstr "Cập nhật mô-đun máy chủ bên ngoài"
 
-#: ../komikku/application.py:449
+#: ../komikku/application.py:460
 msgid ""
 "Updating of external server modules is temporarily suspended, as changes are "
 "currently making them incompatible with the current version of the "
@@ -1192,12 +1196,12 @@ msgstr ""
 "thay đổi hiện đang khiến chúng không tương thích với phiên bản hiện tại của "
 "ứng dụng. Vui lòng cập nhật nó nếu có phiên bản mới hơn."
 
-#: ../komikku/application.py:450 ../komikku/application.py:700
+#: ../komikku/application.py:461 ../komikku/application.py:711
 #: ../komikku/explorer/common.py:322
 msgid "Close"
 msgstr "Đóng"
 
-#: ../komikku/application.py:465
+#: ../komikku/application.py:476
 msgid ""
 "A manga, webtoons and comics reader\n"
 "\n"
@@ -1211,116 +1215,116 @@ msgstr ""
 "bằng cách mua truyện tranh chính thức khi chúng\n"
 "có sẵn ở khu vực/ngôn ngữ của bạn."
 
-#: ../komikku/application.py:474
+#: ../komikku/application.py:485
 msgid "Supporters"
 msgstr "Hỗ trợ"
 
-#: ../komikku/application.py:476
+#: ../komikku/application.py:487
 msgid "Join Chat"
 msgstr "Tham gia trò chuyện"
 
-#: ../komikku/application.py:569 ../komikku/card/__init__.py:163
-#: ../komikku/card/__init__.py:164 ../komikku/categories_editor.py:188
+#: ../komikku/application.py:580 ../komikku/card/__init__.py:162
+#: ../komikku/card/__init__.py:163 ../komikku/categories_editor.py:188
 #: ../komikku/downloader.py:388 ../komikku/downloader.py:389
 #: ../komikku/library/__init__.py:844 ../komikku/library/__init__.py:845
 msgid "Cancel"
 msgstr "Hủy bỏ"
 
-#: ../komikku/application.py:618
+#: ../komikku/application.py:629
 msgid "Copy Text"
 msgstr ""
 
-#: ../komikku/application.py:626
+#: ../komikku/application.py:637
 msgid "Context"
 msgstr ""
 
-#: ../komikku/application.py:646
+#: ../komikku/application.py:657
 msgid "Stack Trace"
 msgstr ""
 
-#: ../komikku/application.py:675
+#: ../komikku/application.py:686
 msgid "Debug Information"
 msgstr ""
 
-#: ../komikku/application.py:695
+#: ../komikku/application.py:706
 msgid "Server Error"
 msgstr ""
 
-#: ../komikku/application.py:696
+#: ../komikku/application.py:707
 msgid ""
 "You have encountered a problem with a server (it has been updated or an "
 "unexpected case has arisen). Here is a pre-formatted text that you can copy "
 "and paste when filling out the issue."
 msgstr ""
 
-#: ../komikku/application.py:701
+#: ../komikku/application.py:712
 msgid "Create an Issue"
 msgstr ""
 
-#: ../komikku/application.py:735
+#: ../komikku/application.py:746
 msgid "Are you sure you want to quit?"
 msgstr "Bạn có chắc muốn thoát?"
 
-#: ../komikku/application.py:738
+#: ../komikku/application.py:749
 msgid "Some chapters are currently being downloaded."
 msgstr "Một số chương hiện đang được tải xuống."
 
-#: ../komikku/application.py:740
+#: ../komikku/application.py:751
 msgid "Some mangas are currently being updated."
 msgstr "Một số manga hiện đang được cập nhật."
 
-#: ../komikku/application.py:744
+#: ../komikku/application.py:755
 msgid "Quit?"
 msgstr "Thoát?"
 
-#: ../komikku/application.py:746
+#: ../komikku/application.py:757
 msgid "Quit"
 msgstr "Thoát"
 
-#: ../komikku/application.py:761
+#: ../komikku/application.py:778
 msgid "Restart?"
 msgstr "Khởi động lại?"
 
-#: ../komikku/application.py:763
+#: ../komikku/application.py:780
 msgid "Restart"
 msgstr "Khởi động lại"
 
-#: ../komikku/card/__init__.py:110 ../komikku/card/__init__.py:258
+#: ../komikku/card/__init__.py:109 ../komikku/card/__init__.py:257
 #: ../komikku/explorer/search/__init__.py:75
 #: ../komikku/explorer/search/__init__.py:220
 #: ../komikku/library/__init__.py:105 ../komikku/library/__init__.py:450
 msgid "Filters"
 msgstr "Bộ lọc"
 
-#: ../komikku/card/__init__.py:221 ../komikku/library/__init__.py:339
+#: ../komikku/card/__init__.py:220 ../komikku/library/__init__.py:339
 #: ../komikku/preferences/__init__.py:170
 #: ../komikku/preferences/__init__.py:193
 msgid "Clear?"
 msgstr "Xóa?"
 
-#: ../komikku/card/__init__.py:222
+#: ../komikku/card/__init__.py:221
 msgid "Are you sure you want to clear all chapters?"
 msgstr "Bạn có chắc chắn muốn xóa tất cả các chương không?"
 
-#: ../komikku/card/__init__.py:223 ../komikku/card/chapters_list.py:724
+#: ../komikku/card/__init__.py:222 ../komikku/card/chapters_list.py:724
 #: ../komikku/library/__init__.py:341 ../komikku/preferences/__init__.py:172
 #: ../komikku/preferences/__init__.py:195
 msgid "Clear"
 msgstr "Dọn dẹp"
 
-#: ../komikku/card/__init__.py:267
+#: ../komikku/card/__init__.py:266
 msgid "Unknown"
 msgstr "Không xác định"
 
-#: ../komikku/card/__init__.py:369
+#: ../komikku/card/__init__.py:370
 msgid "Read progress synchronization with server completed successfully"
 msgstr "Đồng bộ hóa tiến trình đọc với máy chủ đã hoàn tất thành công"
 
-#: ../komikku/card/__init__.py:375
+#: ../komikku/card/__init__.py:376
 msgid "Failed to get manga URL"
 msgstr "Không lấy được URL manga"
 
-#: ../komikku/card/__init__.py:399
+#: ../komikku/card/__init__.py:400
 #, python-brace-format
 msgid ""
 "NOTICE\n"
@@ -1331,11 +1335,11 @@ msgstr ""
 "{0} không còn được hỗ trợ.\n"
 "Vui lòng chuyển sang máy chủ khác."
 
-#: ../komikku/card/__init__.py:492 ../komikku/card/chapters_list.py:728
+#: ../komikku/card/__init__.py:493 ../komikku/card/chapters_list.py:728
 msgid "Clear and Reset"
 msgstr "Xóa và đặt lại"
 
-#: ../komikku/card/__init__.py:492 ../komikku/card/chapters_list.py:728
+#: ../komikku/card/__init__.py:493 ../komikku/card/chapters_list.py:728
 msgid "Reset"
 msgstr "Cài đặt lại"
 
@@ -1437,8 +1441,8 @@ msgstr "Hủy theo dõi"
 #: ../komikku/servers/mangak/__init__.py:91
 #: ../komikku/servers/mangakawaii/__init__.py:47
 #: ../komikku/servers/mangalivreblog/__init__.py:37
-#: ../komikku/servers/mangamana/__init__.py:62
 #: ../komikku/servers/mangamana/__init__.py:63
+#: ../komikku/servers/mangamana/__init__.py:64
 #: ../komikku/servers/mangasorigines/__init__.py:44
 #: ../komikku/servers/mangatown/__init__.py:65
 #: ../komikku/servers/mangaworld/__init__.py:74
@@ -1889,7 +1893,7 @@ msgid "Uncategorized"
 msgstr "Chưa được phân loại"
 
 #: ../komikku/library/categories_list.py:140
-#: ../komikku/servers/asurascans/__init__.py:38
+#: ../komikku/servers/asurascans/__init__.py:46
 #: ../komikku/servers/bilibili/__init__.py:43
 #: ../komikku/servers/coloredcouncil/__init__.py:42
 #: ../komikku/servers/coloredcouncil/__init__.py:55
@@ -1903,7 +1907,7 @@ msgstr "Chưa được phân loại"
 #: ../komikku/servers/mangatube/__init__.py:130
 #: ../komikku/servers/multi/madtheme/__init__.py:49
 #: ../komikku/servers/multi/manga_stream/__init__.py:81
-#: ../komikku/servers/phenixscans/__init__.py:40
+#: ../komikku/servers/phenixscans/__init__.py:41
 #: ../komikku/servers/readcomicsonline/__init__.py:38
 #: ../komikku/servers/readcomicsonline/__init__.py:51
 #: ../komikku/servers/skymangas/__init__.py:46
@@ -1932,7 +1936,7 @@ msgstr "Lỗi tải xuống"
 #: ../komikku/models/database/mangas.py:45
 #: ../komikku/servers/jmanga/__init__.py:53
 #: ../komikku/servers/mangakawaii/__init__.py:54
-#: ../komikku/servers/mangamana/__init__.py:68
+#: ../komikku/servers/mangamana/__init__.py:69
 #: ../komikku/servers/mangasorigines/__init__.py:51
 #: ../komikku/servers/mangaworld/__init__.py:79
 #: ../komikku/servers/readcomicsonline/__init__.py:40
@@ -1951,7 +1955,7 @@ msgstr "Hoàn thành"
 #: ../komikku/servers/mangafire/__init__.py:163
 #: ../komikku/servers/mangak/__init__.py:97
 #: ../komikku/servers/mangakawaii/__init__.py:52
-#: ../komikku/servers/mangamana/__init__.py:67
+#: ../komikku/servers/mangamana/__init__.py:68
 #: ../komikku/servers/mangasorigines/__init__.py:50
 #: ../komikku/servers/mangatown/__init__.py:72
 #: ../komikku/servers/mangaworld/__init__.py:78
@@ -1968,7 +1972,7 @@ msgstr "Chưa kết thúc"
 
 #: ../komikku/models/database/mangas.py:47
 #: ../komikku/servers/mangakawaii/__init__.py:51
-#: ../komikku/servers/mangamana/__init__.py:69
+#: ../komikku/servers/mangamana/__init__.py:70
 #: ../komikku/servers/mangaworld/__init__.py:80
 #: ../komikku/servers/skymangas/__init__.py:50
 msgid "Suspended"
@@ -2137,16 +2141,16 @@ msgstr "Không có chương trước đó."
 msgid "This chapter is inaccessible."
 msgstr "Chương này không thể truy cập được."
 
-#: ../komikku/reader/pagers/page.py:393
+#: ../komikku/reader/pagers/page.py:415
 msgid "Failed to load image"
 msgstr "Không thể tải hình ảnh"
 
-#: ../komikku/reader/pagers/page.py:395
+#: ../komikku/reader/pagers/page.py:417
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr "Tệp bị hỏng hoặc định dạng hình ảnh không được hỗ trợ ({0})"
 
-#: ../komikku/reader/pagers/page.py:516
+#: ../komikku/reader/pagers/page.py:538
 msgid "Retry"
 msgstr "Thử lại"
 
@@ -2274,7 +2278,7 @@ msgstr "Webcomic"
 msgid "Self-publishing platform"
 msgstr "Nền tảng tự xuất bản"
 
-#: ../komikku/servers/asurascans/__init__.py:33
+#: ../komikku/servers/asurascans/__init__.py:41
 #: ../komikku/servers/comix/__init__.py:335
 #: ../komikku/servers/invinciblecomicsvf/__init__.py:37
 #: ../komikku/servers/jmanga/__init__.py:27
@@ -2287,7 +2291,7 @@ msgstr "Nền tảng tự xuất bản"
 #: ../komikku/servers/mangatube/__init__.py:125
 #: ../komikku/servers/mangaworld/__init__.py:59
 #: ../komikku/servers/multi/manga_stream/__init__.py:76
-#: ../komikku/servers/phenixscans/__init__.py:35
+#: ../komikku/servers/phenixscans/__init__.py:36
 #: ../komikku/servers/raijinscan/__init__.py:52
 #: ../komikku/servers/readcomicsonline/__init__.py:46
 #: ../komikku/servers/rncalation/__init__.py:36
@@ -2297,7 +2301,7 @@ msgstr "Nền tảng tự xuất bản"
 msgid "Type"
 msgstr "Loại"
 
-#: ../komikku/servers/asurascans/__init__.py:34
+#: ../komikku/servers/asurascans/__init__.py:42
 #: ../komikku/servers/invinciblecomicsvf/__init__.py:38
 #: ../komikku/servers/jmanga/__init__.py:28
 #: ../komikku/servers/mangaball/__init__.py:100
@@ -2305,8 +2309,8 @@ msgstr "Loại"
 #: ../komikku/servers/mangapill/__init__.py:35
 #: ../komikku/servers/mangatown/__init__.py:80
 #: ../komikku/servers/multi/manga_stream/__init__.py:77
-#: ../komikku/servers/phenixscans/__init__.py:36
-#: ../komikku/servers/rawkuma/__init__.py:41
+#: ../komikku/servers/phenixscans/__init__.py:37
+#: ../komikku/servers/rawkuma/__init__.py:43
 #: ../komikku/servers/readcomicsonline/__init__.py:47
 #: ../komikku/servers/rncalation/__init__.py:37
 #: ../komikku/servers/skymangas/__init__.py:57
@@ -2314,7 +2318,7 @@ msgstr "Loại"
 msgid "Filter by Type"
 msgstr "Lọc theo loại"
 
-#: ../komikku/servers/asurascans/__init__.py:39
+#: ../komikku/servers/asurascans/__init__.py:47
 #: ../komikku/servers/coloredcouncil/__init__.py:44
 #: ../komikku/servers/comick/__init__.py:94
 #: ../komikku/servers/comix/__init__.py:339
@@ -2329,9 +2333,9 @@ msgstr "Lọc theo loại"
 #: ../komikku/servers/mangatube/__init__.py:131
 #: ../komikku/servers/mangaworld/__init__.py:63
 #: ../komikku/servers/multi/manga_stream/__init__.py:82
-#: ../komikku/servers/phenixscans/__init__.py:41
+#: ../komikku/servers/phenixscans/__init__.py:42
 #: ../komikku/servers/raijinscan/__init__.py:56
-#: ../komikku/servers/rawkuma/__init__.py:44
+#: ../komikku/servers/rawkuma/__init__.py:46
 #: ../komikku/servers/rncalation/__init__.py:42
 #: ../komikku/servers/skymangas/__init__.py:64
 #: ../komikku/servers/weebcentral/__init__.py:52
@@ -2339,7 +2343,7 @@ msgstr "Lọc theo loại"
 msgid "Manga"
 msgstr "Manga"
 
-#: ../komikku/servers/asurascans/__init__.py:40
+#: ../komikku/servers/asurascans/__init__.py:48
 #: ../komikku/servers/coloredcouncil/__init__.py:43
 #: ../komikku/servers/comick/__init__.py:95
 #: ../komikku/servers/comix/__init__.py:340
@@ -2354,9 +2358,9 @@ msgstr "Manga"
 #: ../komikku/servers/mangatube/__init__.py:132
 #: ../komikku/servers/mangaworld/__init__.py:65
 #: ../komikku/servers/multi/manga_stream/__init__.py:83
-#: ../komikku/servers/phenixscans/__init__.py:42
+#: ../komikku/servers/phenixscans/__init__.py:43
 #: ../komikku/servers/raijinscan/__init__.py:57
-#: ../komikku/servers/rawkuma/__init__.py:45
+#: ../komikku/servers/rawkuma/__init__.py:47
 #: ../komikku/servers/rncalation/__init__.py:43
 #: ../komikku/servers/skymangas/__init__.py:63
 #: ../komikku/servers/weebcentral/__init__.py:53
@@ -2364,7 +2368,7 @@ msgstr "Manga"
 msgid "Manhwa"
 msgstr "Manhwa"
 
-#: ../komikku/servers/asurascans/__init__.py:41
+#: ../komikku/servers/asurascans/__init__.py:49
 #: ../komikku/servers/comick/__init__.py:96
 #: ../komikku/servers/comix/__init__.py:341
 #: ../komikku/servers/flamescans/__init__.py:43
@@ -2378,9 +2382,9 @@ msgstr "Manhwa"
 #: ../komikku/servers/mangatube/__init__.py:133
 #: ../komikku/servers/mangaworld/__init__.py:64
 #: ../komikku/servers/multi/manga_stream/__init__.py:84
-#: ../komikku/servers/phenixscans/__init__.py:43
+#: ../komikku/servers/phenixscans/__init__.py:44
 #: ../komikku/servers/raijinscan/__init__.py:58
-#: ../komikku/servers/rawkuma/__init__.py:46
+#: ../komikku/servers/rawkuma/__init__.py:48
 #: ../komikku/servers/rncalation/__init__.py:44
 #: ../komikku/servers/skymangas/__init__.py:62
 #: ../komikku/servers/weebcentral/__init__.py:54
@@ -2928,13 +2932,13 @@ msgstr "Không thể trích xuất trang. Có lẽ công cụ 'unrar' bị thi�
 msgid "Failed to complete browser challenge. Please try again."
 msgstr "Không thể hoàn thành thử thách trình duyệt. Vui lòng thử lại."
 
-#: ../komikku/servers/exceptions.py:31
+#: ../komikku/servers/exceptions.py:36
 msgid "No longer exists."
 msgstr "Không còn tồn tại."
 
 #: ../komikku/servers/flamescans/__init__.py:37
 #: ../komikku/servers/mangafire/__init__.py:133
-#: ../komikku/servers/rawkuma/__init__.py:40
+#: ../komikku/servers/rawkuma/__init__.py:42
 #: ../komikku/servers/weebcentral/__init__.py:48
 msgid "Types"
 msgstr "Loại"
@@ -3099,7 +3103,7 @@ msgid "Webtoon"
 msgstr "Webtoon"
 
 #: ../komikku/servers/mangapill/__init__.py:41
-#: ../komikku/servers/rawkuma/__init__.py:47
+#: ../komikku/servers/rawkuma/__init__.py:49
 msgid "Novel"
 msgstr "Tiểu thuyết"
 
@@ -3279,11 +3283,11 @@ msgid "No Internet connection, timeout or server down"
 msgstr ""
 "Không có kết nối Internet, hết thời gian chờ hoặc máy chủ ngừng hoạt động"
 
-#: ../komikku/webview.py:441
+#: ../komikku/webview.py:452
 msgid "Please wait…"
 msgstr "Vui lòng chờ…"
 
-#: ../komikku/webview.py:496
+#: ../komikku/webview.py:507
 msgid "Please complete CAPTCHA"
 msgstr "Vui lòng hoàn thành CAPTCHA"
 

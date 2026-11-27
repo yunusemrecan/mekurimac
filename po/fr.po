@@ -10,11 +10,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 14:36+0100\n"
+"POT-Creation-Date: 2026-11-27 00:53+0100\n"
 "PO-Revision-Date: 2026-11-19 22:33+0000\n"
 "Last-Translator: Valéry Febvre <valos@users.noreply.hosted.weblate.org>\n"
-"Language-Team: French <https://hosted.weblate.org/projects/komikku/main/fr/>"
-"\n"
+"Language-Team: French <https://hosted.weblate.org/projects/komikku/main/fr/"
+">\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -182,18 +182,22 @@ msgid "The Reader page"
 msgstr "La page Lecteur"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:92
+msgid "The Reader double page view"
+msgstr ""
+
+#: ../data/info.febvre.Komikku.metainfo.xml.in.in:96
 msgid "The Reader page in mobile format"
 msgstr "La page Lecteur en format mobile"
 
-#: ../data/info.febvre.Komikku.metainfo.xml.in.in:96
+#: ../data/info.febvre.Komikku.metainfo.xml.in.in:100
 msgid "The Reader page with the OCR Translator in use"
 msgstr "La page du lecteur avec le traducteur OCR en cours d'utilisation"
 
-#: ../data/info.febvre.Komikku.metainfo.xml.in.in:100
+#: ../data/info.febvre.Komikku.metainfo.xml.in.in:104
 msgid "The Category editor page in mobile format"
 msgstr "La page Éditeur des catégories en format mobile"
 
-#: ../data/info.febvre.Komikku.metainfo.xml.in.in:104
+#: ../data/info.febvre.Komikku.metainfo.xml.in.in:108
 msgid "The Reading history page in mobile format"
 msgstr "La page Historique de lecture en format mobile"
 
@@ -1187,24 +1191,24 @@ msgstr "Don unique ou mensuel"
 msgid "Copy to Clipboard"
 msgstr "Copier dans le presse-papiers"
 
-#: ../komikku/application.py:117
+#: ../komikku/application.py:126
 msgid "Multiple URLs not supported"
 msgstr "Les URL multiples ne sont pas pris en charge"
 
-#: ../komikku/application.py:133
+#: ../komikku/application.py:142
 #, python-brace-format
 msgid "Invalid URL {}, not handled by any server."
 msgstr "URL invalide {}, gérée par aucun serveur."
 
-#: ../komikku/application.py:441
+#: ../komikku/application.py:452
 msgid "Servers modules have been updated"
 msgstr "Les modules des serveurs ont été mis à jour"
 
-#: ../komikku/application.py:448
+#: ../komikku/application.py:459
 msgid "External Servers Modules Update"
 msgstr "Mise à jour des modules externes des serveurs"
 
-#: ../komikku/application.py:449
+#: ../komikku/application.py:460
 msgid ""
 "Updating of external server modules is temporarily suspended, as changes are "
 "currently making them incompatible with the current version of the "
@@ -1215,12 +1219,12 @@ msgstr ""
 "actuelle de l'application. Veuillez le mettre à jour si une version plus "
 "récente existe."
 
-#: ../komikku/application.py:450 ../komikku/application.py:700
+#: ../komikku/application.py:461 ../komikku/application.py:711
 #: ../komikku/explorer/common.py:322
 msgid "Close"
 msgstr "Fermer"
 
-#: ../komikku/application.py:465
+#: ../komikku/application.py:476
 msgid ""
 "A manga, webtoons and comics reader\n"
 "\n"
@@ -1234,42 +1238,42 @@ msgstr ""
 "en achetant les BD officielles lorsqu'elles sont\n"
 "disponibles dans votre région / langue."
 
-#: ../komikku/application.py:474
+#: ../komikku/application.py:485
 msgid "Supporters"
 msgstr "Supporteurs"
 
-#: ../komikku/application.py:476
+#: ../komikku/application.py:487
 msgid "Join Chat"
 msgstr "Rejoindre le salon de discussion"
 
-#: ../komikku/application.py:569 ../komikku/card/__init__.py:163
-#: ../komikku/card/__init__.py:164 ../komikku/categories_editor.py:188
+#: ../komikku/application.py:580 ../komikku/card/__init__.py:162
+#: ../komikku/card/__init__.py:163 ../komikku/categories_editor.py:188
 #: ../komikku/downloader.py:388 ../komikku/downloader.py:389
 #: ../komikku/library/__init__.py:844 ../komikku/library/__init__.py:845
 msgid "Cancel"
 msgstr "Annuler"
 
-#: ../komikku/application.py:618
+#: ../komikku/application.py:629
 msgid "Copy Text"
 msgstr "Copier le texte"
 
-#: ../komikku/application.py:626
+#: ../komikku/application.py:637
 msgid "Context"
 msgstr "Contexte"
 
-#: ../komikku/application.py:646
+#: ../komikku/application.py:657
 msgid "Stack Trace"
 msgstr "Trace d'appels"
 
-#: ../komikku/application.py:675
+#: ../komikku/application.py:686
 msgid "Debug Information"
 msgstr "Informations de débogage"
 
-#: ../komikku/application.py:695
+#: ../komikku/application.py:706
 msgid "Server Error"
 msgstr "Erreur serveur"
 
-#: ../komikku/application.py:696
+#: ../komikku/application.py:707
 msgid ""
 "You have encountered a problem with a server (it has been updated or an "
 "unexpected case has arisen). Here is a pre-formatted text that you can copy "
@@ -1279,76 +1283,76 @@ msgstr ""
 "cas inattendu est survenu). Voici un texte préformaté que vous pouvez copier "
 "et ensuite coller lorsque vous saisirez le rapport d'incident."
 
-#: ../komikku/application.py:701
+#: ../komikku/application.py:712
 msgid "Create an Issue"
 msgstr "Créer un rapport"
 
-#: ../komikku/application.py:735
+#: ../komikku/application.py:746
 msgid "Are you sure you want to quit?"
 msgstr "Êtes-vous sûr de vouloir quitter ?"
 
-#: ../komikku/application.py:738
+#: ../komikku/application.py:749
 msgid "Some chapters are currently being downloaded."
 msgstr "Certains chapitres sont en cours de téléchargement."
 
-#: ../komikku/application.py:740
+#: ../komikku/application.py:751
 msgid "Some mangas are currently being updated."
 msgstr "Certains mangas sont en cours de mise à jour."
 
-#: ../komikku/application.py:744
+#: ../komikku/application.py:755
 msgid "Quit?"
 msgstr "Quitter ?"
 
-#: ../komikku/application.py:746
+#: ../komikku/application.py:757
 msgid "Quit"
 msgstr "Quitter"
 
-#: ../komikku/application.py:761
+#: ../komikku/application.py:778
 msgid "Restart?"
 msgstr "Redémarrer ?"
 
-#: ../komikku/application.py:763
+#: ../komikku/application.py:780
 msgid "Restart"
 msgstr "Redémarrer"
 
-#: ../komikku/card/__init__.py:110 ../komikku/card/__init__.py:258
+#: ../komikku/card/__init__.py:109 ../komikku/card/__init__.py:257
 #: ../komikku/explorer/search/__init__.py:75
 #: ../komikku/explorer/search/__init__.py:220
 #: ../komikku/library/__init__.py:105 ../komikku/library/__init__.py:450
 msgid "Filters"
 msgstr "Filtres"
 
-#: ../komikku/card/__init__.py:221 ../komikku/library/__init__.py:339
+#: ../komikku/card/__init__.py:220 ../komikku/library/__init__.py:339
 #: ../komikku/preferences/__init__.py:170
 #: ../komikku/preferences/__init__.py:193
 msgid "Clear?"
 msgstr "Effacer ?"
 
-#: ../komikku/card/__init__.py:222
+#: ../komikku/card/__init__.py:221
 msgid "Are you sure you want to clear all chapters?"
 msgstr "Êtes-vous sûr de vouloir effacer tous les chapitres ?"
 
-#: ../komikku/card/__init__.py:223 ../komikku/card/chapters_list.py:724
+#: ../komikku/card/__init__.py:222 ../komikku/card/chapters_list.py:724
 #: ../komikku/library/__init__.py:341 ../komikku/preferences/__init__.py:172
 #: ../komikku/preferences/__init__.py:195
 msgid "Clear"
 msgstr "Effacer"
 
-#: ../komikku/card/__init__.py:267
+#: ../komikku/card/__init__.py:266
 msgid "Unknown"
 msgstr "Inconnu"
 
-#: ../komikku/card/__init__.py:369
+#: ../komikku/card/__init__.py:370
 msgid "Read progress synchronization with server completed successfully"
 msgstr ""
 "Synchronisation de la progression de la lecture avec le serveur terminée "
 "avec succès"
 
-#: ../komikku/card/__init__.py:375
+#: ../komikku/card/__init__.py:376
 msgid "Failed to get manga URL"
 msgstr "Impossible de récupérer l'URL du manga"
 
-#: ../komikku/card/__init__.py:399
+#: ../komikku/card/__init__.py:400
 #, python-brace-format
 msgid ""
 "NOTICE\n"
@@ -1359,11 +1363,11 @@ msgstr ""
 "{0} n'est plus pris en charge.\n"
 "Veuillez basculer vers un autre serveur."
 
-#: ../komikku/card/__init__.py:492 ../komikku/card/chapters_list.py:728
+#: ../komikku/card/__init__.py:493 ../komikku/card/chapters_list.py:728
 msgid "Clear and Reset"
 msgstr "Effacer et réinitialiser"
 
-#: ../komikku/card/__init__.py:492 ../komikku/card/chapters_list.py:728
+#: ../komikku/card/__init__.py:493 ../komikku/card/chapters_list.py:728
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -1468,8 +1472,8 @@ msgstr "Annuler le suivi"
 #: ../komikku/servers/mangak/__init__.py:91
 #: ../komikku/servers/mangakawaii/__init__.py:47
 #: ../komikku/servers/mangalivreblog/__init__.py:37
-#: ../komikku/servers/mangamana/__init__.py:62
 #: ../komikku/servers/mangamana/__init__.py:63
+#: ../komikku/servers/mangamana/__init__.py:64
 #: ../komikku/servers/mangasorigines/__init__.py:44
 #: ../komikku/servers/mangatown/__init__.py:65
 #: ../komikku/servers/mangaworld/__init__.py:74
@@ -1927,7 +1931,7 @@ msgid "Uncategorized"
 msgstr "Non classés"
 
 #: ../komikku/library/categories_list.py:140
-#: ../komikku/servers/asurascans/__init__.py:38
+#: ../komikku/servers/asurascans/__init__.py:46
 #: ../komikku/servers/bilibili/__init__.py:43
 #: ../komikku/servers/coloredcouncil/__init__.py:42
 #: ../komikku/servers/coloredcouncil/__init__.py:55
@@ -1941,7 +1945,7 @@ msgstr "Non classés"
 #: ../komikku/servers/mangatube/__init__.py:130
 #: ../komikku/servers/multi/madtheme/__init__.py:49
 #: ../komikku/servers/multi/manga_stream/__init__.py:81
-#: ../komikku/servers/phenixscans/__init__.py:40
+#: ../komikku/servers/phenixscans/__init__.py:41
 #: ../komikku/servers/readcomicsonline/__init__.py:38
 #: ../komikku/servers/readcomicsonline/__init__.py:51
 #: ../komikku/servers/skymangas/__init__.py:46
@@ -1970,7 +1974,7 @@ msgstr "Erreur de téléchargement"
 #: ../komikku/models/database/mangas.py:45
 #: ../komikku/servers/jmanga/__init__.py:53
 #: ../komikku/servers/mangakawaii/__init__.py:54
-#: ../komikku/servers/mangamana/__init__.py:68
+#: ../komikku/servers/mangamana/__init__.py:69
 #: ../komikku/servers/mangasorigines/__init__.py:51
 #: ../komikku/servers/mangaworld/__init__.py:79
 #: ../komikku/servers/readcomicsonline/__init__.py:40
@@ -1989,7 +1993,7 @@ msgstr "Terminé"
 #: ../komikku/servers/mangafire/__init__.py:163
 #: ../komikku/servers/mangak/__init__.py:97
 #: ../komikku/servers/mangakawaii/__init__.py:52
-#: ../komikku/servers/mangamana/__init__.py:67
+#: ../komikku/servers/mangamana/__init__.py:68
 #: ../komikku/servers/mangasorigines/__init__.py:50
 #: ../komikku/servers/mangatown/__init__.py:72
 #: ../komikku/servers/mangaworld/__init__.py:78
@@ -2006,7 +2010,7 @@ msgstr "En cours"
 
 #: ../komikku/models/database/mangas.py:47
 #: ../komikku/servers/mangakawaii/__init__.py:51
-#: ../komikku/servers/mangamana/__init__.py:69
+#: ../komikku/servers/mangamana/__init__.py:70
 #: ../komikku/servers/mangaworld/__init__.py:80
 #: ../komikku/servers/skymangas/__init__.py:50
 msgid "Suspended"
@@ -2180,16 +2184,16 @@ msgstr "Il n'y a pas de chapitre précédent."
 msgid "This chapter is inaccessible."
 msgstr "Ce chapitre est inaccessible."
 
-#: ../komikku/reader/pagers/page.py:393
+#: ../komikku/reader/pagers/page.py:415
 msgid "Failed to load image"
 msgstr "Impossible de charger l'image"
 
-#: ../komikku/reader/pagers/page.py:395
+#: ../komikku/reader/pagers/page.py:417
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr "Fichier endommagé ou format d'image non pris en charge ({0})"
 
-#: ../komikku/reader/pagers/page.py:516
+#: ../komikku/reader/pagers/page.py:538
 msgid "Retry"
 msgstr "Réessayer"
 
@@ -2318,7 +2322,7 @@ msgstr "Webcomic"
 msgid "Self-publishing platform"
 msgstr "Plateforme d'auto-édition"
 
-#: ../komikku/servers/asurascans/__init__.py:33
+#: ../komikku/servers/asurascans/__init__.py:41
 #: ../komikku/servers/comix/__init__.py:335
 #: ../komikku/servers/invinciblecomicsvf/__init__.py:37
 #: ../komikku/servers/jmanga/__init__.py:27
@@ -2331,7 +2335,7 @@ msgstr "Plateforme d'auto-édition"
 #: ../komikku/servers/mangatube/__init__.py:125
 #: ../komikku/servers/mangaworld/__init__.py:59
 #: ../komikku/servers/multi/manga_stream/__init__.py:76
-#: ../komikku/servers/phenixscans/__init__.py:35
+#: ../komikku/servers/phenixscans/__init__.py:36
 #: ../komikku/servers/raijinscan/__init__.py:52
 #: ../komikku/servers/readcomicsonline/__init__.py:46
 #: ../komikku/servers/rncalation/__init__.py:36
@@ -2341,7 +2345,7 @@ msgstr "Plateforme d'auto-édition"
 msgid "Type"
 msgstr "Type"
 
-#: ../komikku/servers/asurascans/__init__.py:34
+#: ../komikku/servers/asurascans/__init__.py:42
 #: ../komikku/servers/invinciblecomicsvf/__init__.py:38
 #: ../komikku/servers/jmanga/__init__.py:28
 #: ../komikku/servers/mangaball/__init__.py:100
@@ -2349,8 +2353,8 @@ msgstr "Type"
 #: ../komikku/servers/mangapill/__init__.py:35
 #: ../komikku/servers/mangatown/__init__.py:80
 #: ../komikku/servers/multi/manga_stream/__init__.py:77
-#: ../komikku/servers/phenixscans/__init__.py:36
-#: ../komikku/servers/rawkuma/__init__.py:41
+#: ../komikku/servers/phenixscans/__init__.py:37
+#: ../komikku/servers/rawkuma/__init__.py:43
 #: ../komikku/servers/readcomicsonline/__init__.py:47
 #: ../komikku/servers/rncalation/__init__.py:37
 #: ../komikku/servers/skymangas/__init__.py:57
@@ -2358,7 +2362,7 @@ msgstr "Type"
 msgid "Filter by Type"
 msgstr "Filtrer par type"
 
-#: ../komikku/servers/asurascans/__init__.py:39
+#: ../komikku/servers/asurascans/__init__.py:47
 #: ../komikku/servers/coloredcouncil/__init__.py:44
 #: ../komikku/servers/comick/__init__.py:94
 #: ../komikku/servers/comix/__init__.py:339
@@ -2373,9 +2377,9 @@ msgstr "Filtrer par type"
 #: ../komikku/servers/mangatube/__init__.py:131
 #: ../komikku/servers/mangaworld/__init__.py:63
 #: ../komikku/servers/multi/manga_stream/__init__.py:82
-#: ../komikku/servers/phenixscans/__init__.py:41
+#: ../komikku/servers/phenixscans/__init__.py:42
 #: ../komikku/servers/raijinscan/__init__.py:56
-#: ../komikku/servers/rawkuma/__init__.py:44
+#: ../komikku/servers/rawkuma/__init__.py:46
 #: ../komikku/servers/rncalation/__init__.py:42
 #: ../komikku/servers/skymangas/__init__.py:64
 #: ../komikku/servers/weebcentral/__init__.py:52
@@ -2383,7 +2387,7 @@ msgstr "Filtrer par type"
 msgid "Manga"
 msgstr "Manga"
 
-#: ../komikku/servers/asurascans/__init__.py:40
+#: ../komikku/servers/asurascans/__init__.py:48
 #: ../komikku/servers/coloredcouncil/__init__.py:43
 #: ../komikku/servers/comick/__init__.py:95
 #: ../komikku/servers/comix/__init__.py:340
@@ -2398,9 +2402,9 @@ msgstr "Manga"
 #: ../komikku/servers/mangatube/__init__.py:132
 #: ../komikku/servers/mangaworld/__init__.py:65
 #: ../komikku/servers/multi/manga_stream/__init__.py:83
-#: ../komikku/servers/phenixscans/__init__.py:42
+#: ../komikku/servers/phenixscans/__init__.py:43
 #: ../komikku/servers/raijinscan/__init__.py:57
-#: ../komikku/servers/rawkuma/__init__.py:45
+#: ../komikku/servers/rawkuma/__init__.py:47
 #: ../komikku/servers/rncalation/__init__.py:43
 #: ../komikku/servers/skymangas/__init__.py:63
 #: ../komikku/servers/weebcentral/__init__.py:53
@@ -2408,7 +2412,7 @@ msgstr "Manga"
 msgid "Manhwa"
 msgstr "Manhwa"
 
-#: ../komikku/servers/asurascans/__init__.py:41
+#: ../komikku/servers/asurascans/__init__.py:49
 #: ../komikku/servers/comick/__init__.py:96
 #: ../komikku/servers/comix/__init__.py:341
 #: ../komikku/servers/flamescans/__init__.py:43
@@ -2422,9 +2426,9 @@ msgstr "Manhwa"
 #: ../komikku/servers/mangatube/__init__.py:133
 #: ../komikku/servers/mangaworld/__init__.py:64
 #: ../komikku/servers/multi/manga_stream/__init__.py:84
-#: ../komikku/servers/phenixscans/__init__.py:43
+#: ../komikku/servers/phenixscans/__init__.py:44
 #: ../komikku/servers/raijinscan/__init__.py:58
-#: ../komikku/servers/rawkuma/__init__.py:46
+#: ../komikku/servers/rawkuma/__init__.py:48
 #: ../komikku/servers/rncalation/__init__.py:44
 #: ../komikku/servers/skymangas/__init__.py:62
 #: ../komikku/servers/weebcentral/__init__.py:54
@@ -2974,13 +2978,13 @@ msgstr ""
 msgid "Failed to complete browser challenge. Please try again."
 msgstr "Le défi du navigateur n'a pas été relevé. Veuillez réessayer."
 
-#: ../komikku/servers/exceptions.py:31
+#: ../komikku/servers/exceptions.py:36
 msgid "No longer exists."
 msgstr "N'existe plus."
 
 #: ../komikku/servers/flamescans/__init__.py:37
 #: ../komikku/servers/mangafire/__init__.py:133
-#: ../komikku/servers/rawkuma/__init__.py:40
+#: ../komikku/servers/rawkuma/__init__.py:42
 #: ../komikku/servers/weebcentral/__init__.py:48
 msgid "Types"
 msgstr "Types"
@@ -3144,7 +3148,7 @@ msgid "Webtoon"
 msgstr "Webtoon"
 
 #: ../komikku/servers/mangapill/__init__.py:41
-#: ../komikku/servers/rawkuma/__init__.py:47
+#: ../komikku/servers/rawkuma/__init__.py:49
 msgid "Novel"
 msgstr "Roman"
 
@@ -3326,11 +3330,11 @@ msgstr "Vous êtes actuellement hors ligne"
 msgid "No Internet connection, timeout or server down"
 msgstr "Pas de connexion Internet, délai dépassé ou serveur en panne"
 
-#: ../komikku/webview.py:441
+#: ../komikku/webview.py:452
 msgid "Please wait…"
 msgstr "Veuillez patienter…"
 
-#: ../komikku/webview.py:496
+#: ../komikku/webview.py:507
 msgid "Please complete CAPTCHA"
 msgstr "Veuillez compléter le CAPTCHA"
 
