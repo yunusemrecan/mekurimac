@@ -9,6 +9,7 @@ class Sushiscan(MangaStream):
     id = 'sushiscan'
     name = 'SushiScan'
     lang = 'fr'
+    status = 'disabled'
 
     has_cf = True
 

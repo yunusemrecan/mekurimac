@@ -24,7 +24,7 @@
 # Senpai Ediciones [ES] (Disabled)
 # ShadowMangas [ES]
 # SkyMangas [ES]
-# SushiScan [FR]
+# SushiScan [FR] (Disabled)
 # Sushiscan (.net) [FR]
 # Terco Scans [EN]
 # Tres Daos [ES] (Disabled)
