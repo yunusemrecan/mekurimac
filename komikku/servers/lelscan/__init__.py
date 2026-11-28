@@ -17,7 +17,7 @@ class Lelscan(Server):
     lang = 'fr'
     true_search = False
 
-    base_url = 'https://lelscans.net'
+    base_url = 'https://lelscans.com'
     logo_url = base_url + '/images/icones/favicon.ico'
     most_populars_url = base_url + '/lecture-en-ligne-one-piece'
     chapter_url = base_url + '/scan-{0}/{1}'
