@@ -45,34 +45,37 @@ def get_chapters_jump_url(func):
                 url_parsed = urlparse(url)
                 server.chapters_jump_referer = f'{url_parsed.scheme}://{url_parsed.netloc}/'
 
-                r = server.session_get(
-                    url,
-                    allow_redirects=False,
-                    headers={
-                        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-                        'Accept-Language': 'fr,en-US;q=0.9',
-                        'Accept-Encoding': 'gzip, deflate, br, zstd',
-                        'Referer': f'{server.base_url}/',
-                        'Sec-Fetch-Dest': 'document',
-                        'Sec-Fetch-Mode': 'navigate',
-                        'Sec-Fetch-Site': 'cross-site',
-                        'Sec-GPC': '1',
-                        'Sec-Fetch-User': '?1',
-                    }
-                )
-                if not r.ok:
-                    return func(*args, **kwargs)
-
-                soup = BeautifulSoup(r.text, 'lxml')
-                if script_element := soup.select_one('script'):
-                    script = script_element.string
-                    if not script:
+                try:
+                    r = server.session_get(
+                        url,
+                        allow_redirects=False,
+                        headers={
+                            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                            'Accept-Language': 'fr,en-US;q=0.9',
+                            'Accept-Encoding': 'gzip, deflate, br, zstd',
+                            'Referer': f'{server.base_url}/',
+                            'Sec-Fetch-Dest': 'document',
+                            'Sec-Fetch-Mode': 'navigate',
+                            'Sec-Fetch-Site': 'cross-site',
+                            'Sec-GPC': '1',
+                            'Sec-Fetch-User': '?1',
+                        }
+                    )
+                    if not r.ok:
                         return func(*args, **kwargs)
 
-                    if matches := re.search(r"document\.location\s*=\s*'([^']+)'", script):
-                        url = matches.group(1)
-                        url_parsed = urlparse(url)
-                        server.chapters_jump_url = f'{url_parsed.scheme}://{url_parsed.netloc}{url_parsed.path}'
+                    soup = BeautifulSoup(r.text, 'lxml')
+                    if script_element := soup.select_one('script'):
+                        script = script_element.string
+                        if not script:
+                            return func(*args, **kwargs)
+
+                        if matches := re.search(r"document\.location\s*=\s*'([^']+)'", script):
+                            url = matches.group(1)
+                            url_parsed = urlparse(url)
+                            server.chapters_jump_url = f'{url_parsed.scheme}://{url_parsed.netloc}{url_parsed.path}'
+                except Exception:
+                    pass
 
         return func(*args, **kwargs)
 
@@ -94,6 +97,7 @@ class Niadd(Server):
     most_populars_url = base_url + '/list/Hot-Manga/'
     manga_url = base_url + '/{0}/{1}.html'
     chapters_url = base_url + '/{0}/{1}/chapters.html'
+    chapter_url = base_url + '/chapter/{0}-10-{1}.html'
 
     chapters_jump_url = None
     chapters_jump_referer = None
@@ -181,7 +185,7 @@ class Niadd(Server):
             url = element.get('href')
 
             data['chapters'].append({
-                'slug': url.split('/')[-2],
+                'slug': '/'.join(url.rstrip('/').split('/')[-2:]),
                 'title': element.select_one('.chp-title').text.strip(),
                 'date': convert_date_string(element.select_one('.chp-time').text.strip(), format='%b %d, %Y', languages=[self.lang]),
             })
@@ -195,58 +199,101 @@ class Niadd(Server):
 
         Currently, only pages are expected.
         """
-        if not self.chapters_jump_url:
-            logger.warning('Failed to get chapters jump URL')
-            return None
+        if '/' in chapter_slug:
+            chapter_id = chapter_slug.split('/')[-1]
+        else:
+            # Depecrated old slug: chapter ID
+            chapter_id = chapter_slug
 
-        manga_type, manga_slug = manga_slug.split(':')
+        def get_pages_from_external_server():
+            manga_type, _manga_slug = manga_slug.split(':')
 
-        r = self.session_get(
-            self.chapters_jump_url,
-            params={
-                'type': f'{self.lang_code}niadd' if manga_type == 'manga' else 'ogniadd',
-                'cid': chapter_slug,
-            },
-            headers={
-                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-                'Accept-Language': 'fr,en-US;q=0.9',
-                'Accept-Encoding': 'gzip, deflate, br',
-                'Referer': self.chapters_jump_referer,
-                'Sec-Fetch-Dest': 'document',
-                'Sec-Fetch-Mode': 'navigate',
-                'Sec-Fetch-Site': 'cross-site',
-                'Sec-GPC': '1',
-            }
-        )
-        if r.status_code != 200:
-            self.chapters_jump_url = None
-            return None
+            r = self.session_get(
+                self.chapters_jump_url,
+                params={
+                    'type': f'{self.lang_code}niadd' if manga_type == 'manga' else 'ogniadd',
+                    'cid': chapter_id,
+                },
+                headers={
+                    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                    'Accept-Language': 'fr,en-US;q=0.9',
+                    'Accept-Encoding': 'gzip, deflate, br',
+                    'Referer': self.chapters_jump_referer,
+                    'Sec-Fetch-Dest': 'document',
+                    'Sec-Fetch-Mode': 'navigate',
+                    'Sec-Fetch-Site': 'cross-site',
+                    'Sec-GPC': '1',
+                }
+            )
+            if r.status_code != 200:
+                self.chapters_jump_url = None
+                return None
 
-        soup = BeautifulSoup(r.text, 'lxml')
+            soup = BeautifulSoup(r.text, 'lxml')
 
-        urls = None
-        for script_element in soup.select('script'):
-            script = script_element.string
-            if not script or 'all_imgs_url' not in script:
-                continue
+            urls = None
+            for script_element in soup.select('script'):
+                script = script_element.string
+                if not script or 'all_imgs_url' not in script:
+                    continue
 
-            if matches := re.search(r'all_imgs_url\s*:\s*\[([\s\S]*?)\]', script):
-                urls = json.loads(f'[{matches.group(1).strip()[:-1]}]')
+                if matches := re.search(r'all_imgs_url\s*:\s*\[([\s\S]*?)\]', script):
+                    urls = json.loads(f'[{matches.group(1).strip()[:-1]}]')
 
-            break
+                break
 
-        if not urls:
-            logger.warning('Failed to get chapter URLs')
-            return None
+            return urls
+
+        def get_pages_from_site(num_view):
+            # 10 images per view max
+            r = self.session_get(self.chapter_url.format(chapter_slug, num_view))
+            if r.status_code != 200:
+                return [], False
+
+            soup = BeautifulSoup(r.text, 'lxml')
+
+            urls = []
+            for element in soup.select('.manga_pic'):
+                urls.append(element.get('src'))
+
+            if not urls:
+                return urls, False
+
+            if elemnt := soup.select_one('.btn-next a'):
+                more = chapter_slug in elemnt.get('href')
+            else:
+                more = False
+
+            return urls, more
 
         data = {
             'pages': [],
         }
-        for url in urls:
-            data['pages'].append({
-                'slug': None,
-                'image': url,
-            })
+        if self.chapters_jump_url:
+            urls = get_pages_from_external_server()
+
+            if not urls:
+                logger.warning('Failed to get chapter URLs')
+                return None
+
+            for url in urls:
+                data['pages'].append({
+                    'slug': None,
+                    'image': url,
+                })
+        else:
+            more = True
+            view = 1
+            while more:
+                urls, more = get_pages_from_site(view)
+
+                for url in urls:
+                    data['pages'].append({
+                        'slug': None,
+                        'image': url,
+                    })
+
+                view += 1
 
         return data
 
@@ -257,7 +304,7 @@ class Niadd(Server):
         r = self.session_get(
             page['image'],
             headers={
-                'Referer': 'f{self.base_url}/',
+                'Referer': f'{self.base_url}/',
             }
         )
         if r.status_code != 200:
@@ -377,6 +424,7 @@ class Niadd_pt_br(Niadd):
     most_populars_url = base_url + '/list/Hot-Manga/'
     manga_url = base_url + '/{0}/{1}.html'
     chapters_url = base_url + '/{0}/{1}/chapters.html'
+    chapter_url = base_url + '/chapter/{0}-10-{1}.html'
 
 
 class Niadd_de(Niadd):
@@ -390,6 +438,7 @@ class Niadd_de(Niadd):
     most_populars_url = base_url + '/list/Hot-Manga/'
     manga_url = base_url + '/{0}/{1}.html'
     chapters_url = base_url + '/{0}/{1}/chapters.html'
+    chapter_url = base_url + '/chapter/{0}-10-{1}.html'
 
 
 class Niadd_es(Niadd):
@@ -403,6 +452,7 @@ class Niadd_es(Niadd):
     most_populars_url = base_url + '/list/Hot-Manga/'
     manga_url = base_url + '/{0}/{1}.html'
     chapters_url = base_url + '/{0}/{1}/chapters.html'
+    chapter_url = base_url + '/chapter/{0}-10-{1}.html'
 
 
 class Niadd_fr(Niadd):
@@ -416,6 +466,7 @@ class Niadd_fr(Niadd):
     most_populars_url = base_url + '/list/Hot-Manga/'
     manga_url = base_url + '/{0}/{1}.html'
     chapters_url = base_url + '/{0}/{1}/chapters.html'
+    chapter_url = base_url + '/chapter/{0}-10-{1}.html'
 
 
 class Niadd_it(Niadd):
@@ -429,6 +480,7 @@ class Niadd_it(Niadd):
     most_populars_url = base_url + '/list/Hot-Manga/'
     manga_url = base_url + '/{0}/{1}.html'
     chapters_url = base_url + '/{0}/{1}/chapters.html'
+    chapter_url = base_url + '/chapter/{0}-10-{1}.html'
 
 
 class Niadd_ru(Niadd):
@@ -442,3 +494,4 @@ class Niadd_ru(Niadd):
     most_populars_url = base_url + '/list/Hot-Manga/'
     manga_url = base_url + '/{0}/{1}.html'
     chapters_url = base_url + '/{0}/{1}/chapters.html'
+    chapter_url = base_url + '/chapter/{0}-10-{1}.html'
