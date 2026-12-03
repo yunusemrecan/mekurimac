@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 50.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 01:53+0100\n"
+"POT-Creation-Date: 2026-12-03 23:45+0100\n"
 "PO-Revision-Date: 2026-07-28 14:01+0000\n"
 "Last-Translator: David Gogniashvili <gogniashvili.dg@gmail.com>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/komikku/main/ka/"
@@ -202,7 +202,7 @@ msgstr "კატეგორიების ჩასწორების გ�
 msgid "The Reading history page in mobile format"
 msgstr "კითხვის ისტორიის გვერდი მობილურ ფორმატში"
 
-#: ../data/ui/application_window.blp:56 ../data/ui/preferences.blp:450
+#: ../data/ui/application_window.blp:56 ../data/ui/preferences.blp:452
 msgid "Got it!"
 msgstr "გავიგე!"
 
@@ -284,7 +284,7 @@ msgid "Latest Updates"
 msgstr "უახლესი განახლებები"
 
 #: ../data/ui/explorer_servers.blp:10 ../data/ui/preferences.blp:221
-#: ../data/ui/preferences.blp:498
+#: ../data/ui/preferences.blp:500
 msgid "Servers"
 msgstr "სერვერები"
 
@@ -629,95 +629,99 @@ msgstr ""
 msgid "Reader"
 msgstr "მკითხველი"
 
-#: ../data/ui/preferences.blp:279
+#: ../data/ui/preferences.blp:278
+msgid "Layout"
+msgstr ""
+
+#: ../data/ui/preferences.blp:281
 msgid "Reading Mode"
 msgstr "კითცვის რეჟიმი"
 
-#: ../data/ui/preferences.blp:282
+#: ../data/ui/preferences.blp:284
 msgid "⬅ Right to Left"
 msgstr "⬅ მარჯვნიდან მარცხნივ"
 
-#: ../data/ui/preferences.blp:283
+#: ../data/ui/preferences.blp:285
 msgid "➡ Left to Right"
 msgstr "➡ მარცხნიდან მარჯვნივ"
 
-#: ../data/ui/preferences.blp:284
+#: ../data/ui/preferences.blp:286
 msgid "⬇ Vertical"
 msgstr "⬇ ვერტიკალური"
 
-#: ../data/ui/preferences.blp:285
+#: ../data/ui/preferences.blp:287
 msgid "⬇ Webtoon"
 msgstr "⬇ ვებ-ტუნი"
 
-#: ../data/ui/preferences.blp:291
-msgid "Double Page"
-msgstr ""
-
-#: ../data/ui/preferences.blp:292
-msgid "Use two pages side by side view"
-msgstr ""
-
-#: ../data/ui/preferences.blp:296 ../data/ui/reader_settings.blp:25
+#: ../data/ui/preferences.blp:293 ../data/ui/reader_settings.blp:25
 msgid "Scaling Filter"
 msgstr "ზრდადი ფილტრი"
 
-#: ../data/ui/preferences.blp:297
+#: ../data/ui/preferences.blp:294
 msgid "Interpolation method used when scaling images"
 msgstr "გამოსახულებების გაფართოებისას გამოყენებული ინტერპოლაციის მეთოდი"
 
-#: ../data/ui/preferences.blp:307 ../data/ui/reader_settings.blp:29
+#: ../data/ui/preferences.blp:304 ../data/ui/reader_settings.blp:29
 msgid "Background Color"
 msgstr "ფონის ფერი"
 
-#: ../data/ui/preferences.blp:319
+#: ../data/ui/preferences.blp:316
 msgid "Page Numbering"
 msgstr "გვერდის დანომრვა"
 
-#: ../data/ui/preferences.blp:320 ../data/ui/reader_settings.blp:49
+#: ../data/ui/preferences.blp:317 ../data/ui/reader_settings.blp:49
 msgid "Hide the page numbering at the bottom of the screen while reading"
 msgstr "კითხვისას ეკრანის ძირას გვერდის ნუმერაციის დამალვა"
 
-#: ../data/ui/preferences.blp:324
+#: ../data/ui/preferences.blp:321
 msgid "Fullscreen"
 msgstr "სრულ ეკრანზე"
 
-#: ../data/ui/preferences.blp:325
+#: ../data/ui/preferences.blp:322
 msgid "Automatically enter fullscreen mode"
 msgstr "სრული ეკრანის რეჟიმში ავტომატურად შესვლა"
 
-#: ../data/ui/preferences.blp:330 ../data/ui/shortcuts.blp:80
+#: ../data/ui/preferences.blp:327 ../data/ui/shortcuts.blp:80
 #: ../data/ui/shortcuts.blp:86 ../data/ui/shortcuts.blp:92
 msgid "Paged Reading Modes"
 msgstr "გვერდის კითხვის რეჟიმები"
 
-#: ../data/ui/preferences.blp:331
+#: ../data/ui/preferences.blp:328
 msgid "Right to Left / Left to Right / Vertical"
 msgstr "მარჯვნიდან მარცხნივ / მარცხნიდან მარჯვნივ / ვერტიკალური"
 
-#: ../data/ui/preferences.blp:334 ../data/ui/reader_settings.blp:21
+#: ../data/ui/preferences.blp:331 ../data/ui/reader_settings.blp:21
 msgid "Scaling"
 msgstr "მასშტაბი"
 
-#: ../data/ui/preferences.blp:335
+#: ../data/ui/preferences.blp:332
 msgid "Type of scaling to adapt image"
 msgstr "სკალირების ტიპი გამოსახულების მოსარგებად"
 
-#: ../data/ui/preferences.blp:347
+#: ../data/ui/preferences.blp:344
+msgid "Double Page"
+msgstr ""
+
+#: ../data/ui/preferences.blp:345
+msgid "Use two pages side by side view"
+msgstr ""
+
+#: ../data/ui/preferences.blp:349
 msgid "Landscape Pages Zoom"
 msgstr "ლანდშაფტური გვერდების მოახლოება"
 
-#: ../data/ui/preferences.blp:348 ../data/ui/reader_settings.blp:34
+#: ../data/ui/preferences.blp:350 ../data/ui/reader_settings.blp:34
 msgid ""
 "Zoom page to fit height when page is landscape (Adapt to Screen scaling only)"
 msgstr ""
 "გვერდის მოახლოება ლანდშაპტურ რეჟიმში, სიმაღლეში მოსარგებად (მხოლოდ ეკრანის "
 "სკალირებაზე მორგება)"
 
-#: ../data/ui/preferences.blp:352
+#: ../data/ui/preferences.blp:354
 msgid "Borders Crop"
 msgstr "საზღვრები იჭრება"
 
-#: ../data/ui/preferences.blp:353
+#: ../data/ui/preferences.blp:355
 msgid ""
 "Crop white borders of images\n"
 "\n"
@@ -729,114 +733,114 @@ msgstr ""
 "შენიშვნა: საჭიროებს პროცესორის მეტ მუშაობას და შეიძლება გამოიწვიოს დახატვის "
 "და ანიმაციის შენელება, განსაკუთრებით მობილურ მოწყობილობებზე."
 
-#: ../data/ui/preferences.blp:357 ../data/ui/reader_settings.blp:43
+#: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:43
 msgid "Borders Cropping Threshold"
 msgstr ""
 
-#: ../data/ui/preferences.blp:358 ../data/ui/reader_settings.blp:44
+#: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:44
 msgid "Control which pixels are classified as 'white' during borders detection"
 msgstr ""
 
-#: ../data/ui/preferences.blp:363 ../data/ui/shortcuts.blp:98
+#: ../data/ui/preferences.blp:365 ../data/ui/shortcuts.blp:98
 #: ../data/ui/shortcuts.blp:104
 msgid "Webtoon Reading Mode"
 msgstr "ვებ-ტუნის კითხვის რეჟიმი"
 
-#: ../data/ui/preferences.blp:364
+#: ../data/ui/preferences.blp:366
 msgid "Long Strip aka Infinite Vertical Canvas"
 msgstr "გრძელი ზოლი იგივე უსასრულო ვერტიკალური ტილო"
 
-#: ../data/ui/preferences.blp:369
+#: ../data/ui/preferences.blp:371
 msgid "Reset to Default"
 msgstr "ნაგულისხმევზე დაბრუნება"
 
-#: ../data/ui/preferences.blp:377
+#: ../data/ui/preferences.blp:379
 msgid "Maximum Width"
 msgstr "მაქსიმალური სიგანე"
 
-#: ../data/ui/preferences.blp:378
+#: ../data/ui/preferences.blp:380
 msgid "Constrain reader's width to a given maximum size"
 msgstr "მკითხველის სიგანის შეზღუდვა მოცემულ მაქსიმალურ ზომაზე"
 
-#: ../data/ui/preferences.blp:388
+#: ../data/ui/preferences.blp:390
 msgid "Scroll Distance"
 msgstr "გადახვევის მანძილი"
 
-#: ../data/ui/preferences.blp:389
+#: ../data/ui/preferences.blp:391
 msgid "Percentage of page height to scroll on click or Page Up/Down"
 msgstr ""
 "გვერდის სიმაღლის პროცენტულობა გადახვევისთვის დაწკაპუნებაზე ან \"Page Up/"
 "Down\""
 
-#: ../data/ui/preferences.blp:400
+#: ../data/ui/preferences.blp:402
 msgid "Drag Sensitivity"
 msgstr "გადათრევის მგრძნობელობა"
 
-#: ../data/ui/preferences.blp:401
+#: ../data/ui/preferences.blp:403
 msgid "Multiplier for drag scrolling sensitivity"
 msgstr "თრევითი გადახვევის მგრძნობელობის მამრავლი"
 
-#: ../data/ui/preferences.blp:413 ../data/ui/reader_settings.blp:54
+#: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:54
 msgid "OCR Translator"
 msgstr ""
 
-#: ../data/ui/preferences.blp:416 ../data/ui/reader_settings.blp:57
+#: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:57
 msgid "OCR Language"
 msgstr ""
 
-#: ../data/ui/preferences.blp:417
+#: ../data/ui/preferences.blp:419
 msgid "Default language to use for OCR text recognitions"
 msgstr ""
 
-#: ../data/ui/preferences.blp:421
+#: ../data/ui/preferences.blp:423
 msgid "Translator"
 msgstr ""
 
-#: ../data/ui/preferences.blp:422
+#: ../data/ui/preferences.blp:424
 msgid "Service to use for translations"
 msgstr ""
 
-#: ../data/ui/preferences.blp:433
+#: ../data/ui/preferences.blp:435
 msgid "Edit Translator Settings"
 msgstr ""
 
-#: ../data/ui/preferences.blp:445
+#: ../data/ui/preferences.blp:447
 msgid "Advanced"
 msgstr "გაფართოებული"
 
-#: ../data/ui/preferences.blp:449
+#: ../data/ui/preferences.blp:451
 msgid "A setting has changed that requires a restart to take effect"
 msgstr "შეიცვალა პარამეტრი რომელიც საჭიროებს გადატვირთვას ეფექტის მისაღებად"
 
-#: ../data/ui/preferences.blp:455
+#: ../data/ui/preferences.blp:457
 msgid "Data"
 msgstr "მონაცემები"
 
-#: ../data/ui/preferences.blp:456
+#: ../data/ui/preferences.blp:458
 msgid "Data not saved in the library"
 msgstr "მონაცემი არ შეინახა ბიბლიოთეკაში"
 
-#: ../data/ui/preferences.blp:459
+#: ../data/ui/preferences.blp:461
 msgid "Clear Chapters Cache and Database"
 msgstr "თავების ქეშის და მონაცემების გასუფთავება"
 
-#: ../data/ui/preferences.blp:474
+#: ../data/ui/preferences.blp:476
 msgid "Clear Chapters Cache and Database on Exit"
 msgstr "გასვლისას თავების ქეშის და მონაცემების გასუფთავება"
 
-#: ../data/ui/preferences.blp:479 ../data/ui/webview.blp:10
+#: ../data/ui/preferences.blp:481 ../data/ui/webview.blp:10
 msgid "WebView"
 msgstr "ვებ-ხედი"
 
-#: ../data/ui/preferences.blp:482
+#: ../data/ui/preferences.blp:484
 msgid "Clear Data"
 msgstr "მონაცემთა გასუფავება"
 
-#: ../data/ui/preferences.blp:501
+#: ../data/ui/preferences.blp:503
 msgid "Use Up-to-date Servers Modules"
 msgstr "განახლებული სერვერების მოდულების გამოყენება"
 
-#: ../data/ui/preferences.blp:502
+#: ../data/ui/preferences.blp:504
 msgid ""
 "An alternative version of the servers modules, installed from the source "
 "code repository and updated at each startup, is used instead of the one "
@@ -846,11 +850,11 @@ msgstr ""
 "დაყენებული და ყოველ ჩართვაზე განახლებადი, ვერსია აპლიკაციასათნ ერთად "
 "მოწყოლილის ნაცვლად."
 
-#: ../data/ui/preferences.blp:506
+#: ../data/ui/preferences.blp:508
 msgid "Suggest Submitting a Bug Report in Case of Error"
 msgstr "შეცდომის შემთხვევაში ხარვეზის მოხსენების გაგზავნის რჩევა"
 
-#: ../data/ui/preferences.blp:507
+#: ../data/ui/preferences.blp:509
 msgid ""
 "If an error occurs with a server (it has been updated or an unexpected case "
 "has arisen), you will be prompted to create a bug report using a pre-"
@@ -860,28 +864,28 @@ msgstr ""
 "გამოჩნდა), წაქეზებულ იქნებით ხარვეზის მოხსენების შესაქმნელად დაფორმატებული, "
 "დაკოპირება-ჩასმადი ტექსტის გამოყენებით."
 
-#: ../data/ui/preferences.blp:512
+#: ../data/ui/preferences.blp:514
 msgid "Credentials Storage"
 msgstr "ავტორიზაციის მონაცემების საცავი"
 
-#: ../data/ui/preferences.blp:515
+#: ../data/ui/preferences.blp:517
 msgid "Allow Plaintext Storage as Fallback"
 msgstr "სათადარიგოდ ღია ტექსტური საცავის ნებართვა"
 
-#: ../data/ui/preferences.blp:516
+#: ../data/ui/preferences.blp:518
 msgid "Used when no keyring backends are found"
 msgstr ""
 "გამოიყენება მაშინ როდესაც გასაღებთა ასხმულის სისტემური მხარეები არ იძებნება"
 
-#: ../data/ui/preferences.blp:521
+#: ../data/ui/preferences.blp:523
 msgid "Tweaks"
 msgstr "მცირე ცვლილებები"
 
-#: ../data/ui/preferences.blp:524
+#: ../data/ui/preferences.blp:526
 msgid "Disable Animations"
 msgstr "ანიმაციების გათიშვა"
 
-#: ../data/ui/preferences.blp:525
+#: ../data/ui/preferences.blp:527
 msgid ""
 "Useful with E Ink e-readers to avoid very choppy and unpleasant animations "
 "(due to the low refresh rate of the screen)"
@@ -890,7 +894,7 @@ msgstr ""
 "ანიმაციების თავიდან ასაცილებლად (ეკრანის დაბალი განახლების სიხშირით "
 "გამოწვეული)"
 
-#: ../data/ui/preferences.blp:529
+#: ../data/ui/preferences.blp:531
 msgid ""
 "This tweak is only intended for users who do not use the GNOME desktop "
 "environment and therefore cannot toggle reduced motion animations globally "

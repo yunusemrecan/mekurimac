@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 01:53+0100\n"
+"POT-Creation-Date: 2026-12-03 23:45+0100\n"
 "PO-Revision-Date: 2026-11-27 14:44+0000\n"
 "Last-Translator: Andrei Stepanov <adem@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/komikku/main/ru/"
@@ -201,7 +201,7 @@ msgstr "Страница редактора категорий в мобильн
 msgid "The Reading history page in mobile format"
 msgstr "Страница истории чтения в мобильном формате"
 
-#: ../data/ui/application_window.blp:56 ../data/ui/preferences.blp:450
+#: ../data/ui/application_window.blp:56 ../data/ui/preferences.blp:452
 msgid "Got it!"
 msgstr "Понятно!"
 
@@ -283,7 +283,7 @@ msgid "Latest Updates"
 msgstr "Последние обновления"
 
 #: ../data/ui/explorer_servers.blp:10 ../data/ui/preferences.blp:221
-#: ../data/ui/preferences.blp:498
+#: ../data/ui/preferences.blp:500
 msgid "Servers"
 msgstr "Серверы"
 
@@ -628,95 +628,99 @@ msgstr ""
 msgid "Reader"
 msgstr "Читалка"
 
-#: ../data/ui/preferences.blp:279
+#: ../data/ui/preferences.blp:278
+msgid "Layout"
+msgstr ""
+
+#: ../data/ui/preferences.blp:281
 msgid "Reading Mode"
 msgstr "Режим чтения"
 
-#: ../data/ui/preferences.blp:282
+#: ../data/ui/preferences.blp:284
 msgid "⬅ Right to Left"
 msgstr "⬅ Справа налево"
 
-#: ../data/ui/preferences.blp:283
+#: ../data/ui/preferences.blp:285
 msgid "➡ Left to Right"
 msgstr "➡ Слева направо"
 
-#: ../data/ui/preferences.blp:284
+#: ../data/ui/preferences.blp:286
 msgid "⬇ Vertical"
 msgstr "⬇ Вертикальный"
 
-#: ../data/ui/preferences.blp:285
+#: ../data/ui/preferences.blp:287
 msgid "⬇ Webtoon"
 msgstr "⬇ Вебтун"
 
-#: ../data/ui/preferences.blp:291
-msgid "Double Page"
-msgstr "Разворот"
-
-#: ../data/ui/preferences.blp:292
-msgid "Use two pages side by side view"
-msgstr "Показывать две страницы рядом друг с другом"
-
-#: ../data/ui/preferences.blp:296 ../data/ui/reader_settings.blp:25
+#: ../data/ui/preferences.blp:293 ../data/ui/reader_settings.blp:25
 msgid "Scaling Filter"
 msgstr "Фильтр масштабирования"
 
-#: ../data/ui/preferences.blp:297
+#: ../data/ui/preferences.blp:294
 msgid "Interpolation method used when scaling images"
 msgstr "Метод интерполяции для масштабирования изображений"
 
-#: ../data/ui/preferences.blp:307 ../data/ui/reader_settings.blp:29
+#: ../data/ui/preferences.blp:304 ../data/ui/reader_settings.blp:29
 msgid "Background Color"
 msgstr "Цвет фона"
 
-#: ../data/ui/preferences.blp:319
+#: ../data/ui/preferences.blp:316
 msgid "Page Numbering"
 msgstr "Нумерация страниц"
 
-#: ../data/ui/preferences.blp:320 ../data/ui/reader_settings.blp:49
+#: ../data/ui/preferences.blp:317 ../data/ui/reader_settings.blp:49
 msgid "Hide the page numbering at the bottom of the screen while reading"
 msgstr "Скрывать нумерацию страниц в нижней части экрана при чтении"
 
-#: ../data/ui/preferences.blp:324
+#: ../data/ui/preferences.blp:321
 msgid "Fullscreen"
 msgstr "Во весь экран"
 
-#: ../data/ui/preferences.blp:325
+#: ../data/ui/preferences.blp:322
 msgid "Automatically enter fullscreen mode"
 msgstr "Автоматически переходить в полноэкранный режим"
 
-#: ../data/ui/preferences.blp:330 ../data/ui/shortcuts.blp:80
+#: ../data/ui/preferences.blp:327 ../data/ui/shortcuts.blp:80
 #: ../data/ui/shortcuts.blp:86 ../data/ui/shortcuts.blp:92
 msgid "Paged Reading Modes"
 msgstr "Режимы чтения страниц"
 
-#: ../data/ui/preferences.blp:331
+#: ../data/ui/preferences.blp:328
 msgid "Right to Left / Left to Right / Vertical"
 msgstr "Справа налево / Слева направо / Вертикальный"
 
-#: ../data/ui/preferences.blp:334 ../data/ui/reader_settings.blp:21
+#: ../data/ui/preferences.blp:331 ../data/ui/reader_settings.blp:21
 msgid "Scaling"
 msgstr "Масштабирование"
 
-#: ../data/ui/preferences.blp:335
+#: ../data/ui/preferences.blp:332
 msgid "Type of scaling to adapt image"
 msgstr "Тип масштабирования изображения"
 
-#: ../data/ui/preferences.blp:347
+#: ../data/ui/preferences.blp:344
+msgid "Double Page"
+msgstr "Разворот"
+
+#: ../data/ui/preferences.blp:345
+msgid "Use two pages side by side view"
+msgstr "Показывать две страницы рядом друг с другом"
+
+#: ../data/ui/preferences.blp:349
 msgid "Landscape Pages Zoom"
 msgstr "Увеличение страниц в альбомной ориентации"
 
-#: ../data/ui/preferences.blp:348 ../data/ui/reader_settings.blp:34
+#: ../data/ui/preferences.blp:350 ../data/ui/reader_settings.blp:34
 msgid ""
 "Zoom page to fit height when page is landscape (Adapt to Screen scaling only)"
 msgstr ""
 "Масштабировать страницу по высоте при её альбомном расположении (только при "
 "масштабировании по размеру экрана)"
 
-#: ../data/ui/preferences.blp:352
+#: ../data/ui/preferences.blp:354
 msgid "Borders Crop"
 msgstr "Обрезка краёв"
 
-#: ../data/ui/preferences.blp:353
+#: ../data/ui/preferences.blp:355
 msgid ""
 "Crop white borders of images\n"
 "\n"
@@ -728,115 +732,115 @@ msgstr ""
 "ПРИМЕЧАНИЕ: Это действие нагружает процессор и может замедлять отрисовку и "
 "анимации, особенно на мобильных устройствах."
 
-#: ../data/ui/preferences.blp:357 ../data/ui/reader_settings.blp:43
+#: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:43
 msgid "Borders Cropping Threshold"
 msgstr "Порог обрезки границ"
 
-#: ../data/ui/preferences.blp:358 ../data/ui/reader_settings.blp:44
+#: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:44
 msgid "Control which pixels are classified as 'white' during borders detection"
 msgstr "Определяет, какие пиксели считаются «белыми» при обнаружении границ"
 
-#: ../data/ui/preferences.blp:363 ../data/ui/shortcuts.blp:98
+#: ../data/ui/preferences.blp:365 ../data/ui/shortcuts.blp:98
 #: ../data/ui/shortcuts.blp:104
 msgid "Webtoon Reading Mode"
 msgstr "Режим чтения «Вебтун»"
 
-#: ../data/ui/preferences.blp:364
+#: ../data/ui/preferences.blp:366
 msgid "Long Strip aka Infinite Vertical Canvas"
 msgstr "Длинная лента или бесконечный вертикальный холст"
 
-#: ../data/ui/preferences.blp:369
+#: ../data/ui/preferences.blp:371
 msgid "Reset to Default"
 msgstr "Сбросить до исходных настроек"
 
-#: ../data/ui/preferences.blp:377
+#: ../data/ui/preferences.blp:379
 msgid "Maximum Width"
 msgstr "Максимальная ширина"
 
-#: ../data/ui/preferences.blp:378
+#: ../data/ui/preferences.blp:380
 msgid "Constrain reader's width to a given maximum size"
 msgstr "Ограничить ширину области чтения заданным максимальным размером"
 
-#: ../data/ui/preferences.blp:388
+#: ../data/ui/preferences.blp:390
 msgid "Scroll Distance"
 msgstr "Расстояние прокрутки"
 
-#: ../data/ui/preferences.blp:389
+#: ../data/ui/preferences.blp:391
 msgid "Percentage of page height to scroll on click or Page Up/Down"
 msgstr ""
 "Процент высоты страницы для прокрутки при щелчке мышью или нажатии Page Up/"
 "Down"
 
-#: ../data/ui/preferences.blp:400
+#: ../data/ui/preferences.blp:402
 msgid "Drag Sensitivity"
 msgstr "Чувствительность перетаскивания"
 
-#: ../data/ui/preferences.blp:401
+#: ../data/ui/preferences.blp:403
 msgid "Multiplier for drag scrolling sensitivity"
 msgstr "Коэффициент чувствительности для прокрутке перетаскиванием"
 
-#: ../data/ui/preferences.blp:413 ../data/ui/reader_settings.blp:54
+#: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:54
 msgid "OCR Translator"
 msgstr "Переводчик OCR"
 
-#: ../data/ui/preferences.blp:416 ../data/ui/reader_settings.blp:57
+#: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:57
 msgid "OCR Language"
 msgstr "Язык OCR"
 
-#: ../data/ui/preferences.blp:417
+#: ../data/ui/preferences.blp:419
 msgid "Default language to use for OCR text recognitions"
 msgstr "Язык по умолчанию для распознавания текста OCR"
 
-#: ../data/ui/preferences.blp:421
+#: ../data/ui/preferences.blp:423
 msgid "Translator"
 msgstr "Переводчик"
 
-#: ../data/ui/preferences.blp:422
+#: ../data/ui/preferences.blp:424
 msgid "Service to use for translations"
 msgstr "Служба для выполнения перевода"
 
-#: ../data/ui/preferences.blp:433
+#: ../data/ui/preferences.blp:435
 msgid "Edit Translator Settings"
 msgstr "Изменить настройки переводчика"
 
-#: ../data/ui/preferences.blp:445
+#: ../data/ui/preferences.blp:447
 msgid "Advanced"
 msgstr "Прочие"
 
-#: ../data/ui/preferences.blp:449
+#: ../data/ui/preferences.blp:451
 msgid "A setting has changed that requires a restart to take effect"
 msgstr ""
 "Изменён параметр, для вступления в силу которого требуется перезагрузка"
 
-#: ../data/ui/preferences.blp:455
+#: ../data/ui/preferences.blp:457
 msgid "Data"
 msgstr "Данные"
 
-#: ../data/ui/preferences.blp:456
+#: ../data/ui/preferences.blp:458
 msgid "Data not saved in the library"
 msgstr "Данные не были сохранены в библиотеке"
 
-#: ../data/ui/preferences.blp:459
+#: ../data/ui/preferences.blp:461
 msgid "Clear Chapters Cache and Database"
 msgstr "Очистить кэш глав и базу данных"
 
-#: ../data/ui/preferences.blp:474
+#: ../data/ui/preferences.blp:476
 msgid "Clear Chapters Cache and Database on Exit"
 msgstr "Очищать кэш глав и базу данных при выходе"
 
-#: ../data/ui/preferences.blp:479 ../data/ui/webview.blp:10
+#: ../data/ui/preferences.blp:481 ../data/ui/webview.blp:10
 msgid "WebView"
 msgstr "Браузер WebView"
 
-#: ../data/ui/preferences.blp:482
+#: ../data/ui/preferences.blp:484
 msgid "Clear Data"
 msgstr "Удалить данные"
 
-#: ../data/ui/preferences.blp:501
+#: ../data/ui/preferences.blp:503
 msgid "Use Up-to-date Servers Modules"
 msgstr "Использовать актуальные серверные модули"
 
-#: ../data/ui/preferences.blp:502
+#: ../data/ui/preferences.blp:504
 msgid ""
 "An alternative version of the servers modules, installed from the source "
 "code repository and updated at each startup, is used instead of the one "
@@ -846,11 +850,11 @@ msgstr ""
 "альтернативная версия серверных модулей, устанавливаемая из репозитория "
 "исходного кода и обновляемая при каждом запуске."
 
-#: ../data/ui/preferences.blp:506
+#: ../data/ui/preferences.blp:508
 msgid "Suggest Submitting a Bug Report in Case of Error"
 msgstr "Предлагать отправку отчёта об ошибке в случае сбоя"
 
-#: ../data/ui/preferences.blp:507
+#: ../data/ui/preferences.blp:509
 msgid ""
 "If an error occurs with a server (it has been updated or an unexpected case "
 "has arisen), you will be prompted to create a bug report using a pre-"
@@ -860,29 +864,29 @@ msgstr ""
 "непредвиденный случай), вам будет предложено создать отчёт об ошибке, "
 "используя предварительно отформатированный текст для копирования/вставки."
 
-#: ../data/ui/preferences.blp:512
+#: ../data/ui/preferences.blp:514
 msgid "Credentials Storage"
 msgstr "Хранение учётных данных"
 
-#: ../data/ui/preferences.blp:515
+#: ../data/ui/preferences.blp:517
 msgid "Allow Plaintext Storage as Fallback"
 msgstr "Разрешить хранение в виде простого текста как запасной вариант"
 
-#: ../data/ui/preferences.blp:516
+#: ../data/ui/preferences.blp:518
 msgid "Used when no keyring backends are found"
 msgstr ""
 "Используется, если не найдено ни одного приложения управляющего связками "
 "ключей"
 
-#: ../data/ui/preferences.blp:521
+#: ../data/ui/preferences.blp:523
 msgid "Tweaks"
 msgstr "Тонкие настройки"
 
-#: ../data/ui/preferences.blp:524
+#: ../data/ui/preferences.blp:526
 msgid "Disable Animations"
 msgstr "Отключить анимацию"
 
-#: ../data/ui/preferences.blp:525
+#: ../data/ui/preferences.blp:527
 msgid ""
 "Useful with E Ink e-readers to avoid very choppy and unpleasant animations "
 "(due to the low refresh rate of the screen)"
@@ -890,7 +894,7 @@ msgstr ""
 "Используется в электронных читалках E-Ink, чтобы избежать дёрганой и "
 "неприятной анимации (из-за низкой частоты обновления экрана)"
 
-#: ../data/ui/preferences.blp:529
+#: ../data/ui/preferences.blp:531
 msgid ""
 "This tweak is only intended for users who do not use the GNOME desktop "
 "environment and therefore cannot toggle reduced motion animations globally "

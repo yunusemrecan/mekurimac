@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 1.12.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 01:53+0100\n"
+"POT-Creation-Date: 2026-12-03 23:45+0100\n"
 "PO-Revision-Date: 2026-09-21 22:06+0000\n"
 "Last-Translator: Stysusss <158248053+stysus@users.noreply.github.com>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/komikku/main/"
@@ -203,7 +203,7 @@ msgstr "Halaman penyunting Kategori dalam format mobile"
 msgid "The Reading history page in mobile format"
 msgstr "Halaman Riwayat baca dalam format mobile"
 
-#: ../data/ui/application_window.blp:56 ../data/ui/preferences.blp:450
+#: ../data/ui/application_window.blp:56 ../data/ui/preferences.blp:452
 msgid "Got it!"
 msgstr "Mengerti!"
 
@@ -285,7 +285,7 @@ msgid "Latest Updates"
 msgstr "Pembaruan Terkini"
 
 #: ../data/ui/explorer_servers.blp:10 ../data/ui/preferences.blp:221
-#: ../data/ui/preferences.blp:498
+#: ../data/ui/preferences.blp:500
 msgid "Servers"
 msgstr "Server"
 
@@ -630,95 +630,99 @@ msgstr ""
 msgid "Reader"
 msgstr "Pembaca"
 
-#: ../data/ui/preferences.blp:279
+#: ../data/ui/preferences.blp:278
+msgid "Layout"
+msgstr ""
+
+#: ../data/ui/preferences.blp:281
 msgid "Reading Mode"
 msgstr "Mode Baca"
 
-#: ../data/ui/preferences.blp:282
+#: ../data/ui/preferences.blp:284
 msgid "⬅ Right to Left"
 msgstr "⬅ Kanan ke Kiri"
 
-#: ../data/ui/preferences.blp:283
+#: ../data/ui/preferences.blp:285
 msgid "➡ Left to Right"
 msgstr "➡ Kiri ke Kanan"
 
-#: ../data/ui/preferences.blp:284
+#: ../data/ui/preferences.blp:286
 msgid "⬇ Vertical"
 msgstr "⬇ Vertikal"
 
-#: ../data/ui/preferences.blp:285
+#: ../data/ui/preferences.blp:287
 msgid "⬇ Webtoon"
 msgstr "⬇ Webtoon"
 
-#: ../data/ui/preferences.blp:291
-msgid "Double Page"
-msgstr ""
-
-#: ../data/ui/preferences.blp:292
-msgid "Use two pages side by side view"
-msgstr ""
-
-#: ../data/ui/preferences.blp:296 ../data/ui/reader_settings.blp:25
+#: ../data/ui/preferences.blp:293 ../data/ui/reader_settings.blp:25
 msgid "Scaling Filter"
 msgstr "Filter Skala"
 
-#: ../data/ui/preferences.blp:297
+#: ../data/ui/preferences.blp:294
 msgid "Interpolation method used when scaling images"
 msgstr "Metode interpolasi saat menskalakan gambar"
 
-#: ../data/ui/preferences.blp:307 ../data/ui/reader_settings.blp:29
+#: ../data/ui/preferences.blp:304 ../data/ui/reader_settings.blp:29
 msgid "Background Color"
 msgstr "Warna Latar Belakang"
 
-#: ../data/ui/preferences.blp:319
+#: ../data/ui/preferences.blp:316
 msgid "Page Numbering"
 msgstr "Penomoran Halaman"
 
-#: ../data/ui/preferences.blp:320 ../data/ui/reader_settings.blp:49
+#: ../data/ui/preferences.blp:317 ../data/ui/reader_settings.blp:49
 msgid "Hide the page numbering at the bottom of the screen while reading"
 msgstr "Sembunyikan penomoran halaman di bagian bawah layar saat membaca"
 
-#: ../data/ui/preferences.blp:324
+#: ../data/ui/preferences.blp:321
 msgid "Fullscreen"
 msgstr "Layar Penuh"
 
-#: ../data/ui/preferences.blp:325
+#: ../data/ui/preferences.blp:322
 msgid "Automatically enter fullscreen mode"
 msgstr "Masuk ke mode layar penuh secara otomatis"
 
-#: ../data/ui/preferences.blp:330 ../data/ui/shortcuts.blp:80
+#: ../data/ui/preferences.blp:327 ../data/ui/shortcuts.blp:80
 #: ../data/ui/shortcuts.blp:86 ../data/ui/shortcuts.blp:92
 msgid "Paged Reading Modes"
 msgstr "Mode Membaca Berhalaman"
 
-#: ../data/ui/preferences.blp:331
+#: ../data/ui/preferences.blp:328
 msgid "Right to Left / Left to Right / Vertical"
 msgstr "Kanan ke Kiri / Kiri ke Kanan / Vertikal"
 
-#: ../data/ui/preferences.blp:334 ../data/ui/reader_settings.blp:21
+#: ../data/ui/preferences.blp:331 ../data/ui/reader_settings.blp:21
 msgid "Scaling"
 msgstr "Penskalaan"
 
-#: ../data/ui/preferences.blp:335
+#: ../data/ui/preferences.blp:332
 msgid "Type of scaling to adapt image"
 msgstr "Jenis penskalaan untuk menyesuaikan gambar"
 
-#: ../data/ui/preferences.blp:347
+#: ../data/ui/preferences.blp:344
+msgid "Double Page"
+msgstr ""
+
+#: ../data/ui/preferences.blp:345
+msgid "Use two pages side by side view"
+msgstr ""
+
+#: ../data/ui/preferences.blp:349
 msgid "Landscape Pages Zoom"
 msgstr "Perbesaran Halaman Lanskap"
 
-#: ../data/ui/preferences.blp:348 ../data/ui/reader_settings.blp:34
+#: ../data/ui/preferences.blp:350 ../data/ui/reader_settings.blp:34
 msgid ""
 "Zoom page to fit height when page is landscape (Adapt to Screen scaling only)"
 msgstr ""
 "Perbesar halaman agar sesuai dengan tinggi saat halaman dalam bentuk lanskap "
 "(hanya menyesuaikan dengan penskalaan Layar)"
 
-#: ../data/ui/preferences.blp:352
+#: ../data/ui/preferences.blp:354
 msgid "Borders Crop"
 msgstr "Pangkas Tepi"
 
-#: ../data/ui/preferences.blp:353
+#: ../data/ui/preferences.blp:355
 msgid ""
 "Crop white borders of images\n"
 "\n"
@@ -730,115 +734,115 @@ msgstr ""
 "CATATAN: Membutuhkan lebih banyak penggunaan CPU dan dapat menyebabkan "
 "lambatnya rendering dan animasi, terutama pada perangkat seluler."
 
-#: ../data/ui/preferences.blp:357 ../data/ui/reader_settings.blp:43
+#: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:43
 msgid "Borders Cropping Threshold"
 msgstr "Ambang Pemotongan Batas"
 
-#: ../data/ui/preferences.blp:358 ../data/ui/reader_settings.blp:44
+#: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:44
 msgid "Control which pixels are classified as 'white' during borders detection"
 msgstr "Mengatur piksel yang dianggap sebagai “putih” saat mendeteksi batas"
 
-#: ../data/ui/preferences.blp:363 ../data/ui/shortcuts.blp:98
+#: ../data/ui/preferences.blp:365 ../data/ui/shortcuts.blp:98
 #: ../data/ui/shortcuts.blp:104
 msgid "Webtoon Reading Mode"
 msgstr "Mode Membaca Webtoon"
 
-#: ../data/ui/preferences.blp:364
+#: ../data/ui/preferences.blp:366
 msgid "Long Strip aka Infinite Vertical Canvas"
 msgstr "Strip Panjang alias Kanvas Vertikal Tak Terbatas"
 
-#: ../data/ui/preferences.blp:369
+#: ../data/ui/preferences.blp:371
 msgid "Reset to Default"
 msgstr "Atur Ulang ke Default"
 
-#: ../data/ui/preferences.blp:377
+#: ../data/ui/preferences.blp:379
 msgid "Maximum Width"
 msgstr "Lebar Maksimum"
 
-#: ../data/ui/preferences.blp:378
+#: ../data/ui/preferences.blp:380
 msgid "Constrain reader's width to a given maximum size"
 msgstr "Batasi lebar pembaca hingga ukuran maksimum yang ditentukan"
 
-#: ../data/ui/preferences.blp:388
+#: ../data/ui/preferences.blp:390
 msgid "Scroll Distance"
 msgstr "Jarak Gulir"
 
-#: ../data/ui/preferences.blp:389
+#: ../data/ui/preferences.blp:391
 msgid "Percentage of page height to scroll on click or Page Up/Down"
 msgstr ""
 "Persentase tinggi halaman yang digulir saat mengeklik atau menekan Page Up/"
 "Down"
 
-#: ../data/ui/preferences.blp:400
+#: ../data/ui/preferences.blp:402
 msgid "Drag Sensitivity"
 msgstr "Sensitivitas Seret"
 
-#: ../data/ui/preferences.blp:401
+#: ../data/ui/preferences.blp:403
 msgid "Multiplier for drag scrolling sensitivity"
 msgstr "Pengali sensitivitas gulir saat menyeret"
 
-#: ../data/ui/preferences.blp:413 ../data/ui/reader_settings.blp:54
+#: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:54
 msgid "OCR Translator"
 msgstr "Penerjemah OCR"
 
-#: ../data/ui/preferences.blp:416 ../data/ui/reader_settings.blp:57
+#: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:57
 msgid "OCR Language"
 msgstr "Bahasa OCR"
 
-#: ../data/ui/preferences.blp:417
+#: ../data/ui/preferences.blp:419
 msgid "Default language to use for OCR text recognitions"
 msgstr "Bahasa default yang digunakan untuk pengenalan teks OCR"
 
-#: ../data/ui/preferences.blp:421
+#: ../data/ui/preferences.blp:423
 msgid "Translator"
 msgstr "Penerjemah"
 
-#: ../data/ui/preferences.blp:422
+#: ../data/ui/preferences.blp:424
 msgid "Service to use for translations"
 msgstr "Layanan yang digunakan untuk menerjemahkan"
 
-#: ../data/ui/preferences.blp:433
+#: ../data/ui/preferences.blp:435
 msgid "Edit Translator Settings"
 msgstr "Edit Pengaturan Penerjemah"
 
-#: ../data/ui/preferences.blp:445
+#: ../data/ui/preferences.blp:447
 msgid "Advanced"
 msgstr "Tingkat Lanjut"
 
-#: ../data/ui/preferences.blp:449
+#: ../data/ui/preferences.blp:451
 msgid "A setting has changed that requires a restart to take effect"
 msgstr ""
 "Pengaturan telah berubah. Mulai ulang diperlukan agar perubahan diterapkan"
 
-#: ../data/ui/preferences.blp:455
+#: ../data/ui/preferences.blp:457
 msgid "Data"
 msgstr "Data"
 
-#: ../data/ui/preferences.blp:456
+#: ../data/ui/preferences.blp:458
 msgid "Data not saved in the library"
 msgstr "Data tidak tersimpan di perpustakaan"
 
-#: ../data/ui/preferences.blp:459
+#: ../data/ui/preferences.blp:461
 msgid "Clear Chapters Cache and Database"
 msgstr "Hapus Cache dan Basis Data Bab"
 
-#: ../data/ui/preferences.blp:474
+#: ../data/ui/preferences.blp:476
 msgid "Clear Chapters Cache and Database on Exit"
 msgstr "Hapus Cache dan Basis Data Bab Saat Keluar"
 
-#: ../data/ui/preferences.blp:479 ../data/ui/webview.blp:10
+#: ../data/ui/preferences.blp:481 ../data/ui/webview.blp:10
 msgid "WebView"
 msgstr "WebView"
 
-#: ../data/ui/preferences.blp:482
+#: ../data/ui/preferences.blp:484
 msgid "Clear Data"
 msgstr "Hapus Data"
 
-#: ../data/ui/preferences.blp:501
+#: ../data/ui/preferences.blp:503
 msgid "Use Up-to-date Servers Modules"
 msgstr "Gunakan Modul Server Terbaru"
 
-#: ../data/ui/preferences.blp:502
+#: ../data/ui/preferences.blp:504
 msgid ""
 "An alternative version of the servers modules, installed from the source "
 "code repository and updated at each startup, is used instead of the one "
@@ -848,11 +852,11 @@ msgstr ""
 "diperbarui setiap kali aplikasi dimulai, digunakan sebagai pengganti modul "
 "yang disertakan bersama aplikasi."
 
-#: ../data/ui/preferences.blp:506
+#: ../data/ui/preferences.blp:508
 msgid "Suggest Submitting a Bug Report in Case of Error"
 msgstr "Disarankan untuk Mengirimkan Laporan Bug Jika Terjadi Kesalahan"
 
-#: ../data/ui/preferences.blp:507
+#: ../data/ui/preferences.blp:509
 msgid ""
 "If an error occurs with a server (it has been updated or an unexpected case "
 "has arisen), you will be prompted to create a bug report using a pre-"
@@ -862,27 +866,27 @@ msgstr ""
 "kondisi yang tidak terduga), Anda akan diminta untuk membuat laporan bug "
 "menggunakan teks yang telah diformat dan siap disalin/tempel."
 
-#: ../data/ui/preferences.blp:512
+#: ../data/ui/preferences.blp:514
 msgid "Credentials Storage"
 msgstr "Penyimpanan Kredensial"
 
-#: ../data/ui/preferences.blp:515
+#: ../data/ui/preferences.blp:517
 msgid "Allow Plaintext Storage as Fallback"
 msgstr "Izinkan Penyimpanan Teks Biasa sebagai Opsi Cadangan"
 
-#: ../data/ui/preferences.blp:516
+#: ../data/ui/preferences.blp:518
 msgid "Used when no keyring backends are found"
 msgstr "Digunakan ketika tidak ada backend keyring yang ditemukan"
 
-#: ../data/ui/preferences.blp:521
+#: ../data/ui/preferences.blp:523
 msgid "Tweaks"
 msgstr "Oprekan"
 
-#: ../data/ui/preferences.blp:524
+#: ../data/ui/preferences.blp:526
 msgid "Disable Animations"
 msgstr "Nonaktifkan Animasi"
 
-#: ../data/ui/preferences.blp:525
+#: ../data/ui/preferences.blp:527
 msgid ""
 "Useful with E Ink e-readers to avoid very choppy and unpleasant animations "
 "(due to the low refresh rate of the screen)"
@@ -890,7 +894,7 @@ msgstr ""
 "Berguna untuk e-reader E Ink, menghindari animasi yang patah-patah dan tidak "
 "elok (karena kecepatan penyegaran layar yang rendah)"
 
-#: ../data/ui/preferences.blp:529
+#: ../data/ui/preferences.blp:531
 msgid ""
 "This tweak is only intended for users who do not use the GNOME desktop "
 "environment and therefore cannot toggle reduced motion animations globally "
