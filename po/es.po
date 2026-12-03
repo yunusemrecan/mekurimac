@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 0.30.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 00:53+0100\n"
+"POT-Creation-Date: 2026-12-01 01:53+0100\n"
 "PO-Revision-Date: 2026-07-20 17:01+0000\n"
 "Last-Translator: Libre <6n0n1m0s@proton.me>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/komikku/main/es/"
@@ -499,6 +499,10 @@ msgstr "Degradado linear"
 #: ../data/ui/preferences.blp:94
 msgid "Blurred cover"
 msgstr "Portada desenfocada"
+
+#: ../data/ui/preferences.blp:101
+msgid "Notifications"
+msgstr ""
 
 #: ../data/ui/preferences.blp:104
 msgid "Desktop Notifications"
@@ -2174,16 +2178,16 @@ msgstr "Sin capítulo anterior."
 msgid "This chapter is inaccessible."
 msgstr "Este capítulo es inaccesible."
 
-#: ../komikku/reader/pagers/page.py:415
+#: ../komikku/reader/pagers/page.py:405
 msgid "Failed to load image"
 msgstr "Error al cargar la imagen"
 
-#: ../komikku/reader/pagers/page.py:417
+#: ../komikku/reader/pagers/page.py:407
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr "Archivo corrupto o formato de imagen no soportada ({0})"
 
-#: ../komikku/reader/pagers/page.py:538
+#: ../komikku/reader/pagers/page.py:528
 msgid "Retry"
 msgstr "Reintentar"
 

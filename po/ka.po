@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 50.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 00:53+0100\n"
+"POT-Creation-Date: 2026-12-01 01:53+0100\n"
 "PO-Revision-Date: 2026-07-28 14:01+0000\n"
 "Last-Translator: David Gogniashvili <gogniashvili.dg@gmail.com>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/komikku/main/ka/"
@@ -497,6 +497,10 @@ msgstr "წრფივი გრადიენტი"
 #: ../data/ui/preferences.blp:94
 msgid "Blurred cover"
 msgstr "ბუნდრი საფარი"
+
+#: ../data/ui/preferences.blp:101
+msgid "Notifications"
+msgstr ""
 
 #: ../data/ui/preferences.blp:104
 msgid "Desktop Notifications"
@@ -2165,16 +2169,16 @@ msgstr "წინა თავი არ არის."
 msgid "This chapter is inaccessible."
 msgstr "ეს თავი მიუწვდომელია."
 
-#: ../komikku/reader/pagers/page.py:415
+#: ../komikku/reader/pagers/page.py:405
 msgid "Failed to load image"
 msgstr "გამოსახულების ჩატვირთვის შეცდომა"
 
-#: ../komikku/reader/pagers/page.py:417
+#: ../komikku/reader/pagers/page.py:407
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr "კორუმპირებული ფაილი ან მხარდაუჭერილი გამოსახულების ფორმატი ({0})"
 
-#: ../komikku/reader/pagers/page.py:538
+#: ../komikku/reader/pagers/page.py:528
 msgid "Retry"
 msgstr "თავიდან ცდა"
 

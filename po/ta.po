@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 1.64.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 00:53+0100\n"
+"POT-Creation-Date: 2026-12-01 01:53+0100\n"
 "PO-Revision-Date: 2026-03-22 00:09+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/komikku/main/ta/>\n"
@@ -490,6 +490,10 @@ msgstr "நேரியல் சாய்வு"
 #: ../data/ui/preferences.blp:94
 msgid "Blurred cover"
 msgstr "மங்கலான கவர்"
+
+#: ../data/ui/preferences.blp:101
+msgid "Notifications"
+msgstr ""
 
 #: ../data/ui/preferences.blp:104
 msgid "Desktop Notifications"
@@ -2136,16 +2140,16 @@ msgstr "முந்தைய அத்தியாயம் எதுவும�
 msgid "This chapter is inaccessible."
 msgstr "இந்த அத்தியாயம் அணுக முடியாதது."
 
-#: ../komikku/reader/pagers/page.py:415
+#: ../komikku/reader/pagers/page.py:405
 msgid "Failed to load image"
 msgstr "படத்தை ஏற்றுவதில் தோல்வி"
 
-#: ../komikku/reader/pagers/page.py:417
+#: ../komikku/reader/pagers/page.py:407
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr ""
 
-#: ../komikku/reader/pagers/page.py:538
+#: ../komikku/reader/pagers/page.py:528
 msgid "Retry"
 msgstr "மீண்டும் முயற்சிக்கவும்"
 

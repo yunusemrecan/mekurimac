@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 1.41.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 00:53+0100\n"
+"POT-Creation-Date: 2026-12-01 01:53+0100\n"
 "PO-Revision-Date: 2026-11-21 20:49+0000\n"
 "Last-Translator: Karthik Yadav <mail@karthikyadav.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/komikku/main/hi/>\n"
@@ -484,6 +484,10 @@ msgstr ""
 
 #: ../data/ui/preferences.blp:94
 msgid "Blurred cover"
+msgstr ""
+
+#: ../data/ui/preferences.blp:101
+msgid "Notifications"
 msgstr ""
 
 #: ../data/ui/preferences.blp:104
@@ -2116,16 +2120,16 @@ msgstr "कोई पिछला अध्याय नहीं है।"
 msgid "This chapter is inaccessible."
 msgstr "यह अध्याय अप्राप्य है।"
 
-#: ../komikku/reader/pagers/page.py:415
+#: ../komikku/reader/pagers/page.py:405
 msgid "Failed to load image"
 msgstr "छवि लोड करने में विफल"
 
-#: ../komikku/reader/pagers/page.py:417
+#: ../komikku/reader/pagers/page.py:407
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr ""
 
-#: ../komikku/reader/pagers/page.py:538
+#: ../komikku/reader/pagers/page.py:528
 msgid "Retry"
 msgstr "पुन: प्रयास"
 

@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 00:53+0100\n"
+"POT-Creation-Date: 2026-12-01 01:53+0100\n"
 "PO-Revision-Date: 2026-02-27 13:11+0000\n"
 "Last-Translator: Ahmet <teaqaria@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/komikku/main/tr/"
@@ -500,6 +500,10 @@ msgstr "Düz Gradyan"
 
 #: ../data/ui/preferences.blp:94
 msgid "Blurred cover"
+msgstr ""
+
+#: ../data/ui/preferences.blp:101
+msgid "Notifications"
 msgstr ""
 
 #: ../data/ui/preferences.blp:104
@@ -2142,16 +2146,16 @@ msgstr "Önceki bölüm yok."
 msgid "This chapter is inaccessible."
 msgstr "Bu bölüme erişilemiyor."
 
-#: ../komikku/reader/pagers/page.py:415
+#: ../komikku/reader/pagers/page.py:405
 msgid "Failed to load image"
 msgstr "Görsel yüklenemedi"
 
-#: ../komikku/reader/pagers/page.py:417
+#: ../komikku/reader/pagers/page.py:407
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr ""
 
-#: ../komikku/reader/pagers/page.py:538
+#: ../komikku/reader/pagers/page.py:528
 msgid "Retry"
 msgstr "Yeniden Dene"
 

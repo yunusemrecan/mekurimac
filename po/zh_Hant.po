@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 1.25.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 00:53+0100\n"
+"POT-Creation-Date: 2026-12-01 01:53+0100\n"
 "PO-Revision-Date: 2024-05-07 02:07+0000\n"
 "Last-Translator: happylittle7 <Lance20501@gmail.com>\n"
 "Language-Team: Chinese (Traditional) <https://hosted.weblate.org/projects/"
@@ -483,6 +483,10 @@ msgstr ""
 
 #: ../data/ui/preferences.blp:94
 msgid "Blurred cover"
+msgstr ""
+
+#: ../data/ui/preferences.blp:101
+msgid "Notifications"
 msgstr ""
 
 #: ../data/ui/preferences.blp:104
@@ -2092,16 +2096,16 @@ msgstr "沒有前一章。"
 msgid "This chapter is inaccessible."
 msgstr "此章節無法訪問。"
 
-#: ../komikku/reader/pagers/page.py:415
+#: ../komikku/reader/pagers/page.py:405
 msgid "Failed to load image"
 msgstr "無法載入圖檔"
 
-#: ../komikku/reader/pagers/page.py:417
+#: ../komikku/reader/pagers/page.py:407
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr ""
 
-#: ../komikku/reader/pagers/page.py:538
+#: ../komikku/reader/pagers/page.py:528
 msgid "Retry"
 msgstr "重試"
 

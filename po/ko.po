@@ -9,11 +9,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 1.96.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 00:53+0100\n"
+"POT-Creation-Date: 2026-12-01 01:53+0100\n"
 "PO-Revision-Date: 2026-11-27 14:44+0000\n"
 "Last-Translator: on9686 <on9686@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Korean <https://hosted.weblate.org/projects/komikku/main/ko/>"
-"\n"
+"Language-Team: Korean <https://hosted.weblate.org/projects/komikku/main/ko/"
+">\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -491,6 +491,10 @@ msgstr "선형 그라데이션"
 #: ../data/ui/preferences.blp:94
 msgid "Blurred cover"
 msgstr "흐릿한 표지"
+
+#: ../data/ui/preferences.blp:101
+msgid "Notifications"
+msgstr ""
 
 #: ../data/ui/preferences.blp:104
 msgid "Desktop Notifications"
@@ -2131,16 +2135,16 @@ msgstr "이전 챕터가 없습니다."
 msgid "This chapter is inaccessible."
 msgstr "이 챕터에 접근할 수 없습니다."
 
-#: ../komikku/reader/pagers/page.py:415
+#: ../komikku/reader/pagers/page.py:405
 msgid "Failed to load image"
 msgstr "이미지를 불러오지 못했습니다"
 
-#: ../komikku/reader/pagers/page.py:417
+#: ../komikku/reader/pagers/page.py:407
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr "손상된 파일이거나 지원하지 않는 이미지 형식입니다 ({0})"
 
-#: ../komikku/reader/pagers/page.py:538
+#: ../komikku/reader/pagers/page.py:528
 msgid "Retry"
 msgstr "다시 시도"
 
