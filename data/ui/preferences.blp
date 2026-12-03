@@ -98,7 +98,7 @@ template $PreferencesDialog : Adw.PreferencesDialog {
     }
 
     Adw.PreferencesGroup {
-      title: _('Notifications');
+      title: _("Notifications");
 
       Adw.SwitchRow desktop_notifications_switch {
         title: _("Desktop Notifications");
@@ -275,6 +275,8 @@ template $PreferencesDialog : Adw.PreferencesDialog {
     icon-name: "view-paged-symbolic";
 
     Adw.PreferencesGroup {
+      title: _("Layout");
+
       Adw.ComboRow reading_mode_row {
         title: _("Reading Mode");
         model: StringList {
@@ -285,11 +287,6 @@ template $PreferencesDialog : Adw.PreferencesDialog {
             _("⬇ Webtoon"),
           ]
         };
-      }
-
-      Adw.SwitchRow double_page_switch {
-        title: _("Double Page");
-        subtitle: _("Use two pages side by side view");
       }
 
       Adw.ComboRow scaling_filter_row {
@@ -341,6 +338,11 @@ template $PreferencesDialog : Adw.PreferencesDialog {
             _("Original Size"),
           ]
         };
+      }
+
+      Adw.SwitchRow double_page_switch {
+        title: _("Double Page");
+        subtitle: _("Use two pages side by side view");
       }
 
       Adw.SwitchRow landscape_zoom_switch {
