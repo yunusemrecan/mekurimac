@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2019-2025 Valéry Febvre
+# SPDX-FileCopyrightText: 2019-2026 Valéry Febvre
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Author: Valéry Febvre <vfebvre@easter-eggs.com>
 
@@ -24,6 +24,15 @@ SERVER_NAME = 'MangaDex'
 
 CHAPTERS_PER_REQUEST = 100
 SEARCH_RESULTS_LIMIT = 50
+
+EXCLUDED_GROUPS = [
+    '5fed0576-8b94-4f9a-b6a7-08eecd69800d',  # Azuki
+    '06a9fecb-b608-4f19-b93c-7caab06b7f44',  # Bilibili
+    '8d8ecf83-8d42-4f8c-add8-60963f9f28d9',  # Comikey
+    'caa63201-4a17-4b7f-95ff-ed884a2b7e60',  # INKR
+    '319c1b10-cbd0-4f55-a46e-c4ee17e65139',  # Manga Hot
+    '4f1de6a2-f0c5-4ac5-bce5-02c7dbb67deb',  # MANGA Plus
+]
 
 
 class Mangadex(Server):
@@ -245,17 +254,17 @@ class Mangadex(Server):
         resp_json = r.json()
 
         data = initial_data.copy()
-        data.update(dict(
-            slug=slug,
-            authors=[],
-            scanlators=[],
-            genres=[],
-            status=None,
-            cover=None,
-            synopsis=None,
-            chapters=[],
-            server_id=self.id,
-        ))
+        data.update({
+            'slug': slug,
+            'authors': [],
+            'scanlators': [],
+            'genres': [],
+            'status': None,
+            'cover': None,
+            'synopsis': None,
+            'chapters': [],
+            'server_id': self.id,
+        })
 
         attributes = resp_json['data']['attributes']
 
@@ -313,14 +322,14 @@ class Mangadex(Server):
             title += f'- {attributes["title"]}'
 
         scanlators = [rel['attributes']['name'] for rel in data['relationships'] if rel['type'] == 'scanlation_group']
-        data = dict(
-            num=attributes['chapter'],
-            num_volume=attributes['volume'],
-            title=title,
-            pages=[dict(index=page, image=None) for page in range(0, attributes['pages'])],
-            date=convert_date_string(attributes['publishAt'].split('T')[0], format='%Y-%m-%d'),
-            scanlators=scanlators,
-        )
+        data = {
+            'num': attributes['chapter'],
+            'num_volume': attributes['volume'],
+            'title': title,
+            'pages': [{'index': page, 'image': None} for page in range(0, attributes['pages'])],
+            'date': convert_date_string(attributes['publishAt'].split('T')[0], format='%Y-%m-%d'),
+            'scanlators': scanlators,
+        }
 
         return data
 
@@ -336,6 +345,7 @@ class Mangadex(Server):
                 'order[chapter]': 'asc',
                 'includes[]': ['scanlation_group'],
                 'includeExternalUrl': 0,
+                'excludedGroups[]': EXCLUDED_GROUPS,
                 'contentRating[]': ['safe', 'suggestive', 'erotica', 'pornographic'],
             })
             if r.status_code == 204:
@@ -361,14 +371,14 @@ class Mangadex(Server):
 
                 scanlators = [rel['attributes']['name'] for rel in chapter['relationships'] if rel['type'] == 'scanlation_group']
 
-                data = dict(
-                    slug=chapter['id'],
-                    title=title,
-                    num=attributes['chapter'],
-                    num_volume=attributes['volume'],
-                    date=convert_date_string(attributes['publishAt'].split('T')[0], format='%Y-%m-%d'),
-                    scanlators=scanlators,
-                )
+                data = {
+                    'slug': chapter['id'],
+                    'title': title,
+                    'num': attributes['chapter'],
+                    'num_volume': attributes['volume'],
+                    'date': convert_date_string(attributes['publishAt'].split('T')[0], format='%Y-%m-%d'),
+                    'scanlators': scanlators,
+                }
                 chapters.append(data)
 
             if len(results) < CHAPTERS_PER_REQUEST:
@@ -412,11 +422,11 @@ class Mangadex(Server):
         if not mime_type.startswith('image'):
             return None
 
-        return dict(
-            buffer=r.content,
-            mime_type=mime_type,
-            name=slug,
-        )
+        return {
+            'buffer': r.content,
+            'mime_type': mime_type,
+            'name': slug,
+        }
 
     def get_manga_url(self, slug, url):
         """
@@ -430,7 +440,11 @@ class Mangadex(Server):
             'contentRating[]': ratings,
             'includes[]': ['manga'],
             'translatedLanguage[]': [self.lang_code],
-            'order[readableAt]': 'desc',
+            'includeFutureUpdates': 0,
+            'includeFuturePublishAt': 0,
+            'includeEmptyPages': 0,
+            'excludedGroups[]': EXCLUDED_GROUPS,
+            'order[publishAt]': 'desc',
         }
 
         r = self.session_get(self.api_chapter_base, params=params)
@@ -504,9 +518,8 @@ class Mangadex(Server):
             'publicationDemographic[]': publication_demographics,
             'availableTranslatedLanguage[]': [self.lang_code, ],
         }
-        if orderby == 'latest':
-            params['order[latestUploadedChapter]'] = 'desc'
-        elif orderby == 'populars':
+        if orderby == 'populars':
+            params['hasAvailableChapters'] = 'true'
             params['order[followedCount]'] = 'desc'
         else:
             params['order[title]'] = 'asc'
@@ -529,11 +542,11 @@ class Mangadex(Server):
                     break
 
             if name:
-                results.append(dict(
-                    slug=item['id'],
-                    name=name,
-                    cover=cover,
-                ))
+                results.append({
+                    'slug': item['id'],
+                    'name': name,
+                    'cover': cover,
+                })
             else:
                 logger.warning('Ignoring result {}, missing name'.format(item['id']))
 
