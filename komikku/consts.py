@@ -273,13 +273,13 @@ CREDITS = {
 
 RELEASE_NOTES = """
 <ul>
-    <li>[Servers] Anime-Sama (FR): Update</li>
-    <li>[Servers] Asura Scans (EN): Update</li>
-    <li>[Servers] Manga Mana (FR): Disabled</li>
-    <li>[Servers] MangaWorld (IT): Update</li>
-    <li>[Servers] NHentai (EN//JA/ZH): Update</li>
-    <li>[Servers] Phenix Scans (FR): Disabled</li>
-    <li>[L10n] Updated French, Hindi, Italian, Korean, Portuguese (Brazil), Russian and Ukrainian translations</li>
+    <li>[Servers] JManga (JA): Update</li>
+    <li>[Servers] Lelscan (FR): Update</li>
+    <li>[Servers] M440.in (ES): Fixed `Most popular`</li>
+    <li>[Servers] MangaDex (multi): Improved `Latest Updates`</li>
+    <li>[Servers] Niadd (DE/ES/FR/IT/pt_BR/RU): Update</li>
+    <li>[Servers] SushiScan (FR): Disabled</li>
+    <li>[L10n] Updated French, Russian and Ukrainian translations</li>
 </ul>
 <p>Happy reading.</p>
 """
