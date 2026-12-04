@@ -416,6 +416,17 @@ def retry_session(session=None, retries=3, allowed_methods=['GET'], backoff_fact
     return session
 
 
+def sanitize_relpath(path):
+    """Clean up a relative path"""
+    # Not a relative path
+    path = path.lstrip('/')
+
+    # Remove `./`, `../`, `.../` etc. segments
+    path = re.sub(r'\.+/', '', path)
+
+    return path
+
+
 def skip_past(haystack, needle):
     if (idx := haystack.find(needle)) >= 0:
         return idx + len(needle)

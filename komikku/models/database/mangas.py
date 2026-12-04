@@ -31,6 +31,7 @@ from komikku.utils import get_data_dir
 from komikku.utils import is_number
 from komikku.utils import markdown_to_markup
 from komikku.utils import remove_number_leading_zero
+from komikku.utils import sanitize_relpath
 from komikku.utils import trunc_filename
 
 logger = logging.getLogger(__name__)
@@ -312,9 +313,9 @@ class Manga:
     @property
     def path(self):
         if self.in_library:
-            return os.path.join(get_data_dir(), self.dir_name, trunc_filename(self.name))
+            return os.path.join(get_data_dir(), self.dir_name, trunc_filename(sanitize_relpath(self.name)))
 
-        return os.path.join(get_cached_data_dir(), self.dir_name, trunc_filename(self.name))
+        return os.path.join(get_cached_data_dir(), self.dir_name, trunc_filename(sanitize_relpath(self.name)))
 
     @property
     def server(self):
@@ -717,7 +718,7 @@ class Chapter:
     def path(self):
         # BEWARE: self.slug may contain '/' characters
         # os.makedirs() must be used to create chapter's folder
-        name = '/'.join([trunc_filename(part) for part in self.slug.split('/')])
+        name = '/'.join([trunc_filename(part) for part in sanitize_relpath(self.slug).split('/')])
 
         return os.path.join(self.manga.path, name)
 
