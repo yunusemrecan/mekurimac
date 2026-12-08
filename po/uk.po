@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: Komikku 1.17.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 23:45+0100\n"
-"PO-Revision-Date: 2026-12-04 23:04+0000\n"
+"PO-Revision-Date: 2026-12-09 11:51+0000\n"
 "Last-Translator: Димко <Dymkovych@proton.me>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/komikku/main/"
 "uk/>\n"
@@ -2189,7 +2189,7 @@ msgstr "Яскравість"
 
 #: ../komikku/reader/settings.py:19
 msgid "Make pages brighter or darker"
-msgstr "Зробіть сторінки яскравішими або темнішими"
+msgstr "Освітлення або затемнення"
 
 #: ../komikku/reader/settings.py:26
 msgid "Contrast"
@@ -2197,7 +2197,7 @@ msgstr "Контраст"
 
 #: ../komikku/reader/settings.py:27
 msgid "Increase or decrease the contrast of pages"
-msgstr "Збільшення або зменшення контрастності сторінок"
+msgstr "Підсилення або послаблення контрасту"
 
 #: ../komikku/reader/settings.py:34
 msgid "Grayscale"
@@ -2205,7 +2205,7 @@ msgstr "Відтінки сірого"
 
 #: ../komikku/reader/settings.py:35
 msgid "Convert pages to grayscale"
-msgstr "Перетворити сторінки на градації сірого"
+msgstr "Переведення в градації сірого"
 
 #: ../komikku/reader/settings.py:42
 msgid "Inversion"
@@ -2213,8 +2213,7 @@ msgstr "Інверсія"
 
 #: ../komikku/reader/settings.py:43
 msgid "Convert pages to grayscale and invert black and white"
-msgstr ""
-"Перетворити кольори сторінок на відтінки сірого та інвертувати чорний і білий"
+msgstr "Відтінки сірого та обернення чорного і білого"
 
 #: ../komikku/reader/settings.py:50
 msgid "Sepia"
@@ -2222,7 +2221,7 @@ msgstr "Сепія"
 
 #: ../komikku/reader/settings.py:51
 msgid "Give a more yellow/brown appearance to pages"
-msgstr "Надайте сторінкам більш жовтого/коричневого вигляду"
+msgstr "Теплий жовто-коричневий відтінок"
 
 #: ../komikku/reader/settings.py:58
 msgid "Saturation"
@@ -2230,7 +2229,7 @@ msgstr "Насиченість"
 
 #: ../komikku/reader/settings.py:59
 msgid "Super-saturate or desaturate pages"
-msgstr "Перенасичення або знебарвлення сторінок"
+msgstr "Перенасичення або знебарвлення кольорів"
 
 #: ../komikku/reader/settings.py:105
 msgid "Adapt to Screen"
@@ -2894,11 +2893,12 @@ msgstr "Фільтрувати за типами"
 
 #: ../komikku/servers/comix/__init__.py:366
 msgid "Hide NSFW Content"
-msgstr "Приховати контент NSFW"
+msgstr "Приховати вміст для дорослих"
 
 #: ../komikku/servers/comix/__init__.py:367
 msgid "Hide NSFW content from popular, latest, and search lists"
-msgstr "Приховати контент NSFW від популярних, найновіших та пошукових списків"
+msgstr ""
+"Приховати вміст для дорослих від популярних, найновіших та пошукових списків"
 
 #: ../komikku/servers/dbmultiverse/__init__.py:58
 #: ../komikku/servers/dbnewhope/__init__.py:30
