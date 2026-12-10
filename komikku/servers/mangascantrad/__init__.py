@@ -15,5 +15,5 @@ class Mangascantrad(Madara):
 
     date_format = None
 
-    base_url = 'https://manga-scantrad.io'
+    base_url = 'https://manga-scantrad.com'
     chapters_url = base_url + '/manga/{0}/ajax/chapters/'
