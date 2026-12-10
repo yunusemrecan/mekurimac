@@ -78,6 +78,7 @@ class ReaderSettingsDialog(Adw.PreferencesDialog):
     scaling_row = Gtk.Template.Child('scaling_row')
     scaling_filter_row = Gtk.Template.Child('scaling_filter_row')
     background_color_row = Gtk.Template.Child('background_color_row')
+    double_page_offset_switch = Gtk.Template.Child('double_page_offset_switch')
     landscape_zoom_switch = Gtk.Template.Child('landscape_zoom_switch')
     borders_crop_switch = Gtk.Template.Child('borders_crop_switch')
     borders_crop_threshold_row = Gtk.Template.Child('borders_crop_threshold_row')
@@ -170,6 +171,10 @@ class ReaderSettingsDialog(Adw.PreferencesDialog):
         self.background_color_row.set_selected(list(self.background_colors.keys()).index(self.reader.background_color))
         self.background_color_row.connect('notify::selected', self.on_background_color_changed)
 
+        # Double page one-page offset
+        self.double_page_offset_switch.set_active(self.reader.double_page_offset)
+        self.double_page_offset_switch.connect('notify::active', self.on_double_page_offset_changed)
+
         # Landscape zoom
         self.landscape_zoom_switch.set_active(self.reader.landscape_zoom)
         self.landscape_zoom_switch.connect('notify::active', self.on_landscape_zoom_changed)
@@ -249,6 +254,17 @@ class ReaderSettingsDialog(Adw.PreferencesDialog):
                 page.image.crop_bbox = None
                 page.image.textures_crop = None
                 page.image.crop_threshold = value
+
+    def on_double_page_offset_changed(self, _row, _gparam):
+        value = self.double_page_offset_switch.props.active
+        if value == self.reader.double_page_offset:
+            return
+
+        self.reader.manga.update({
+            'double_page_offset': value if value != self.settings.double_page_offset else None,
+        })
+
+        self.reader.init_pager(self.reader.pager.current_page.chapter)
 
     def on_landscape_zoom_changed(self, _row, _gparam):
         value = self.landscape_zoom_switch.props.active

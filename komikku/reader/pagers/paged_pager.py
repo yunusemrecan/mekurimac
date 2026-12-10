@@ -44,10 +44,6 @@ class PagedPager(Adw.Bin, BasePager):
         self.add_controller(self.controller_scroll)
         self.controller_scroll.connect('scroll', self.on_scroll)
 
-    @property
-    def double_page(self):
-        return self.reader.double_page
-
     @GObject.Property(type=bool, default=True)
     def interactive(self):
         return self.carousel.get_interactive()
@@ -80,8 +76,8 @@ class PagedPager(Adw.Bin, BasePager):
                 page_end.dispose()
 
             page = self.carousel.get_nth_page(0)
-            direction = 1 if self.reader.reading_mode == 'right-to-left' else -1
-            new_page = Page(self, page.chapter, page.index_start + direction, self.double_page, direction)
+            nav_direction = 1 if self.reader.reading_mode == 'right-to-left' else -1
+            new_page = Page(self.reader, page.chapter, page.index_start + nav_direction, nav_direction)
             self.carousel.prepend(new_page)
 
             new_page.connect('rendered', self.on_page_rendered)
@@ -97,8 +93,8 @@ class PagedPager(Adw.Bin, BasePager):
 
                 self.carousel.disconnect(position_handler_id)
 
-                direction = -1 if self.reader.reading_mode == 'right-to-left' else 1
-                new_page = Page(self, page.chapter, page.index_end + direction, self.double_page, direction)
+                nav_direction = -1 if self.reader.reading_mode == 'right-to-left' else 1
+                new_page = Page(self.reader, page.chapter, page.index_end + nav_direction, nav_direction)
                 self.carousel.append(new_page)
 
                 new_page.connect('rendered', self.on_page_rendered)
@@ -170,15 +166,22 @@ class PagedPager(Adw.Bin, BasePager):
                 page_index = 0
             elif chapter.last_page_read_index is not None:
                 page_index = chapter.last_page_read_index
+
+                if self.reader.double_page:
+                    if not self.reader.double_page_offset and page_index % 2 != 0:
+                        # Page index should always be an even number
+                        page_index -= 1
+                    elif self.reader.double_page_offset and page_index % 2 != 1:
+                        # Page index should always be an odd number
+                        page_index -= 1
+
+                    page_index = max(0, page_index)
             else:
                 page_index = 0
 
-        if self.double_page and page_index % 2 != 0:
-            # Page index should always be an even number in double page view
-            page_index -= 1
-
-        # Add center page
-        center_page = Page(self, chapter, page_index, self.double_page, 1)
+        # Add center page first
+        # Page must be resolved before adjacent pages are rendered
+        center_page = Page(self.reader, chapter, page_index, 1)
         self.carousel.append(center_page)
         center_page.connect('resolved', self.on_center_page_resolved)
         center_page.connect('rendered', self.on_page_rendered)
@@ -186,16 +189,16 @@ class PagedPager(Adw.Bin, BasePager):
         center_page.render()
 
     def on_center_page_resolved(self, page):
-        direction = 1 if self.reader.reading_mode == 'right-to-left' else -1
+        nav_direction = 1 if self.reader.reading_mode == 'right-to-left' else -1
 
         # Add left page
-        left_page = Page(self, page.chapter, page.index_start + direction, self.double_page, direction)
+        left_page = Page(self.reader, page.chapter, page.index_start + nav_direction, nav_direction)
         self.carousel.prepend(left_page)
         left_page.connect('rendered', self.on_page_rendered)
         left_page.scrolledwindow.connect('edge-overshot', self.on_page_edge_overshotted)
 
         # Add right page
-        right_page = Page(self, page.chapter, page.index_end - direction, self.double_page, -direction)
+        right_page = Page(self.reader, page.chapter, page.index_end - nav_direction, -nav_direction)
         self.carousel.append(right_page)
         right_page.connect('rendered', self.on_page_rendered)
         right_page.scrolledwindow.connect('edge-overshot', self.on_page_edge_overshotted)

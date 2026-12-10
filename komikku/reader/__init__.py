@@ -122,6 +122,13 @@ class ReaderPage(Adw.NavigationPage):
         return Settings.get_default().double_page
 
     @property
+    def double_page_offset(self):
+        if self.manga.double_page_offset in (0, 1):
+            return bool(self.manga.double_page_offset)
+
+        return Settings.get_default().double_page_offset
+
+    @property
     def landscape_zoom(self):
         if self.reading_mode == 'webtoon':
             # Landscape zoom is not an option in Webtoon reading mode
@@ -317,7 +324,7 @@ class ReaderPage(Adw.NavigationPage):
         })
         self.set_action_reading_mode()
 
-        if value == 'webtoon' or prior_reading_mode == 'webtoon' or self.pager.double_page:
+        if value == 'webtoon' or prior_reading_mode == 'webtoon' or self.double_page:
             self.init_pager(self.pager.current_page.chapter)
         else:
             if value == 'right-to-left' or prior_reading_mode == 'right-to-left':

@@ -30,20 +30,19 @@ class Page(Gtk.Overlay):
         'resolved': (GObject.SignalFlags.RUN_FIRST, None, ()),
     }
 
-    def __init__(self, pager, chapter, index, double=False, direction=1):
+    def __init__(self, reader, chapter, index, nav_direction=1):
         super().__init__(hexpand=True, vexpand=True)
 
-        self.pager = pager
-        self.reader = pager.reader
+        self.reader = reader
         self.window = self.reader.window
+        self.nav_direction = nav_direction
 
-        self.double = double
         self.sides = [PageSide(self.reader.manga, chapter, index)]
         if self.double:
-            if direction == 1:
-                self.sides.append(PageSide(self.reader.manga, chapter, index + direction))
+            if self.nav_direction == 1:
+                self.sides.append(PageSide(self.reader.manga, chapter, index + 1))
             else:
-                self.sides.insert(0, PageSide(self.reader.manga, chapter, index + direction))
+                self.sides.insert(0, PageSide(self.reader.manga, chapter, index - 1))
 
         self.image = None
         self.retry_button = None
@@ -94,6 +93,16 @@ class Page(Gtk.Overlay):
             self.ocr_selection_start_y = 0
 
     @property
+    def double(self):
+        """Returns True if page consists of 2 sides, otherwise False"""
+        return self.reader.double_page
+
+    @property
+    def double_offset(self):
+        """Returns True if a one-page offset must be applied, otherwise False"""
+        return self.reader.double_page_offset
+
+    @property
     def hscrollable(self):
         if self.zoomable:
             adj = self.scrolledwindow.get_hadjustment()
@@ -107,7 +116,7 @@ class Page(Gtk.Overlay):
 
     @property
     def index(self):
-        return self.sides[0].index
+        return self.sides[0].index if self.sides[0] else self.sides[1].index
 
     @property
     def index_end(self):
@@ -333,15 +342,53 @@ class Page(Gtk.Overlay):
                             }
 
             if self.double:
-                # Detect single side page (last page when chapter has an odd number of pages)
-                # One of the two sides must be a blank page
-                if self.sides[0].index > self.sides[1].index:
-                    # Reading forward
-                    self.sides[1] = None
-                elif self.sides[0].index % 2 != 0:
-                    # Reading backward
-                    self.sides[0] = self.sides[1]
-                    self.sides[1] = None
+                if sum(side.offlimit for side in self.sides) == 1:
+                    # Both sides must be offlimit for page to be considered offlimit
+                    errors.pop('offlimit')
+
+                # Detect single side page
+                if not self.double_offset:
+                    if self.nav_direction == 1 and self.sides[0].index > self.sides[1].index:
+                        # Reading forward
+                        # Left side (index 1) of last chapter page must be blank (chapter has an odd number of pages)
+                        self.sides[1] = None
+                    elif self.nav_direction == -1 and self.sides[0].index % 2 != 0:
+                        # Reading backward
+                        # Left side (index 1) of last chapter page must be blank (chapter has an odd number of pages)
+                        self.sides[0] = self.sides[1]
+                        self.sides[1] = None
+
+                else:
+                    if self.nav_direction == 1 and not self.sides[0].offlimit:
+                        # Reading forward
+                        if self.sides[0].index == 0:
+                            # ...|1 0||4 3|2 1|... <==
+                            # becomes
+                            # ...|0 X||4 3|2 1|...
+                            # Right side (index 0) of first chapter page must be blank
+                            self.sides[1] = self.sides[0]
+                            self.sides[0] = None
+                        elif len(self.sides[0].chapter.pages) % 2 == 0 and self.sides[0].index == len(self.sides[0].chapter.pages) - 1:
+                            # ...|4 3|2 1|0 X|... <==
+                            # becomes
+                            # ...|X 3|2 1|0 X|...
+                            # Left side (index 1) of last chapter page must be blank if chapter has an even number of pages
+                            self.sides[1] = None
+                    elif self.nav_direction == -1 and not self.sides[1].offlimit:
+                        # Reading backward
+                        if self.sides[1].index == 0:
+                            # ...|4 3|2 1|0 4|... ==>
+                            # becomes
+                            # ...|4 3|2 1|0 X||...
+                            # Right side (index 0) of first chapter page must be blank
+                            self.sides[0] = None
+                        elif len(self.sides[1].chapter.pages) % 2 == 0 and self.sides[1].index == len(self.sides[1].chapter.pages) - 1:
+                            # ...|2 1|0 X|3 2|... ==>
+                            # becomes
+                            # ...|2 1|0 X|X 3|...
+                            # Left side (index 1) of last chapter page must be blank if chapter has an even number of pages
+                            self.sides[0] = self.sides[1]
+                            self.sides[1] = None
 
             self.status = 'resolved'
             self.emit('resolved')
@@ -540,6 +587,8 @@ class PageSide:
         self.path: str = None
         self.buffer: bytes = None
 
+        self.offlimit = False
+
     def reset(self):
         self.chapter = self.chapter_initial
         self.index = self.index_initial
@@ -548,6 +597,7 @@ class PageSide:
         """Calculate correct chapter and index if there is a chapter change (index < 0 or index > number of pages)"""
 
         if self.chapter is None:
+            self.offlimit = True
             return 'error', 'offlimit', None, None
 
         if self.chapter.pages and self.index >= 0 and self.index < len(self.chapter.pages):
@@ -557,6 +607,7 @@ class PageSide:
             # Page belongs to another (previous) chapter
             self.chapter = self.manga.get_next_chapter(self.chapter, -1)
             if self.chapter is None:
+                self.offlimit = True
                 return 'error', 'offlimit', None, None
 
         if not self.chapter.pages:
@@ -571,6 +622,7 @@ class PageSide:
             prior_chapter = self.chapter
             self.chapter = self.manga.get_next_chapter(self.chapter, 1)
             if self.chapter is None:
+                self.offlimit = True
                 return 'error', 'offlimit', None, None
 
         if self.index < 0:

@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 db_connections = threading.local()
 
-VERSION = 17
+VERSION = 19
 
 
 def adapt_date_iso(val):
@@ -249,6 +249,7 @@ def init_db():
         page_numbering integer,
         reading_mode text,
         double_page integer,
+        double_page_offset integer,
         scaling text,
         scaling_filter text,
         sort_order text,
@@ -467,6 +468,11 @@ def init_db():
         # Version 51.3.0
         execute_sql(db_conn, 'ALTER TABLE mangas ADD COLUMN double_page integer;')
         db_conn.execute('PRAGMA user_version = {0}'.format(18))
+
+    if 0 < db_version <= 18:
+        # Version 51.7.0
+        execute_sql(db_conn, 'ALTER TABLE mangas ADD COLUMN double_page_offset integer;')
+        db_conn.execute('PRAGMA user_version = {0}'.format(19))
 
     logger.info('DB version {0}'.format(db_conn.execute('PRAGMA user_version').fetchone()[0]))
 

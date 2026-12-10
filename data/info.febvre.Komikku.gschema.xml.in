@@ -275,6 +275,11 @@
             <summary>Double Page</summary>
             <description>Two pages on one spread</description>
         </key>
+        <key type="b" name="double-page-offset">
+            <default>false</default>
+            <summary>Double Page Offset</summary>
+            <description>Offset double pages by one page</description>
+        </key>
         <key enum="@appid@.Scaling" name="scaling">
             <default>"screen"</default>
             <summary>Scaling</summary>

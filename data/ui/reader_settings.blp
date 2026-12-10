@@ -29,6 +29,11 @@ template $ReaderSettingsDialog : Adw.PreferencesDialog {
         title: _("Background Color");
       }
 
+      Adw.SwitchRow double_page_offset_switch {
+        title: _("Double Page Offset");
+        subtitle: _("Offset double pages by one page");
+      }
+
       Adw.SwitchRow landscape_zoom_switch {
         title: _("Zoom Landscape Pages");
         subtitle: _("Zoom page to fit height when page is landscape (Adapt to Screen scaling only)");

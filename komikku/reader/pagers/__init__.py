@@ -30,10 +30,6 @@ class BasePager:
         self.pointer_position = None
 
     @property
-    def double_page(self):
-        return False
-
-    @property
     @abstractmethod
     def pages(self):
         raise NotImplementedError()

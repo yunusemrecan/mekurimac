@@ -83,7 +83,7 @@ class LongstripPager(Adw.Bin, BasePager):
             else:
                 page_index = 0
 
-        page = Page(self, chapter, page_index)
+        page = Page(self.reader, chapter, page_index)
         self.canvas.append(page)
 
         self.current_page = page
@@ -111,11 +111,11 @@ class LongstripPager(Adw.Bin, BasePager):
 
         if position == 'start':
             top_page = self.canvas.get_first_child()
-            new_page = Page(self, top_page.chapter, top_page.index - 1)
+            new_page = Page(self.reader, top_page.chapter, top_page.index - 1)
             self.canvas.prepend(new_page)
         else:
             bottom_page = self.canvas.get_last_child()
-            new_page = Page(self, bottom_page.chapter, bottom_page.index + 1)
+            new_page = Page(self.reader, bottom_page.chapter, bottom_page.index + 1)
             self.canvas.append(new_page)
 
     def on_scroll(self, _vadj):

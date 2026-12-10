@@ -223,6 +223,14 @@ class Settings(Gio.Settings):
         self.set_boolean('double-page', state)
 
     @property
+    def double_page_offset(self):
+        return self.get_boolean('double-page-offset')
+
+    @double_page_offset.setter
+    def double_page_offset(self, state):
+        self.set_boolean('double-page-offset', state)
+
+    @property
     def downloader_state(self):
         return self.get_boolean('downloader-state')
 
