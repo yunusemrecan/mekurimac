@@ -4,13 +4,14 @@
 # Eric-Song-Nop <Eric_YF_Song@outlook.com>, 2023.
 # Inaha <sakuovds@gmail.com>, 2023.
 # LS-Shandong <ls-shandong@outlook.com>, 2025.
+# xiezhihai <xiezhihai@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 23:45+0100\n"
-"PO-Revision-Date: 2025-01-20 17:00+0000\n"
-"Last-Translator: LS-Shandong <ls-shandong@outlook.com>\n"
+"PO-Revision-Date: 2026-12-11 13:51+0000\n"
+"Last-Translator: xiezhihai <xiezhihai@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/komikku/main/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.10-dev\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "X-Poedit-Bookmarks: -1,118,-1,-1,-1,-1,-1,-1,-1,-1\n"
 
 #: ../data/info.febvre.Komikku.desktop.in:2
@@ -32,10 +33,12 @@ msgstr "@description@"
 #: ../data/info.febvre.Komikku.desktop.in:15
 msgid "manga;reader;viewer;comic;manhwa;manhua;webtoon;webcomic;scanlation;book;ebook;offline;GTK;GNOME;"
 msgstr ""
+"漫画；读者；观众；连环画；韩漫；国漫；网络漫画；网络连载漫画；扫描翻译；书；"
+"电子书；离线；GTK；GNOME；"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:11
 msgid "Discover and read manga & comics"
-msgstr ""
+msgstr "发现并阅读漫画&连环画"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:13
 msgid ""
@@ -55,7 +58,7 @@ msgstr "从几十个服务器进行在线和离线阅读"
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:18
 msgid ""
 "Support for locally stored series (in CBZ/CBR/CBT, EPUB and PDF formats)"
-msgstr ""
+msgstr "支持本地存储的系列（CBZ/CBR/CBT、EPUB 和 PDF 格式）"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:19
 msgid "RTL, LTR, Vertical and Webtoon reading modes"
@@ -63,7 +66,7 @@ msgstr "从右至左、从左至右、垂直和 Webtoon 阅读模式"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:20
 msgid "Double page view"
-msgstr ""
+msgstr "双页视图"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:21
 msgid ""
@@ -80,7 +83,7 @@ msgstr "用于组织你收藏库的类别"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:24
 msgid "Automatic tracking of series with AniList, MangaUpdates and MyAnimeList"
-msgstr ""
+msgstr "使用 AniList、MangaUpdates 和 MyAnimeList 自动跟踪系列"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:25
 msgid "Automatic update of series"
@@ -100,51 +103,51 @@ msgstr "亮色/暗色主题"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:33
 msgid "reader"
-msgstr ""
+msgstr "读者"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:34
 msgid "viewer"
-msgstr ""
+msgstr "观众"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:35
 msgid "scanlation"
-msgstr ""
+msgstr "扫描翻译"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:36
 msgid "comic"
-msgstr ""
+msgstr "漫画"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:37
 msgid "manga"
-msgstr ""
+msgstr "漫画"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:38
 msgid "manhwa"
-msgstr ""
+msgstr "漫画"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:39
 msgid "manhua"
-msgstr ""
+msgstr "漫画"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:40
 msgid "webtoon"
-msgstr ""
+msgstr "网络漫画"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:41
 msgid "webcomic"
-msgstr ""
+msgstr "网络漫画"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:42
 msgid "book"
-msgstr ""
+msgstr "书籍"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:43
 msgid "ebook"
-msgstr ""
+msgstr "电子书籍"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:44
 msgid "offline"
-msgstr ""
+msgstr "离线"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:64
 msgid "The Library page"
@@ -156,7 +159,7 @@ msgstr "打开分类侧边栏的图书馆页面"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:72
 msgid "The Preferences page (General settings)"
-msgstr ""
+msgstr "偏好设置页面（常规设置）"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:76
 msgid "The Explorer page in mobile format (Servers list)"
@@ -176,7 +179,7 @@ msgstr "阅读页面"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:92
 msgid "The Reader double page view"
-msgstr ""
+msgstr "阅读器双页视图"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:96
 msgid "The Reader page in mobile format"
@@ -184,7 +187,7 @@ msgstr "移动端阅读页面"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:100
 msgid "The Reader page with the OCR Translator in use"
-msgstr ""
+msgstr "正在使用 OCR 翻译器的阅读器页面"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:104
 msgid "The Category editor page in mobile format"
@@ -196,7 +199,7 @@ msgstr "移动端阅读历史页面"
 
 #: ../data/ui/application_window.blp:56 ../data/ui/preferences.blp:452
 msgid "Got it!"
-msgstr ""
+msgstr "明白了！"
 
 #: ../data/ui/card.blp:47 ../data/ui/card.blp:418
 #: ../data/ui/card_chapters_list_row.blp:48 ../data/ui/download_manager.blp:26
@@ -319,7 +322,7 @@ msgstr "按名称、服务器或流派搜索"
 #: ../data/ui/library.blp:113
 msgctxt "Library: verb"
 msgid "Update"
-msgstr ""
+msgstr "更新"
 
 #: ../data/ui/library.blp:202
 msgid "Discover Comics"
@@ -421,7 +424,7 @@ msgstr "通用"
 
 #: ../data/ui/preferences.blp:24
 msgid "Support Komikku"
-msgstr ""
+msgstr "支持 Komikku"
 
 #: ../data/ui/preferences.blp:30
 msgid ""
@@ -430,10 +433,12 @@ msgid ""
 "maintain it, but also continue my work as a free software developer in "
 "general."
 msgstr ""
+"Komikku 是免费的开源软件，并且永远会是。如果你喜欢它，通过捐赠支持我会非常棒"
+"。这不仅能帮助我维护它，还能让我继续作为自由软件开发者的工作。"
 
 #: ../data/ui/preferences.blp:59
 msgid "Appearance"
-msgstr ""
+msgstr "外观"
 
 #: ../data/ui/preferences.blp:62
 msgid "Theme"
@@ -465,11 +470,11 @@ msgstr "使用系统强调色"
 
 #: ../data/ui/preferences.blp:83
 msgid "Progress Bars Theme"
-msgstr ""
+msgstr "进度条主题"
 
 #: ../data/ui/preferences.blp:84
 msgid "Theme to use for progress bars"
-msgstr ""
+msgstr "用于进度条的主题"
 
 #: ../data/ui/preferences.blp:88
 msgid "Backdrop in Details Page"
