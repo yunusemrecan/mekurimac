@@ -95,7 +95,7 @@ class Page(Gtk.Overlay):
     @property
     def double(self):
         """Returns True if page consists of 2 sides, otherwise False"""
-        return self.reader.double_page
+        return self.reader.double_page and self.reader.pager.double_page_allowed
 
     @property
     def double_offset(self):

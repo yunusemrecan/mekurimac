@@ -115,6 +115,8 @@ class ReaderSettingsDialog(Adw.PreferencesDialog):
         self.scaling_row.set_expression(list_store_expression)
         self.scaling_row.set_model(model)
 
+        self.scaling_row.connect('notify::selected', self.on_scaling_changed)
+
         # Scaling filter
         self.scaling_filters = {
             'linear': _('Linear'),
@@ -126,6 +128,8 @@ class ReaderSettingsDialog(Adw.PreferencesDialog):
         model.splice(0, 0, items)
         self.scaling_filter_row.set_expression(list_store_expression)
         self.scaling_filter_row.set_model(model)
+
+        self.scaling_filter_row.connect('notify::selected', self.on_scaling_filter_changed)
 
         # Background color
         self.background_colors = {
@@ -141,12 +145,28 @@ class ReaderSettingsDialog(Adw.PreferencesDialog):
         self.background_color_row.set_expression(list_store_expression)
         self.background_color_row.set_model(model)
 
+        self.background_color_row.connect('notify::selected', self.on_background_color_changed)
+
+        # Double page one-page offset
+        self.double_page_offset_switch.connect('notify::active', self.on_double_page_offset_changed)
+
+        # Landscape zoom
+        self.landscape_zoom_switch.connect('notify::active', self.on_landscape_zoom_changed)
+
+        # Borders crop
+        self.borders_crop_switch.connect('notify::active', self.on_borders_crop_changed)
+
         # Borders crop threshold
         model = Gio.ListStore(item_type=KeyLabelPair)
         items = [KeyLabelPair(key=str(value), label=str(value)) for value in BORDERS_CROP_THRESHOLDS]
         model.splice(0, 0, items)
         self.borders_crop_threshold_row.set_expression(list_store_expression)
         self.borders_crop_threshold_row.set_model(model)
+
+        self.borders_crop_threshold_row.connect('notify::selected', self.on_borders_crop_threshold_changed)
+
+        # Page numbering
+        self.page_numbering_switch.connect('notify::active', self.on_page_numbering_changed)
 
         # OCR language
         if self.reader.ocr_translator.enabled:
@@ -156,45 +176,48 @@ class ReaderSettingsDialog(Adw.PreferencesDialog):
             self.ocr_lang_row.set_expression(list_store_expression)
             self.ocr_lang_row.set_model(model)
 
+        self.ocr_lang_row.connect('notify::selected', self.on_ocr_lang_changed)
+
         self.init_general()
 
     def init_custom(self):
         # Scaling
         self.scaling_row.set_selected(list(self.scalings.keys()).index(self.reader.scaling))
-        self.scaling_row.connect('notify::selected', self.on_scaling_changed)
+        # Enabled in RTL/LTR/Vertical reading modes only
+        self.scaling_row.set_sensitive(self.reader.reading_mode != 'webtoon')
 
         # Scaling filter
         self.scaling_filter_row.set_selected(list(self.scaling_filters.keys()).index(self.reader.scaling_filter))
-        self.scaling_filter_row.connect('notify::selected', self.on_scaling_filter_changed)
 
         # Background color
         self.background_color_row.set_selected(list(self.background_colors.keys()).index(self.reader.background_color))
-        self.background_color_row.connect('notify::selected', self.on_background_color_changed)
 
         # Double page one-page offset
         self.double_page_offset_switch.set_active(self.reader.double_page_offset)
-        self.double_page_offset_switch.connect('notify::active', self.on_double_page_offset_changed)
+        # Enabled in RTL/LTR/Vertical reading modes only
+        self.double_page_offset_switch.set_sensitive(self.reader.reading_mode != 'webtoon')
 
         # Landscape zoom
         self.landscape_zoom_switch.set_active(self.reader.landscape_zoom)
-        self.landscape_zoom_switch.connect('notify::active', self.on_landscape_zoom_changed)
+        # Enabled in RTL/LTR/Vertical reading modes only and when scaling is 'screen'
+        self.landscape_zoom_switch.set_sensitive(self.reader.reading_mode != 'webtoon' and self.reader.scaling == 'screen')
 
         # Borders crop
         self.borders_crop_switch.set_active(self.reader.borders_crop)
-        self.borders_crop_switch.connect('notify::active', self.on_borders_crop_changed)
+        # Enabled in RTL/LTR/Vertical reading modes only
+        self.borders_crop_switch.set_sensitive(self.reader.reading_mode != 'webtoon')
 
         # Borders crop threshold
         self.borders_crop_threshold_row.set_selected(BORDERS_CROP_THRESHOLDS.index(self.reader.borders_crop_threshold))
-        self.borders_crop_threshold_row.connect('notify::selected', self.on_borders_crop_threshold_changed)
+        # Enabled in RTL/LTR/Vertical reading modes only
+        self.borders_crop_threshold_row.set_sensitive(self.reader.reading_mode != 'webtoon')
 
         # Page numbering
         self.page_numbering_switch.set_active(not self.reader.page_numbering)
-        self.page_numbering_switch.connect('notify::active', self.on_page_numbering_changed)
 
         # OCR language
         if self.reader.ocr_translator.enabled:
             self.ocr_lang_row.set_selected(self.reader.ocr_translator.ocr_languages.index(self.reader.ocr_translator.ocr_lang))
-            self.ocr_lang_row.connect('notify::selected', self.on_ocr_lang_changed)
         else:
             self.ocr_lang_row.set_sensitive(False)
 

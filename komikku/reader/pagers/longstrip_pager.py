@@ -22,6 +22,7 @@ class LongstripPager(Adw.Bin, BasePager):
 
     __interactive = True
     current_chapter_id = None
+    double_page_allowed = False
     scroll_page = None
 
     def __init__(self, reader):
