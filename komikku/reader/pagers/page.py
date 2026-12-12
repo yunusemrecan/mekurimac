@@ -185,7 +185,8 @@ class Page(Gtk.Overlay):
 
     def on_button_retry_clicked(self, _button):
         for side in self.sides:
-            side.reset()
+            if side:
+                side.reset()
 
         self.retry_button.set_visible(False)
 
@@ -296,16 +297,21 @@ class Page(Gtk.Overlay):
         def run():
             errors = {}
             for side in self.sides:
-                res, error_code, error_message, stack_trace = side.resolve()
-                if res == 'error':
-                    if error_code not in errors:
-                        errors[error_code] = {
-                            'message': error_message,
-                            'stack_trace': stack_trace,
-                        }
+                if side is None:
+                    # Side is none only if it's a retry
                     continue
 
-                self.loadable = True
+                if not retry:
+                    res, error_code, error_message, stack_trace = side.resolve()
+                    if res == 'error':
+                        if error_code not in errors:
+                            errors[error_code] = {
+                                'message': error_message,
+                                'stack_trace': stack_trace,
+                            }
+                        continue
+
+                    self.loadable = True
 
                 if not self.reader.manga.is_local:
                     path = side.chapter.get_page_path(side.index)
@@ -341,8 +347,8 @@ class Page(Gtk.Overlay):
                                 'stack_trace': stack_trace,
                             }
 
-            if self.double:
-                if sum(side.offlimit for side in self.sides) == 1:
+            if self.double and not retry:
+                if sum(side.offlimit for side in self.sides if side is not None) == 1:
                     # Both sides must be offlimit for page to be considered offlimit
                     errors.pop('offlimit')
 
