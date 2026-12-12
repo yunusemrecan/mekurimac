@@ -14,7 +14,7 @@ class Mangalek(Madara):
 
     date_format = '%Y ,%d %B'
 
-    base_url = 'https://mangalik.net'
+    base_url = 'https://mangaleknet.com'
     logo_url = 'https://io.mangalik.net/wp-content/app/lekmanganet/512.png'
     chapter_url = base_url + '/manga/{0}/{1}/'
 
