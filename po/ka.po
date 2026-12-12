@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 50.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 23:45+0100\n"
+"POT-Creation-Date: 2026-12-12 01:37+0100\n"
 "PO-Revision-Date: 2026-07-28 14:01+0000\n"
 "Last-Translator: David Gogniashvili <gogniashvili.dg@gmail.com>\n"
 "Language-Team: Georgian <https://hosted.weblate.org/projects/komikku/main/ka/"
@@ -423,7 +423,7 @@ msgstr "გვერდის შენახვა"
 msgid "Preferences"
 msgstr "მორგება"
 
-#: ../data/ui/preferences.blp:14 ../data/ui/reader_settings.blp:64
+#: ../data/ui/preferences.blp:14 ../data/ui/reader_settings.blp:69
 msgid "General"
 msgstr "ზოგადი"
 
@@ -669,7 +669,7 @@ msgstr "ფონის ფერი"
 msgid "Page Numbering"
 msgstr "გვერდის დანომრვა"
 
-#: ../data/ui/preferences.blp:317 ../data/ui/reader_settings.blp:49
+#: ../data/ui/preferences.blp:317 ../data/ui/reader_settings.blp:54
 msgid "Hide the page numbering at the bottom of the screen while reading"
 msgstr "კითხვისას ეკრანის ძირას გვერდის ნუმერაციის დამალვა"
 
@@ -710,7 +710,7 @@ msgstr ""
 msgid "Landscape Pages Zoom"
 msgstr "ლანდშაფტური გვერდების მოახლოება"
 
-#: ../data/ui/preferences.blp:350 ../data/ui/reader_settings.blp:34
+#: ../data/ui/preferences.blp:350 ../data/ui/reader_settings.blp:39
 msgid ""
 "Zoom page to fit height when page is landscape (Adapt to Screen scaling only)"
 msgstr ""
@@ -733,11 +733,11 @@ msgstr ""
 "შენიშვნა: საჭიროებს პროცესორის მეტ მუშაობას და შეიძლება გამოიწვიოს დახატვის "
 "და ანიმაციის შენელება, განსაკუთრებით მობილურ მოწყობილობებზე."
 
-#: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:43
+#: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:48
 msgid "Borders Cropping Threshold"
 msgstr ""
 
-#: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:44
+#: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:49
 msgid "Control which pixels are classified as 'white' during borders detection"
 msgstr ""
 
@@ -780,11 +780,11 @@ msgstr "გადათრევის მგრძნობელობა"
 msgid "Multiplier for drag scrolling sensitivity"
 msgstr "თრევითი გადახვევის მგრძნობელობის მამრავლი"
 
-#: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:54
+#: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:59
 msgid "OCR Translator"
 msgstr ""
 
-#: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:57
+#: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:62
 msgid "OCR Language"
 msgstr ""
 
@@ -983,18 +983,26 @@ msgid "Pages"
 msgstr ""
 
 #: ../data/ui/reader_settings.blp:33
+msgid "Offset Double Pages"
+msgstr ""
+
+#: ../data/ui/reader_settings.blp:34
+msgid "Offset double spreads by one page"
+msgstr ""
+
+#: ../data/ui/reader_settings.blp:38
 msgid "Zoom Landscape Pages"
 msgstr "პეიზაჟის რეჟიმის გვერდების მიახლოება"
 
-#: ../data/ui/reader_settings.blp:38
+#: ../data/ui/reader_settings.blp:43
 msgid "Crop Borders"
 msgstr "საზღვრების მოჭრა"
 
-#: ../data/ui/reader_settings.blp:39
+#: ../data/ui/reader_settings.blp:44
 msgid "Crop white borders of pages"
 msgstr ""
 
-#: ../data/ui/reader_settings.blp:48
+#: ../data/ui/reader_settings.blp:53
 msgid "Hide Page Numbering"
 msgstr "გვერდის ნუმერაციის დამალვა"
 
@@ -1043,7 +1051,7 @@ msgctxt "Shortcut window description"
 msgid "Select All"
 msgstr "ყველაფრის მონიშვნა"
 
-#: ../data/ui/shortcuts.blp:51 ../data/ui/shortcuts.blp:160
+#: ../data/ui/shortcuts.blp:51 ../data/ui/shortcuts.blp:172
 msgctxt "Shortcut window description"
 msgid "Search"
 msgstr "ძებნა"
@@ -1115,30 +1123,40 @@ msgstr "მიახლოების გადაყენება"
 
 #: ../data/ui/shortcuts.blp:128
 msgctxt "Shortcut window description"
+msgid "Toggle Double Page View"
+msgstr ""
+
+#: ../data/ui/shortcuts.blp:133
+msgctxt "Shortcut window description"
+msgid "Toggle Double Pages Offset"
+msgstr ""
+
+#: ../data/ui/shortcuts.blp:140
+msgctxt "Shortcut window description"
 msgid "Toggle OCR Translator"
 msgstr ""
 
-#: ../data/ui/shortcuts.blp:135
+#: ../data/ui/shortcuts.blp:147
 msgctxt "Shortcut window description"
 msgid "Toggle Fullscreen Mode"
 msgstr "სრული ეკრანის რეჟიმის გადართვა"
 
-#: ../data/ui/shortcuts.blp:142
+#: ../data/ui/shortcuts.blp:154
 msgctxt "Shortcut window description"
 msgid "Save Page"
 msgstr "გვერდის შენახვა"
 
-#: ../data/ui/shortcuts.blp:148
+#: ../data/ui/shortcuts.blp:160
 msgctxt "Shortcut window description"
 msgid "Download Manager"
 msgstr "გადმოწერების მმართველი"
 
-#: ../data/ui/shortcuts.blp:151
+#: ../data/ui/shortcuts.blp:163
 msgctxt "Shortcut window description"
 msgid "Select All Downloads"
 msgstr "ყველა გადმოწერილის მითითება"
 
-#: ../data/ui/shortcuts.blp:157
+#: ../data/ui/shortcuts.blp:169
 msgctxt "Shortcut window description"
 msgid "History"
 msgstr ""
@@ -1203,15 +1221,15 @@ msgstr "მრავალი ბმული არ არის მხარ�
 msgid "Invalid URL {}, not handled by any server."
 msgstr "არასწორი ბმული {}, არ გამოიყენება არცერთი სერვერის მიერ."
 
-#: ../komikku/application.py:452
+#: ../komikku/application.py:453
 msgid "Servers modules have been updated"
 msgstr "სერვერების მოდულები განახლებულია"
 
-#: ../komikku/application.py:459
+#: ../komikku/application.py:460
 msgid "External Servers Modules Update"
 msgstr "გარეგანი სერვერების მოდულების განახლება"
 
-#: ../komikku/application.py:460
+#: ../komikku/application.py:461
 msgid ""
 "Updating of external server modules is temporarily suspended, as changes are "
 "currently making them incompatible with the current version of the "
@@ -1221,12 +1239,12 @@ msgstr ""
 "ცვლილებები არათავსებადს ხდის მათ აპლიკაციის ამჟამინდელ ვერსიასთან. გთხოვთ "
 "განაახლეთ იგი თუ უფორ ახალი ვერსია არსებობს."
 
-#: ../komikku/application.py:461 ../komikku/application.py:711
+#: ../komikku/application.py:462 ../komikku/application.py:712
 #: ../komikku/explorer/common.py:322
 msgid "Close"
 msgstr "დახურვა"
 
-#: ../komikku/application.py:476
+#: ../komikku/application.py:477
 msgid ""
 "A manga, webtoons and comics reader\n"
 "\n"
@@ -1240,42 +1258,42 @@ msgstr ""
 "ოფიციალური კომიქსის შეძენით როცა კი\n"
 "ხელმისაწვდომი იქნება ისინი შენს რეგიონში/ენაზე."
 
-#: ../komikku/application.py:485
+#: ../komikku/application.py:486
 msgid "Supporters"
 msgstr "მხარდამჭერები"
 
-#: ../komikku/application.py:487
+#: ../komikku/application.py:488
 msgid "Join Chat"
 msgstr "საუბარში ჩართვა"
 
-#: ../komikku/application.py:580 ../komikku/card/__init__.py:162
+#: ../komikku/application.py:581 ../komikku/card/__init__.py:162
 #: ../komikku/card/__init__.py:163 ../komikku/categories_editor.py:188
 #: ../komikku/downloader.py:388 ../komikku/downloader.py:389
 #: ../komikku/library/__init__.py:844 ../komikku/library/__init__.py:845
 msgid "Cancel"
 msgstr "გაუქმება"
 
-#: ../komikku/application.py:629
+#: ../komikku/application.py:630
 msgid "Copy Text"
 msgstr "ტექსტის კოპირება"
 
-#: ../komikku/application.py:637
+#: ../komikku/application.py:638
 msgid "Context"
 msgstr "კონტექსტი"
 
-#: ../komikku/application.py:657
+#: ../komikku/application.py:658
 msgid "Stack Trace"
 msgstr "დასტის კვალი"
 
-#: ../komikku/application.py:686
+#: ../komikku/application.py:687
 msgid "Debug Information"
 msgstr "გამართვის ინფორმაცია"
 
-#: ../komikku/application.py:706
+#: ../komikku/application.py:707
 msgid "Server Error"
 msgstr "სერვერის შეცდომა"
 
-#: ../komikku/application.py:707
+#: ../komikku/application.py:708
 msgid ""
 "You have encountered a problem with a server (it has been updated or an "
 "unexpected case has arisen). Here is a pre-formatted text that you can copy "
@@ -1285,35 +1303,35 @@ msgstr ""
 "შემთხვევა გამოჩნდა). აქ არის დაფორმატებული ტექსტი რომელიც შეგიძლიათ "
 "დააკოპიროთ და ჩასვათ საკითხის შევსებისას."
 
-#: ../komikku/application.py:712
+#: ../komikku/application.py:713
 msgid "Create an Issue"
 msgstr "საკითხის შექმნა"
 
-#: ../komikku/application.py:746
+#: ../komikku/application.py:747
 msgid "Are you sure you want to quit?"
 msgstr "მართლა გნებავთ, გახვიდეთ?"
 
-#: ../komikku/application.py:749
+#: ../komikku/application.py:750
 msgid "Some chapters are currently being downloaded."
 msgstr "ზოგიერთი თავი ჯერ კიდევ იწერება."
 
-#: ../komikku/application.py:751
+#: ../komikku/application.py:752
 msgid "Some mangas are currently being updated."
 msgstr "ზოგიერთი მანგა ჯერ კიდევ ახლდება."
 
-#: ../komikku/application.py:755
+#: ../komikku/application.py:756
 msgid "Quit?"
 msgstr "გავიდე?"
 
-#: ../komikku/application.py:757
+#: ../komikku/application.py:758
 msgid "Quit"
 msgstr "გასვლა"
 
-#: ../komikku/application.py:778
+#: ../komikku/application.py:779
 msgid "Restart?"
 msgstr "გადავტვირთო?"
 
-#: ../komikku/application.py:780
+#: ../komikku/application.py:781
 msgid "Restart"
 msgstr "გადატვირთვა"
 
@@ -1466,7 +1484,7 @@ msgstr "თვალყურის დევნების გაუქმე�
 #: ../komikku/servers/comix/__init__.py:322
 #: ../komikku/servers/jmanga/__init__.py:46
 #: ../komikku/servers/mangaball/__init__.py:84
-#: ../komikku/servers/mangadex/__init__.py:72
+#: ../komikku/servers/mangadex/__init__.py:81
 #: ../komikku/servers/mangak/__init__.py:91
 #: ../komikku/servers/mangakawaii/__init__.py:47
 #: ../komikku/servers/mangalivreblog/__init__.py:37
@@ -1964,7 +1982,7 @@ msgstr "გადმოწერა გაუქმდა"
 msgid "Download error"
 msgstr "გადმოწერის შეცდომა"
 
-#: ../komikku/models/database/mangas.py:45
+#: ../komikku/models/database/mangas.py:46
 #: ../komikku/servers/jmanga/__init__.py:53
 #: ../komikku/servers/mangakawaii/__init__.py:54
 #: ../komikku/servers/mangamana/__init__.py:69
@@ -1976,13 +1994,13 @@ msgstr "გადმოწერის შეცდომა"
 msgid "Complete"
 msgstr "დასრულება"
 
-#: ../komikku/models/database/mangas.py:46
+#: ../komikku/models/database/mangas.py:47
 #: ../komikku/servers/comick/__init__.py:81
 #: ../komikku/servers/comix/__init__.py:326
 #: ../komikku/servers/flamescans/__init__.py:53
 #: ../komikku/servers/jmanga/__init__.py:52
 #: ../komikku/servers/mangaball/__init__.py:90
-#: ../komikku/servers/mangadex/__init__.py:76
+#: ../komikku/servers/mangadex/__init__.py:85
 #: ../komikku/servers/mangafire/__init__.py:163
 #: ../komikku/servers/mangak/__init__.py:97
 #: ../komikku/servers/mangakawaii/__init__.py:52
@@ -2001,7 +2019,7 @@ msgstr "დასრულება"
 msgid "Ongoing"
 msgstr "მიმდინარე"
 
-#: ../komikku/models/database/mangas.py:47
+#: ../komikku/models/database/mangas.py:48
 #: ../komikku/servers/mangakawaii/__init__.py:51
 #: ../komikku/servers/mangamana/__init__.py:70
 #: ../komikku/servers/mangaworld/__init__.py:80
@@ -2009,11 +2027,11 @@ msgstr "მიმდინარე"
 msgid "Suspended"
 msgstr "გაჩერებულია"
 
-#: ../komikku/models/database/mangas.py:48
+#: ../komikku/models/database/mangas.py:49
 #: ../komikku/servers/comix/__init__.py:328
 #: ../komikku/servers/flamescans/__init__.py:55
 #: ../komikku/servers/mangaball/__init__.py:92
-#: ../komikku/servers/mangadex/__init__.py:78
+#: ../komikku/servers/mangadex/__init__.py:87
 #: ../komikku/servers/mangafire/__init__.py:165
 #: ../komikku/servers/mangak/__init__.py:99
 #: ../komikku/servers/mangakawaii/__init__.py:53
@@ -2145,7 +2163,7 @@ msgstr "WebView ამჟამად გამოყენებაშია. �
 msgid "Disconnect from {}"
 msgstr "{}-სგან გამოთიშვა"
 
-#: ../komikku/reader/__init__.py:364
+#: ../komikku/reader/__init__.py:391
 msgid "Page successfully saved"
 msgstr "გვერდი წარმატებით შეინახა"
 
@@ -2154,35 +2172,35 @@ msgstr "გვერდი წარმატებით შეინახა"
 msgid "Copied to clipboard"
 msgstr ""
 
-#: ../komikku/reader/pagers/__init__.py:179
+#: ../komikku/reader/pagers/__init__.py:176
 msgid "Failed to sync read progress with server"
 msgstr "კითხვის პროგრესის სერვერთან სინქრონიზაცია ვერ მოხერხდა"
 
-#: ../komikku/reader/pagers/longstrip_pager.py:102
-#: ../komikku/reader/pagers/paged_pager.py:310
+#: ../komikku/reader/pagers/longstrip_pager.py:103
+#: ../komikku/reader/pagers/paged_pager.py:313
 msgid "It was the last chapter."
 msgstr "ბოლო თავი იყო."
 
-#: ../komikku/reader/pagers/longstrip_pager.py:104
-#: ../komikku/reader/pagers/paged_pager.py:308
+#: ../komikku/reader/pagers/longstrip_pager.py:105
+#: ../komikku/reader/pagers/paged_pager.py:311
 msgid "There is no previous chapter."
 msgstr "წინა თავი არ არის."
 
-#: ../komikku/reader/pagers/longstrip_pager.py:180
-#: ../komikku/reader/pagers/paged_pager.py:481
+#: ../komikku/reader/pagers/longstrip_pager.py:181
+#: ../komikku/reader/pagers/paged_pager.py:484
 msgid "This chapter is inaccessible."
 msgstr "ეს თავი მიუწვდომელია."
 
-#: ../komikku/reader/pagers/page.py:405
+#: ../komikku/reader/pagers/page.py:458
 msgid "Failed to load image"
 msgstr "გამოსახულების ჩატვირთვის შეცდომა"
 
-#: ../komikku/reader/pagers/page.py:407
+#: ../komikku/reader/pagers/page.py:460
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr "კორუმპირებული ფაილი ან მხარდაუჭერილი გამოსახულების ფორმატი ({0})"
 
-#: ../komikku/reader/pagers/page.py:528
+#: ../komikku/reader/pagers/page.py:581
 msgid "Retry"
 msgstr "თავიდან ცდა"
 
@@ -2234,43 +2252,43 @@ msgstr "გაჯერებულობა"
 msgid "Super-saturate or desaturate pages"
 msgstr "გვერდების ძლიერ-გაჯერება ან გაჯერების შემცირება (ფერების)"
 
-#: ../komikku/reader/settings.py:105
+#: ../komikku/reader/settings.py:106
 msgid "Adapt to Screen"
 msgstr "ეკრანზე მორგება"
 
-#: ../komikku/reader/settings.py:106
+#: ../komikku/reader/settings.py:107
 msgid "Adapt to Width"
 msgstr "სიგანეზე მორგება"
 
-#: ../komikku/reader/settings.py:107
+#: ../komikku/reader/settings.py:108
 msgid "Adapt to Height"
 msgstr "სიმაღლეზე მორგება"
 
-#: ../komikku/reader/settings.py:108
+#: ../komikku/reader/settings.py:109
 msgid "Original Size"
 msgstr "საწყისი ზომა"
 
-#: ../komikku/reader/settings.py:119
+#: ../komikku/reader/settings.py:122
 msgid "Linear"
 msgstr "წრფივი"
 
-#: ../komikku/reader/settings.py:120
+#: ../komikku/reader/settings.py:123
 msgid "Trilinear"
 msgstr "სამ-წრფივი"
 
-#: ../komikku/reader/settings.py:131
+#: ../komikku/reader/settings.py:136
 msgid "White"
 msgstr "თეთრი"
 
-#: ../komikku/reader/settings.py:132
+#: ../komikku/reader/settings.py:137
 msgid "Gray"
 msgstr "რუხი"
 
-#: ../komikku/reader/settings.py:133
+#: ../komikku/reader/settings.py:138
 msgid "Black"
 msgstr "შავი"
 
-#: ../komikku/reader/settings.py:134
+#: ../komikku/reader/settings.py:139
 msgid "System Style"
 msgstr "სისტემის სტილი"
 
@@ -2295,7 +2313,7 @@ msgstr "თვით-გამოქვეყნება"
 #: ../komikku/servers/fosscomics/__init__.py:29
 #: ../komikku/servers/grisebouille/__init__.py:24
 #: ../komikku/servers/jensorensen/__init__.py:25
-#: ../komikku/servers/mangadex/__init__.py:113
+#: ../komikku/servers/mangadex/__init__.py:122
 #: ../komikku/servers/monkeyuser/__init__.py:23
 #: ../komikku/servers/nixofnothing/__init__.py:19
 #: ../komikku/servers/peppercarrot/__init__.py:54
@@ -2473,19 +2491,19 @@ msgid "B/W"
 msgstr "შ/თ"
 
 #: ../komikku/servers/comick/__init__.py:65
-#: ../komikku/servers/mangadex/__init__.py:58
+#: ../komikku/servers/mangadex/__init__.py:67
 #: ../komikku/servers/weebdex/__init__.py:48
 msgid "Rating"
 msgstr "რეიტინგი"
 
 #: ../komikku/servers/comick/__init__.py:66
-#: ../komikku/servers/mangadex/__init__.py:59
+#: ../komikku/servers/mangadex/__init__.py:68
 #: ../komikku/servers/weebdex/__init__.py:49
 msgid "Filter by Content Ratings"
 msgstr "შინაარსის შეფასებით გაფილტვრა"
 
 #: ../komikku/servers/comick/__init__.py:69
-#: ../komikku/servers/mangadex/__init__.py:62
+#: ../komikku/servers/mangadex/__init__.py:71
 #: ../komikku/servers/mangafire/__init__.py:124
 #: ../komikku/servers/mangak/__init__.py:51
 #: ../komikku/servers/weebdex/__init__.py:52
@@ -2493,7 +2511,7 @@ msgid "Safe"
 msgstr "უსაფრთხო"
 
 #: ../komikku/servers/comick/__init__.py:70
-#: ../komikku/servers/mangadex/__init__.py:63
+#: ../komikku/servers/mangadex/__init__.py:72
 #: ../komikku/servers/mangafire/__init__.py:125
 #: ../komikku/servers/mangak/__init__.py:52
 #: ../komikku/servers/weebdex/__init__.py:53
@@ -2501,7 +2519,7 @@ msgid "Suggestive"
 msgstr "გამომწვევი"
 
 #: ../komikku/servers/comick/__init__.py:71
-#: ../komikku/servers/mangadex/__init__.py:64
+#: ../komikku/servers/mangadex/__init__.py:73
 #: ../komikku/servers/mangafire/__init__.py:126
 #: ../komikku/servers/mangak/__init__.py:53
 #: ../komikku/servers/weebdex/__init__.py:54
@@ -2511,7 +2529,7 @@ msgstr "ეროტიკა"
 #: ../komikku/servers/comick/__init__.py:78
 #: ../komikku/servers/comix/__init__.py:323
 #: ../komikku/servers/flamescans/__init__.py:50
-#: ../komikku/servers/mangadex/__init__.py:73
+#: ../komikku/servers/mangadex/__init__.py:82
 #: ../komikku/servers/mangafire/__init__.py:160
 #: ../komikku/servers/mangakawaii/__init__.py:48
 #: ../komikku/servers/mangaworld/__init__.py:75
@@ -2526,7 +2544,7 @@ msgstr "სტატუსებით გაფილტვრა"
 #: ../komikku/servers/comix/__init__.py:327
 #: ../komikku/servers/flamescans/__init__.py:54
 #: ../komikku/servers/mangaball/__init__.py:91
-#: ../komikku/servers/mangadex/__init__.py:77
+#: ../komikku/servers/mangadex/__init__.py:86
 #: ../komikku/servers/mangafire/__init__.py:164
 #: ../komikku/servers/mangak/__init__.py:98
 #: ../komikku/servers/mangatown/__init__.py:73
@@ -2542,7 +2560,7 @@ msgstr "დასრულებულია"
 #: ../komikku/servers/comix/__init__.py:329
 #: ../komikku/servers/flamescans/__init__.py:57
 #: ../komikku/servers/mangaball/__init__.py:93
-#: ../komikku/servers/mangadex/__init__.py:79
+#: ../komikku/servers/mangadex/__init__.py:88
 #: ../komikku/servers/mangafire/__init__.py:166
 #: ../komikku/servers/mangak/__init__.py:100
 #: ../komikku/servers/mangaworld/__init__.py:82
@@ -2586,13 +2604,13 @@ msgstr "ჩინეთი (მანჰუა)"
 
 #: ../komikku/servers/comick/__init__.py:116
 #: ../komikku/servers/comix/__init__.py:348
-#: ../komikku/servers/mangadex/__init__.py:85
+#: ../komikku/servers/mangadex/__init__.py:94
 msgid "Publication Demographic"
 msgstr "სამიზნე აუდიტორია"
 
 #: ../komikku/servers/comick/__init__.py:117
 #: ../komikku/servers/comix/__init__.py:349
-#: ../komikku/servers/mangadex/__init__.py:86
+#: ../komikku/servers/mangadex/__init__.py:95
 #: ../komikku/servers/mangafire/__init__.py:147
 #: ../komikku/servers/weebdex/__init__.py:75
 msgid "Filter by Publication Demographics"
@@ -2601,7 +2619,7 @@ msgstr "სამიზნე აუდიტორიით ფილტრი"
 #: ../komikku/servers/comick/__init__.py:120
 #: ../komikku/servers/comix/__init__.py:355
 #: ../komikku/servers/mangaball/__init__.py:73
-#: ../komikku/servers/mangadex/__init__.py:89
+#: ../komikku/servers/mangadex/__init__.py:98
 #: ../komikku/servers/mangafire/__init__.py:153
 #: ../komikku/servers/mangak/__init__.py:82
 #: ../komikku/servers/mangatown/__init__.py:52
@@ -2613,7 +2631,7 @@ msgstr "შოუნენი"
 #: ../komikku/servers/comick/__init__.py:121
 #: ../komikku/servers/comix/__init__.py:354
 #: ../komikku/servers/mangaball/__init__.py:74
-#: ../komikku/servers/mangadex/__init__.py:90
+#: ../komikku/servers/mangadex/__init__.py:99
 #: ../komikku/servers/mangafire/__init__.py:152
 #: ../komikku/servers/mangak/__init__.py:83
 #: ../komikku/servers/mangatown/__init__.py:54
@@ -2625,7 +2643,7 @@ msgstr "შოუჯო"
 #: ../komikku/servers/comick/__init__.py:122
 #: ../komikku/servers/comix/__init__.py:353
 #: ../komikku/servers/mangaball/__init__.py:75
-#: ../komikku/servers/mangadex/__init__.py:92
+#: ../komikku/servers/mangadex/__init__.py:101
 #: ../komikku/servers/mangafire/__init__.py:151
 #: ../komikku/servers/mangak/__init__.py:84
 #: ../komikku/servers/mangatown/__init__.py:53
@@ -2637,7 +2655,7 @@ msgstr "სეინენი"
 #: ../komikku/servers/comick/__init__.py:123
 #: ../komikku/servers/comix/__init__.py:352
 #: ../komikku/servers/mangaball/__init__.py:76
-#: ../komikku/servers/mangadex/__init__.py:91
+#: ../komikku/servers/mangadex/__init__.py:100
 #: ../komikku/servers/mangafire/__init__.py:150
 #: ../komikku/servers/mangak/__init__.py:85
 #: ../komikku/servers/mangatown/__init__.py:57
@@ -2651,39 +2669,39 @@ msgid "None"
 msgstr "არცერთი"
 
 #: ../komikku/servers/comick/__init__.py:130
-#: ../komikku/servers/mangadex/__init__.py:98
+#: ../komikku/servers/mangadex/__init__.py:107
 msgid "Tags"
 msgstr "იარლიყი"
 
 #: ../komikku/servers/comick/__init__.py:131
-#: ../komikku/servers/mangadex/__init__.py:99
+#: ../komikku/servers/mangadex/__init__.py:108
 msgid "Filter by Formats"
 msgstr "ფორმატებით გაფილტვრა"
 
 #: ../komikku/servers/comick/__init__.py:134
-#: ../komikku/servers/mangadex/__init__.py:102
+#: ../komikku/servers/mangadex/__init__.py:111
 msgid "4-Koma"
 msgstr "4-კომა"
 
 #: ../komikku/servers/comick/__init__.py:135
-#: ../komikku/servers/mangadex/__init__.py:103
+#: ../komikku/servers/mangadex/__init__.py:112
 msgid "Adaptation"
 msgstr "ადაპტაცია"
 
 #: ../komikku/servers/comick/__init__.py:136
-#: ../komikku/servers/mangadex/__init__.py:104
+#: ../komikku/servers/mangadex/__init__.py:113
 msgid "Anthology"
 msgstr "ანტოლოგია"
 
 #: ../komikku/servers/comick/__init__.py:137
-#: ../komikku/servers/mangadex/__init__.py:105
+#: ../komikku/servers/mangadex/__init__.py:114
 msgid "Award Winning"
 msgstr "ჯილდოს მფოლბელი"
 
 #: ../komikku/servers/comick/__init__.py:138
 #: ../komikku/servers/dbmultiverse/__init__.py:58
 #: ../komikku/servers/dbnewhope/__init__.py:30
-#: ../komikku/servers/mangadex/__init__.py:106
+#: ../komikku/servers/mangadex/__init__.py:115
 #: ../komikku/servers/mangakawaii/__init__.py:65
 #: ../komikku/servers/mangapill/__init__.py:43
 #: ../komikku/servers/rncalation/__init__.py:45
@@ -2691,27 +2709,27 @@ msgid "Doujinshi"
 msgstr "დოუჯინში"
 
 #: ../komikku/servers/comick/__init__.py:139
-#: ../komikku/servers/mangadex/__init__.py:107
+#: ../komikku/servers/mangadex/__init__.py:116
 msgid "Fan Colored"
 msgstr "ფანის გაფერადებული"
 
 #: ../komikku/servers/comick/__init__.py:140
-#: ../komikku/servers/mangadex/__init__.py:108
+#: ../komikku/servers/mangadex/__init__.py:117
 msgid "Full Color"
 msgstr "სრულფერიანი"
 
 #: ../komikku/servers/comick/__init__.py:141
-#: ../komikku/servers/mangadex/__init__.py:109
+#: ../komikku/servers/mangadex/__init__.py:118
 msgid "Long Strip"
 msgstr "გრძელი ნაჭერი"
 
 #: ../komikku/servers/comick/__init__.py:144
-#: ../komikku/servers/mangadex/__init__.py:110
+#: ../komikku/servers/mangadex/__init__.py:119
 msgid "Official Colored"
 msgstr "ოფიციალურად გაფერადებული"
 
 #: ../komikku/servers/comick/__init__.py:147
-#: ../komikku/servers/mangadex/__init__.py:111
+#: ../komikku/servers/mangadex/__init__.py:120
 #: ../komikku/servers/mangakawaii/__init__.py:69
 #: ../komikku/servers/mangapill/__init__.py:42
 #: ../komikku/servers/mangatube/__init__.py:136
@@ -2725,17 +2743,17 @@ msgid "User Created"
 msgstr "მომხმარებლის მიერ შექმნილი"
 
 #: ../komikku/servers/comick/__init__.py:155
-#: ../komikku/servers/mangadex/__init__.py:119
+#: ../komikku/servers/mangadex/__init__.py:128
 msgid "Genres"
 msgstr "ჟანრები"
 
 #: ../komikku/servers/comick/__init__.py:156
-#: ../komikku/servers/mangadex/__init__.py:120
+#: ../komikku/servers/mangadex/__init__.py:129
 msgid "Filter by Genres"
 msgstr "ჟანრებით გაფილტვრა"
 
 #: ../komikku/servers/comick/__init__.py:159
-#: ../komikku/servers/mangadex/__init__.py:123
+#: ../komikku/servers/mangadex/__init__.py:132
 msgid "Action"
 msgstr "ექშენი"
 
@@ -2744,22 +2762,22 @@ msgid "Adult"
 msgstr "ზრდასრულთა"
 
 #: ../komikku/servers/comick/__init__.py:161
-#: ../komikku/servers/mangadex/__init__.py:124
+#: ../komikku/servers/mangadex/__init__.py:133
 msgid "Adventure"
 msgstr "სათავგადასავლო"
 
 #: ../komikku/servers/comick/__init__.py:162
-#: ../komikku/servers/mangadex/__init__.py:126
+#: ../komikku/servers/mangadex/__init__.py:135
 msgid "Comedy"
 msgstr "კომედია"
 
 #: ../komikku/servers/comick/__init__.py:163
-#: ../komikku/servers/mangadex/__init__.py:127
+#: ../komikku/servers/mangadex/__init__.py:136
 msgid "Crime"
 msgstr "კრიმინალი"
 
 #: ../komikku/servers/comick/__init__.py:164
-#: ../komikku/servers/mangadex/__init__.py:128
+#: ../komikku/servers/mangadex/__init__.py:137
 msgid "Drama"
 msgstr "დრამა"
 
@@ -2768,7 +2786,7 @@ msgid "Ecchi"
 msgstr "ეჩი"
 
 #: ../komikku/servers/comick/__init__.py:166
-#: ../komikku/servers/mangadex/__init__.py:129
+#: ../komikku/servers/mangadex/__init__.py:138
 msgid "Fantasy"
 msgstr "ფანტაზია"
 
@@ -2777,22 +2795,22 @@ msgid "Gender Bender"
 msgstr "გენდერ-ბენდერი"
 
 #: ../komikku/servers/comick/__init__.py:168
-#: ../komikku/servers/mangadex/__init__.py:131
+#: ../komikku/servers/mangadex/__init__.py:140
 msgid "Historical"
 msgstr "ისტორიული"
 
 #: ../komikku/servers/comick/__init__.py:169
-#: ../komikku/servers/mangadex/__init__.py:132
+#: ../komikku/servers/mangadex/__init__.py:141
 msgid "Horror"
 msgstr "საშინელებათა"
 
 #: ../komikku/servers/comick/__init__.py:170
-#: ../komikku/servers/mangadex/__init__.py:133
+#: ../komikku/servers/mangadex/__init__.py:142
 msgid "Isekai"
 msgstr "ისეკაი"
 
 #: ../komikku/servers/comick/__init__.py:171
-#: ../komikku/servers/mangadex/__init__.py:134
+#: ../komikku/servers/mangadex/__init__.py:143
 msgid "Magical Girls"
 msgstr "მაგიური გოგონები"
 
@@ -2801,22 +2819,22 @@ msgid "Mature"
 msgstr "მოწიფულთათვის"
 
 #: ../komikku/servers/comick/__init__.py:173
-#: ../komikku/servers/mangadex/__init__.py:135
+#: ../komikku/servers/mangadex/__init__.py:144
 msgid "Mecha"
 msgstr "მექა"
 
 #: ../komikku/servers/comick/__init__.py:174
-#: ../komikku/servers/mangadex/__init__.py:136
+#: ../komikku/servers/mangadex/__init__.py:145
 msgid "Medical"
 msgstr "სამედიცინო"
 
 #: ../komikku/servers/comick/__init__.py:175
-#: ../komikku/servers/mangadex/__init__.py:137
+#: ../komikku/servers/mangadex/__init__.py:146
 msgid "Mystery"
 msgstr "მისტიკა"
 
 #: ../komikku/servers/comick/__init__.py:176
-#: ../komikku/servers/mangadex/__init__.py:138
+#: ../komikku/servers/mangadex/__init__.py:147
 msgid "Philosophical"
 msgstr "ფილოსოფიური"
 
@@ -2825,12 +2843,12 @@ msgid "Psychological"
 msgstr "ფსიქოლოგიური"
 
 #: ../komikku/servers/comick/__init__.py:178
-#: ../komikku/servers/mangadex/__init__.py:139
+#: ../komikku/servers/mangadex/__init__.py:148
 msgid "Romance"
 msgstr "რომანტიკა"
 
 #: ../komikku/servers/comick/__init__.py:179
-#: ../komikku/servers/mangadex/__init__.py:140
+#: ../komikku/servers/mangadex/__init__.py:149
 msgid "Sci-Fi"
 msgstr "საი-ფაი"
 
@@ -2840,32 +2858,32 @@ msgid "Shoujo Ai"
 msgstr "შოუჯო აი"
 
 #: ../komikku/servers/comick/__init__.py:181
-#: ../komikku/servers/mangadex/__init__.py:141
+#: ../komikku/servers/mangadex/__init__.py:150
 msgid "Slice of Life"
 msgstr "ცხოვრებისეული"
 
 #: ../komikku/servers/comick/__init__.py:182
-#: ../komikku/servers/mangadex/__init__.py:142
+#: ../komikku/servers/mangadex/__init__.py:151
 msgid "Sports"
 msgstr "სპორტი"
 
 #: ../komikku/servers/comick/__init__.py:183
-#: ../komikku/servers/mangadex/__init__.py:143
+#: ../komikku/servers/mangadex/__init__.py:152
 msgid "Superhero"
 msgstr "სუპერგმირი"
 
 #: ../komikku/servers/comick/__init__.py:184
-#: ../komikku/servers/mangadex/__init__.py:144
+#: ../komikku/servers/mangadex/__init__.py:153
 msgid "Thriller"
 msgstr "თრილერი"
 
 #: ../komikku/servers/comick/__init__.py:185
-#: ../komikku/servers/mangadex/__init__.py:145
+#: ../komikku/servers/mangadex/__init__.py:154
 msgid "Tragedy"
 msgstr "ტრაგედია"
 
 #: ../komikku/servers/comick/__init__.py:186
-#: ../komikku/servers/mangadex/__init__.py:146
+#: ../komikku/servers/mangadex/__init__.py:155
 msgid "Wuxia"
 msgstr "ვუშია"
 
@@ -3060,49 +3078,49 @@ msgstr "ზრადსრულთათვის"
 msgid "Whether to show series containing adult content"
 msgstr ""
 
-#: ../komikku/servers/mangadex/__init__.py:65
+#: ../komikku/servers/mangadex/__init__.py:74
 #: ../komikku/servers/mangafire/__init__.py:127
 #: ../komikku/servers/mangak/__init__.py:54
 #: ../komikku/servers/weebdex/__init__.py:55
 msgid "Pornographic"
 msgstr "პორნოგრაფიული"
 
-#: ../komikku/servers/mangadex/__init__.py:112
+#: ../komikku/servers/mangadex/__init__.py:121
 msgid "Self-Published"
 msgstr "თვით-გამოქვეყნებადი"
 
-#: ../komikku/servers/mangadex/__init__.py:125
+#: ../komikku/servers/mangadex/__init__.py:134
 msgid "Boys Love"
 msgstr "ბიჭების სიყვარული"
 
-#: ../komikku/servers/mangadex/__init__.py:130
+#: ../komikku/servers/mangadex/__init__.py:139
 msgid "Girls Love"
 msgstr "გოგონების სიყვარული"
 
-#: ../komikku/servers/mangadex/__init__.py:152
+#: ../komikku/servers/mangadex/__init__.py:161
 msgid "Tags Inclusion Mode"
 msgstr "იარლიყებიანი რეჟიმი"
 
-#: ../komikku/servers/mangadex/__init__.py:153
+#: ../komikku/servers/mangadex/__init__.py:162
 msgid "Include manga that match <b>all</b> tags (AND) or <b>any</b> tag (OR)"
 msgstr ""
 "მანგების მითითება რომელბით ემთხვევა <b>ყველა</b> იარლიყს (და) ან "
 "<b>ნებისმიერი</b> იარლიყი (ან)"
 
-#: ../komikku/servers/mangadex/__init__.py:157
+#: ../komikku/servers/mangadex/__init__.py:166
 msgid "AND"
 msgstr "და"
 
-#: ../komikku/servers/mangadex/__init__.py:158
+#: ../komikku/servers/mangadex/__init__.py:167
 msgid "OR"
 msgstr "ან"
 
-#: ../komikku/servers/mangadex/__init__.py:167
+#: ../komikku/servers/mangadex/__init__.py:176
 #: ../komikku/servers/weebdex/__init__.py:98
 msgid "Data Saver Mode"
 msgstr "მონაცემთა დაზოგვის რეჟიმი"
 
-#: ../komikku/servers/mangadex/__init__.py:168
+#: ../komikku/servers/mangadex/__init__.py:177
 #: ../komikku/servers/weebdex/__init__.py:99
 msgid "Fetch lower quality images to save bandwidth"
 msgstr ""

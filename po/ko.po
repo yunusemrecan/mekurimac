@@ -9,11 +9,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 1.96.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 23:45+0100\n"
+"POT-Creation-Date: 2026-12-12 01:37+0100\n"
 "PO-Revision-Date: 2026-12-05 17:09+0000\n"
 "Last-Translator: on9686 <on9686@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Korean <https://hosted.weblate.org/projects/komikku/main/ko/>"
-"\n"
+"Language-Team: Korean <https://hosted.weblate.org/projects/komikku/main/ko/"
+">\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -417,7 +417,7 @@ msgstr "페이지 저장"
 msgid "Preferences"
 msgstr "설정"
 
-#: ../data/ui/preferences.blp:14 ../data/ui/reader_settings.blp:64
+#: ../data/ui/preferences.blp:14 ../data/ui/reader_settings.blp:69
 msgid "General"
 msgstr "일반"
 
@@ -661,7 +661,7 @@ msgstr "배경 색상"
 msgid "Page Numbering"
 msgstr "페이지 번호"
 
-#: ../data/ui/preferences.blp:317 ../data/ui/reader_settings.blp:49
+#: ../data/ui/preferences.blp:317 ../data/ui/reader_settings.blp:54
 msgid "Hide the page numbering at the bottom of the screen while reading"
 msgstr "읽는 동안 화면 하단의 페이지 번호 숨기기"
 
@@ -702,7 +702,7 @@ msgstr "두 페이지를 나란히 표시"
 msgid "Landscape Pages Zoom"
 msgstr "가로 페이지 확대"
 
-#: ../data/ui/preferences.blp:350 ../data/ui/reader_settings.blp:34
+#: ../data/ui/preferences.blp:350 ../data/ui/reader_settings.blp:39
 msgid ""
 "Zoom page to fit height when page is landscape (Adapt to Screen scaling only)"
 msgstr "가로 페이지일 때 높이에 맞게 확대 (화면 맞춤 모드 전용)"
@@ -723,11 +723,11 @@ msgstr ""
 "참고: CPU 사용량이 늘어나며, 특히 모바일 기기에서 렌더링과 애니메이션이 느려"
 "질 수 있습니다."
 
-#: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:43
+#: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:48
 msgid "Borders Cropping Threshold"
 msgstr "여백 자르기 임계값"
 
-#: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:44
+#: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:49
 msgid "Control which pixels are classified as 'white' during borders detection"
 msgstr "여백 감지 시 '흰색'으로 분류할 픽셀 기준 조정"
 
@@ -768,11 +768,11 @@ msgstr "드래그 민감도"
 msgid "Multiplier for drag scrolling sensitivity"
 msgstr "드래그 스크롤 감도 배수"
 
-#: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:54
+#: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:59
 msgid "OCR Translator"
 msgstr "OCR 번역기"
 
-#: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:57
+#: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:62
 msgid "OCR Language"
 msgstr "OCR 언어"
 
@@ -966,18 +966,26 @@ msgid "Pages"
 msgstr "페이지"
 
 #: ../data/ui/reader_settings.blp:33
+msgid "Offset Double Pages"
+msgstr ""
+
+#: ../data/ui/reader_settings.blp:34
+msgid "Offset double spreads by one page"
+msgstr ""
+
+#: ../data/ui/reader_settings.blp:38
 msgid "Zoom Landscape Pages"
 msgstr "가로 페이지 확대"
 
-#: ../data/ui/reader_settings.blp:38
+#: ../data/ui/reader_settings.blp:43
 msgid "Crop Borders"
 msgstr "여백 자르기"
 
-#: ../data/ui/reader_settings.blp:39
+#: ../data/ui/reader_settings.blp:44
 msgid "Crop white borders of pages"
 msgstr "페이지의 흰색 여백 자르기"
 
-#: ../data/ui/reader_settings.blp:48
+#: ../data/ui/reader_settings.blp:53
 msgid "Hide Page Numbering"
 msgstr "페이지 번호 숨기기"
 
@@ -1026,7 +1034,7 @@ msgctxt "Shortcut window description"
 msgid "Select All"
 msgstr "모두 선택"
 
-#: ../data/ui/shortcuts.blp:51 ../data/ui/shortcuts.blp:160
+#: ../data/ui/shortcuts.blp:51 ../data/ui/shortcuts.blp:172
 msgctxt "Shortcut window description"
 msgid "Search"
 msgstr "검색"
@@ -1098,30 +1106,40 @@ msgstr "확대/축소 초기화"
 
 #: ../data/ui/shortcuts.blp:128
 msgctxt "Shortcut window description"
+msgid "Toggle Double Page View"
+msgstr ""
+
+#: ../data/ui/shortcuts.blp:133
+msgctxt "Shortcut window description"
+msgid "Toggle Double Pages Offset"
+msgstr ""
+
+#: ../data/ui/shortcuts.blp:140
+msgctxt "Shortcut window description"
 msgid "Toggle OCR Translator"
 msgstr "OCR 번역기 켜기/끄기"
 
-#: ../data/ui/shortcuts.blp:135
+#: ../data/ui/shortcuts.blp:147
 msgctxt "Shortcut window description"
 msgid "Toggle Fullscreen Mode"
 msgstr "전체 화면 모드 전환"
 
-#: ../data/ui/shortcuts.blp:142
+#: ../data/ui/shortcuts.blp:154
 msgctxt "Shortcut window description"
 msgid "Save Page"
 msgstr "페이지 저장"
 
-#: ../data/ui/shortcuts.blp:148
+#: ../data/ui/shortcuts.blp:160
 msgctxt "Shortcut window description"
 msgid "Download Manager"
 msgstr "다운로드 관리자"
 
-#: ../data/ui/shortcuts.blp:151
+#: ../data/ui/shortcuts.blp:163
 msgctxt "Shortcut window description"
 msgid "Select All Downloads"
 msgstr "모든 다운로드 선택"
 
-#: ../data/ui/shortcuts.blp:157
+#: ../data/ui/shortcuts.blp:169
 msgctxt "Shortcut window description"
 msgid "History"
 msgstr "이력"
@@ -1184,15 +1202,15 @@ msgstr "여러 개의 URL은 지원되지 않습니다"
 msgid "Invalid URL {}, not handled by any server."
 msgstr "잘못된 URL {}입니다. 처리할 수 있는 서버가 없습니다."
 
-#: ../komikku/application.py:452
+#: ../komikku/application.py:453
 msgid "Servers modules have been updated"
 msgstr "서버 모듈이 업데이트되었습니다"
 
-#: ../komikku/application.py:459
+#: ../komikku/application.py:460
 msgid "External Servers Modules Update"
 msgstr "외부 서버 모듈 업데이트"
 
-#: ../komikku/application.py:460
+#: ../komikku/application.py:461
 msgid ""
 "Updating of external server modules is temporarily suspended, as changes are "
 "currently making them incompatible with the current version of the "
@@ -1201,12 +1219,12 @@ msgstr ""
 "최근 변경 사항으로 인해 외부 서버 모듈이 현재 버전의 앱과 호환되지 않아 업데"
 "이트가 일시 중단되었습니다. 더 최신 버전의 앱이 있다면 업데이트해 주세요."
 
-#: ../komikku/application.py:461 ../komikku/application.py:711
+#: ../komikku/application.py:462 ../komikku/application.py:712
 #: ../komikku/explorer/common.py:322
 msgid "Close"
 msgstr "닫기"
 
-#: ../komikku/application.py:476
+#: ../komikku/application.py:477
 msgid ""
 "A manga, webtoons and comics reader\n"
 "\n"
@@ -1220,42 +1238,42 @@ msgstr ""
 "작품이 있다면, 정품을 구매해 작가를\n"
 "응원할 수 있다는 것을 잊지 마세요."
 
-#: ../komikku/application.py:485
+#: ../komikku/application.py:486
 msgid "Supporters"
 msgstr "후원자"
 
-#: ../komikku/application.py:487
+#: ../komikku/application.py:488
 msgid "Join Chat"
 msgstr "대화방 참여"
 
-#: ../komikku/application.py:580 ../komikku/card/__init__.py:162
+#: ../komikku/application.py:581 ../komikku/card/__init__.py:162
 #: ../komikku/card/__init__.py:163 ../komikku/categories_editor.py:188
 #: ../komikku/downloader.py:388 ../komikku/downloader.py:389
 #: ../komikku/library/__init__.py:844 ../komikku/library/__init__.py:845
 msgid "Cancel"
 msgstr "취소"
 
-#: ../komikku/application.py:629
+#: ../komikku/application.py:630
 msgid "Copy Text"
 msgstr "텍스트 복사"
 
-#: ../komikku/application.py:637
+#: ../komikku/application.py:638
 msgid "Context"
 msgstr "컨텍스트"
 
-#: ../komikku/application.py:657
+#: ../komikku/application.py:658
 msgid "Stack Trace"
 msgstr "스택 트레이스"
 
-#: ../komikku/application.py:686
+#: ../komikku/application.py:687
 msgid "Debug Information"
 msgstr "디버그 정보"
 
-#: ../komikku/application.py:706
+#: ../komikku/application.py:707
 msgid "Server Error"
 msgstr "서버 오류"
 
-#: ../komikku/application.py:707
+#: ../komikku/application.py:708
 msgid ""
 "You have encountered a problem with a server (it has been updated or an "
 "unexpected case has arisen). Here is a pre-formatted text that you can copy "
@@ -1264,35 +1282,35 @@ msgstr ""
 "서버에 문제가 발생했습니다(서버가 업데이트되었거나 예상치 못한 상황이 생김). "
 "이슈를 작성할 때 복사해 붙여넣을 수 있는 양식화된 텍스트입니다."
 
-#: ../komikku/application.py:712
+#: ../komikku/application.py:713
 msgid "Create an Issue"
 msgstr "이슈 작성하기"
 
-#: ../komikku/application.py:746
+#: ../komikku/application.py:747
 msgid "Are you sure you want to quit?"
 msgstr "정말 종료하시겠습니까?"
 
-#: ../komikku/application.py:749
+#: ../komikku/application.py:750
 msgid "Some chapters are currently being downloaded."
 msgstr "일부 챕터를 다운로드하는 중입니다."
 
-#: ../komikku/application.py:751
+#: ../komikku/application.py:752
 msgid "Some mangas are currently being updated."
 msgstr "일부 만화를 업데이트하는 중입니다."
 
-#: ../komikku/application.py:755
+#: ../komikku/application.py:756
 msgid "Quit?"
 msgstr "종료하시겠습니까?"
 
-#: ../komikku/application.py:757
+#: ../komikku/application.py:758
 msgid "Quit"
 msgstr "종료"
 
-#: ../komikku/application.py:778
+#: ../komikku/application.py:779
 msgid "Restart?"
 msgstr "재시작하시겠습니까?"
 
-#: ../komikku/application.py:780
+#: ../komikku/application.py:781
 msgid "Restart"
 msgstr "재시작"
 
@@ -1444,7 +1462,7 @@ msgstr "트래킹 취소"
 #: ../komikku/servers/comix/__init__.py:322
 #: ../komikku/servers/jmanga/__init__.py:46
 #: ../komikku/servers/mangaball/__init__.py:84
-#: ../komikku/servers/mangadex/__init__.py:72
+#: ../komikku/servers/mangadex/__init__.py:81
 #: ../komikku/servers/mangak/__init__.py:91
 #: ../komikku/servers/mangakawaii/__init__.py:47
 #: ../komikku/servers/mangalivreblog/__init__.py:37
@@ -1935,7 +1953,7 @@ msgstr "다운로드 취소됨"
 msgid "Download error"
 msgstr "다운로드 오류"
 
-#: ../komikku/models/database/mangas.py:45
+#: ../komikku/models/database/mangas.py:46
 #: ../komikku/servers/jmanga/__init__.py:53
 #: ../komikku/servers/mangakawaii/__init__.py:54
 #: ../komikku/servers/mangamana/__init__.py:69
@@ -1947,13 +1965,13 @@ msgstr "다운로드 오류"
 msgid "Complete"
 msgstr "완결"
 
-#: ../komikku/models/database/mangas.py:46
+#: ../komikku/models/database/mangas.py:47
 #: ../komikku/servers/comick/__init__.py:81
 #: ../komikku/servers/comix/__init__.py:326
 #: ../komikku/servers/flamescans/__init__.py:53
 #: ../komikku/servers/jmanga/__init__.py:52
 #: ../komikku/servers/mangaball/__init__.py:90
-#: ../komikku/servers/mangadex/__init__.py:76
+#: ../komikku/servers/mangadex/__init__.py:85
 #: ../komikku/servers/mangafire/__init__.py:163
 #: ../komikku/servers/mangak/__init__.py:97
 #: ../komikku/servers/mangakawaii/__init__.py:52
@@ -1972,7 +1990,7 @@ msgstr "완결"
 msgid "Ongoing"
 msgstr "연재 중"
 
-#: ../komikku/models/database/mangas.py:47
+#: ../komikku/models/database/mangas.py:48
 #: ../komikku/servers/mangakawaii/__init__.py:51
 #: ../komikku/servers/mangamana/__init__.py:70
 #: ../komikku/servers/mangaworld/__init__.py:80
@@ -1980,11 +1998,11 @@ msgstr "연재 중"
 msgid "Suspended"
 msgstr "연재 중지"
 
-#: ../komikku/models/database/mangas.py:48
+#: ../komikku/models/database/mangas.py:49
 #: ../komikku/servers/comix/__init__.py:328
 #: ../komikku/servers/flamescans/__init__.py:55
 #: ../komikku/servers/mangaball/__init__.py:92
-#: ../komikku/servers/mangadex/__init__.py:78
+#: ../komikku/servers/mangadex/__init__.py:87
 #: ../komikku/servers/mangafire/__init__.py:165
 #: ../komikku/servers/mangak/__init__.py:99
 #: ../komikku/servers/mangakawaii/__init__.py:53
@@ -2111,7 +2129,7 @@ msgstr "WebView가 사용 중입니다. 나중에 다시 시도해 주세요."
 msgid "Disconnect from {}"
 msgstr "{}에서 연결 해제"
 
-#: ../komikku/reader/__init__.py:364
+#: ../komikku/reader/__init__.py:391
 msgid "Page successfully saved"
 msgstr "페이지를 저장했습니다"
 
@@ -2120,35 +2138,35 @@ msgstr "페이지를 저장했습니다"
 msgid "Copied to clipboard"
 msgstr "클립보드에 복사했습니다"
 
-#: ../komikku/reader/pagers/__init__.py:179
+#: ../komikku/reader/pagers/__init__.py:176
 msgid "Failed to sync read progress with server"
 msgstr "서버와 읽기 진행 상황을 동기화하지 못했습니다"
 
-#: ../komikku/reader/pagers/longstrip_pager.py:102
-#: ../komikku/reader/pagers/paged_pager.py:310
+#: ../komikku/reader/pagers/longstrip_pager.py:103
+#: ../komikku/reader/pagers/paged_pager.py:313
 msgid "It was the last chapter."
 msgstr "마지막 챕터였습니다."
 
-#: ../komikku/reader/pagers/longstrip_pager.py:104
-#: ../komikku/reader/pagers/paged_pager.py:308
+#: ../komikku/reader/pagers/longstrip_pager.py:105
+#: ../komikku/reader/pagers/paged_pager.py:311
 msgid "There is no previous chapter."
 msgstr "이전 챕터가 없습니다."
 
-#: ../komikku/reader/pagers/longstrip_pager.py:180
-#: ../komikku/reader/pagers/paged_pager.py:481
+#: ../komikku/reader/pagers/longstrip_pager.py:181
+#: ../komikku/reader/pagers/paged_pager.py:484
 msgid "This chapter is inaccessible."
 msgstr "이 챕터에 접근할 수 없습니다."
 
-#: ../komikku/reader/pagers/page.py:405
+#: ../komikku/reader/pagers/page.py:458
 msgid "Failed to load image"
 msgstr "이미지를 불러오지 못했습니다"
 
-#: ../komikku/reader/pagers/page.py:407
+#: ../komikku/reader/pagers/page.py:460
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr "손상된 파일이거나 지원하지 않는 이미지 형식입니다 ({0})"
 
-#: ../komikku/reader/pagers/page.py:528
+#: ../komikku/reader/pagers/page.py:581
 msgid "Retry"
 msgstr "다시 시도"
 
@@ -2200,43 +2218,43 @@ msgstr "채도"
 msgid "Super-saturate or desaturate pages"
 msgstr "페이지 채도를 높이거나 낮춤"
 
-#: ../komikku/reader/settings.py:105
+#: ../komikku/reader/settings.py:106
 msgid "Adapt to Screen"
 msgstr "화면에 맞춤"
 
-#: ../komikku/reader/settings.py:106
+#: ../komikku/reader/settings.py:107
 msgid "Adapt to Width"
 msgstr "너비에 맞춤"
 
-#: ../komikku/reader/settings.py:107
+#: ../komikku/reader/settings.py:108
 msgid "Adapt to Height"
 msgstr "높이에 맞춤"
 
-#: ../komikku/reader/settings.py:108
+#: ../komikku/reader/settings.py:109
 msgid "Original Size"
 msgstr "원본 크기"
 
-#: ../komikku/reader/settings.py:119
+#: ../komikku/reader/settings.py:122
 msgid "Linear"
 msgstr "선형"
 
-#: ../komikku/reader/settings.py:120
+#: ../komikku/reader/settings.py:123
 msgid "Trilinear"
 msgstr "삼선형"
 
-#: ../komikku/reader/settings.py:131
+#: ../komikku/reader/settings.py:136
 msgid "White"
 msgstr "흰색"
 
-#: ../komikku/reader/settings.py:132
+#: ../komikku/reader/settings.py:137
 msgid "Gray"
 msgstr "회색"
 
-#: ../komikku/reader/settings.py:133
+#: ../komikku/reader/settings.py:138
 msgid "Black"
 msgstr "검정"
 
-#: ../komikku/reader/settings.py:134
+#: ../komikku/reader/settings.py:139
 msgid "System Style"
 msgstr "시스템 스타일"
 
@@ -2261,7 +2279,7 @@ msgstr "자가 출판"
 #: ../komikku/servers/fosscomics/__init__.py:29
 #: ../komikku/servers/grisebouille/__init__.py:24
 #: ../komikku/servers/jensorensen/__init__.py:25
-#: ../komikku/servers/mangadex/__init__.py:113
+#: ../komikku/servers/mangadex/__init__.py:122
 #: ../komikku/servers/monkeyuser/__init__.py:23
 #: ../komikku/servers/nixofnothing/__init__.py:19
 #: ../komikku/servers/peppercarrot/__init__.py:54
@@ -2439,19 +2457,19 @@ msgid "B/W"
 msgstr "흑백"
 
 #: ../komikku/servers/comick/__init__.py:65
-#: ../komikku/servers/mangadex/__init__.py:58
+#: ../komikku/servers/mangadex/__init__.py:67
 #: ../komikku/servers/weebdex/__init__.py:48
 msgid "Rating"
 msgstr "등급"
 
 #: ../komikku/servers/comick/__init__.py:66
-#: ../komikku/servers/mangadex/__init__.py:59
+#: ../komikku/servers/mangadex/__init__.py:68
 #: ../komikku/servers/weebdex/__init__.py:49
 msgid "Filter by Content Ratings"
 msgstr "콘텐츠 등급으로 필터링"
 
 #: ../komikku/servers/comick/__init__.py:69
-#: ../komikku/servers/mangadex/__init__.py:62
+#: ../komikku/servers/mangadex/__init__.py:71
 #: ../komikku/servers/mangafire/__init__.py:124
 #: ../komikku/servers/mangak/__init__.py:51
 #: ../komikku/servers/weebdex/__init__.py:52
@@ -2459,7 +2477,7 @@ msgid "Safe"
 msgstr "전체 이용가"
 
 #: ../komikku/servers/comick/__init__.py:70
-#: ../komikku/servers/mangadex/__init__.py:63
+#: ../komikku/servers/mangadex/__init__.py:72
 #: ../komikku/servers/mangafire/__init__.py:125
 #: ../komikku/servers/mangak/__init__.py:52
 #: ../komikku/servers/weebdex/__init__.py:53
@@ -2467,7 +2485,7 @@ msgid "Suggestive"
 msgstr "선정적"
 
 #: ../komikku/servers/comick/__init__.py:71
-#: ../komikku/servers/mangadex/__init__.py:64
+#: ../komikku/servers/mangadex/__init__.py:73
 #: ../komikku/servers/mangafire/__init__.py:126
 #: ../komikku/servers/mangak/__init__.py:53
 #: ../komikku/servers/weebdex/__init__.py:54
@@ -2477,7 +2495,7 @@ msgstr "에로"
 #: ../komikku/servers/comick/__init__.py:78
 #: ../komikku/servers/comix/__init__.py:323
 #: ../komikku/servers/flamescans/__init__.py:50
-#: ../komikku/servers/mangadex/__init__.py:73
+#: ../komikku/servers/mangadex/__init__.py:82
 #: ../komikku/servers/mangafire/__init__.py:160
 #: ../komikku/servers/mangakawaii/__init__.py:48
 #: ../komikku/servers/mangaworld/__init__.py:75
@@ -2492,7 +2510,7 @@ msgstr "상태로 필터링"
 #: ../komikku/servers/comix/__init__.py:327
 #: ../komikku/servers/flamescans/__init__.py:54
 #: ../komikku/servers/mangaball/__init__.py:91
-#: ../komikku/servers/mangadex/__init__.py:77
+#: ../komikku/servers/mangadex/__init__.py:86
 #: ../komikku/servers/mangafire/__init__.py:164
 #: ../komikku/servers/mangak/__init__.py:98
 #: ../komikku/servers/mangatown/__init__.py:73
@@ -2508,7 +2526,7 @@ msgstr "완결"
 #: ../komikku/servers/comix/__init__.py:329
 #: ../komikku/servers/flamescans/__init__.py:57
 #: ../komikku/servers/mangaball/__init__.py:93
-#: ../komikku/servers/mangadex/__init__.py:79
+#: ../komikku/servers/mangadex/__init__.py:88
 #: ../komikku/servers/mangafire/__init__.py:166
 #: ../komikku/servers/mangak/__init__.py:100
 #: ../komikku/servers/mangaworld/__init__.py:82
@@ -2552,13 +2570,13 @@ msgstr "중국"
 
 #: ../komikku/servers/comick/__init__.py:116
 #: ../komikku/servers/comix/__init__.py:348
-#: ../komikku/servers/mangadex/__init__.py:85
+#: ../komikku/servers/mangadex/__init__.py:94
 msgid "Publication Demographic"
 msgstr "대상 독자층"
 
 #: ../komikku/servers/comick/__init__.py:117
 #: ../komikku/servers/comix/__init__.py:349
-#: ../komikku/servers/mangadex/__init__.py:86
+#: ../komikku/servers/mangadex/__init__.py:95
 #: ../komikku/servers/mangafire/__init__.py:147
 #: ../komikku/servers/weebdex/__init__.py:75
 msgid "Filter by Publication Demographics"
@@ -2567,7 +2585,7 @@ msgstr "대상 독자층으로 필터링"
 #: ../komikku/servers/comick/__init__.py:120
 #: ../komikku/servers/comix/__init__.py:355
 #: ../komikku/servers/mangaball/__init__.py:73
-#: ../komikku/servers/mangadex/__init__.py:89
+#: ../komikku/servers/mangadex/__init__.py:98
 #: ../komikku/servers/mangafire/__init__.py:153
 #: ../komikku/servers/mangak/__init__.py:82
 #: ../komikku/servers/mangatown/__init__.py:52
@@ -2579,7 +2597,7 @@ msgstr "소년"
 #: ../komikku/servers/comick/__init__.py:121
 #: ../komikku/servers/comix/__init__.py:354
 #: ../komikku/servers/mangaball/__init__.py:74
-#: ../komikku/servers/mangadex/__init__.py:90
+#: ../komikku/servers/mangadex/__init__.py:99
 #: ../komikku/servers/mangafire/__init__.py:152
 #: ../komikku/servers/mangak/__init__.py:83
 #: ../komikku/servers/mangatown/__init__.py:54
@@ -2591,7 +2609,7 @@ msgstr "소녀"
 #: ../komikku/servers/comick/__init__.py:122
 #: ../komikku/servers/comix/__init__.py:353
 #: ../komikku/servers/mangaball/__init__.py:75
-#: ../komikku/servers/mangadex/__init__.py:92
+#: ../komikku/servers/mangadex/__init__.py:101
 #: ../komikku/servers/mangafire/__init__.py:151
 #: ../komikku/servers/mangak/__init__.py:84
 #: ../komikku/servers/mangatown/__init__.py:53
@@ -2603,7 +2621,7 @@ msgstr "청년"
 #: ../komikku/servers/comick/__init__.py:123
 #: ../komikku/servers/comix/__init__.py:352
 #: ../komikku/servers/mangaball/__init__.py:76
-#: ../komikku/servers/mangadex/__init__.py:91
+#: ../komikku/servers/mangadex/__init__.py:100
 #: ../komikku/servers/mangafire/__init__.py:150
 #: ../komikku/servers/mangak/__init__.py:85
 #: ../komikku/servers/mangatown/__init__.py:57
@@ -2617,39 +2635,39 @@ msgid "None"
 msgstr "없음"
 
 #: ../komikku/servers/comick/__init__.py:130
-#: ../komikku/servers/mangadex/__init__.py:98
+#: ../komikku/servers/mangadex/__init__.py:107
 msgid "Tags"
 msgstr "태그"
 
 #: ../komikku/servers/comick/__init__.py:131
-#: ../komikku/servers/mangadex/__init__.py:99
+#: ../komikku/servers/mangadex/__init__.py:108
 msgid "Filter by Formats"
 msgstr "형식으로 필터링"
 
 #: ../komikku/servers/comick/__init__.py:134
-#: ../komikku/servers/mangadex/__init__.py:102
+#: ../komikku/servers/mangadex/__init__.py:111
 msgid "4-Koma"
 msgstr "4컷 만화"
 
 #: ../komikku/servers/comick/__init__.py:135
-#: ../komikku/servers/mangadex/__init__.py:103
+#: ../komikku/servers/mangadex/__init__.py:112
 msgid "Adaptation"
 msgstr "각색"
 
 #: ../komikku/servers/comick/__init__.py:136
-#: ../komikku/servers/mangadex/__init__.py:104
+#: ../komikku/servers/mangadex/__init__.py:113
 msgid "Anthology"
 msgstr "앤솔로지"
 
 #: ../komikku/servers/comick/__init__.py:137
-#: ../komikku/servers/mangadex/__init__.py:105
+#: ../komikku/servers/mangadex/__init__.py:114
 msgid "Award Winning"
 msgstr "수상작"
 
 #: ../komikku/servers/comick/__init__.py:138
 #: ../komikku/servers/dbmultiverse/__init__.py:58
 #: ../komikku/servers/dbnewhope/__init__.py:30
-#: ../komikku/servers/mangadex/__init__.py:106
+#: ../komikku/servers/mangadex/__init__.py:115
 #: ../komikku/servers/mangakawaii/__init__.py:65
 #: ../komikku/servers/mangapill/__init__.py:43
 #: ../komikku/servers/rncalation/__init__.py:45
@@ -2657,27 +2675,27 @@ msgid "Doujinshi"
 msgstr "동인지"
 
 #: ../komikku/servers/comick/__init__.py:139
-#: ../komikku/servers/mangadex/__init__.py:107
+#: ../komikku/servers/mangadex/__init__.py:116
 msgid "Fan Colored"
 msgstr "팬 채색"
 
 #: ../komikku/servers/comick/__init__.py:140
-#: ../komikku/servers/mangadex/__init__.py:108
+#: ../komikku/servers/mangadex/__init__.py:117
 msgid "Full Color"
 msgstr "풀컬러"
 
 #: ../komikku/servers/comick/__init__.py:141
-#: ../komikku/servers/mangadex/__init__.py:109
+#: ../komikku/servers/mangadex/__init__.py:118
 msgid "Long Strip"
 msgstr "롱 스트립"
 
 #: ../komikku/servers/comick/__init__.py:144
-#: ../komikku/servers/mangadex/__init__.py:110
+#: ../komikku/servers/mangadex/__init__.py:119
 msgid "Official Colored"
 msgstr "공식 채색"
 
 #: ../komikku/servers/comick/__init__.py:147
-#: ../komikku/servers/mangadex/__init__.py:111
+#: ../komikku/servers/mangadex/__init__.py:120
 #: ../komikku/servers/mangakawaii/__init__.py:69
 #: ../komikku/servers/mangapill/__init__.py:42
 #: ../komikku/servers/mangatube/__init__.py:136
@@ -2691,17 +2709,17 @@ msgid "User Created"
 msgstr "사용자 제작"
 
 #: ../komikku/servers/comick/__init__.py:155
-#: ../komikku/servers/mangadex/__init__.py:119
+#: ../komikku/servers/mangadex/__init__.py:128
 msgid "Genres"
 msgstr "장르"
 
 #: ../komikku/servers/comick/__init__.py:156
-#: ../komikku/servers/mangadex/__init__.py:120
+#: ../komikku/servers/mangadex/__init__.py:129
 msgid "Filter by Genres"
 msgstr "장르로 필터링"
 
 #: ../komikku/servers/comick/__init__.py:159
-#: ../komikku/servers/mangadex/__init__.py:123
+#: ../komikku/servers/mangadex/__init__.py:132
 msgid "Action"
 msgstr "액션"
 
@@ -2710,22 +2728,22 @@ msgid "Adult"
 msgstr "성인"
 
 #: ../komikku/servers/comick/__init__.py:161
-#: ../komikku/servers/mangadex/__init__.py:124
+#: ../komikku/servers/mangadex/__init__.py:133
 msgid "Adventure"
 msgstr "모험"
 
 #: ../komikku/servers/comick/__init__.py:162
-#: ../komikku/servers/mangadex/__init__.py:126
+#: ../komikku/servers/mangadex/__init__.py:135
 msgid "Comedy"
 msgstr "코미디"
 
 #: ../komikku/servers/comick/__init__.py:163
-#: ../komikku/servers/mangadex/__init__.py:127
+#: ../komikku/servers/mangadex/__init__.py:136
 msgid "Crime"
 msgstr "범죄"
 
 #: ../komikku/servers/comick/__init__.py:164
-#: ../komikku/servers/mangadex/__init__.py:128
+#: ../komikku/servers/mangadex/__init__.py:137
 msgid "Drama"
 msgstr "드라마"
 
@@ -2734,7 +2752,7 @@ msgid "Ecchi"
 msgstr "엣치"
 
 #: ../komikku/servers/comick/__init__.py:166
-#: ../komikku/servers/mangadex/__init__.py:129
+#: ../komikku/servers/mangadex/__init__.py:138
 msgid "Fantasy"
 msgstr "판타지"
 
@@ -2743,22 +2761,22 @@ msgid "Gender Bender"
 msgstr "성전환"
 
 #: ../komikku/servers/comick/__init__.py:168
-#: ../komikku/servers/mangadex/__init__.py:131
+#: ../komikku/servers/mangadex/__init__.py:140
 msgid "Historical"
 msgstr "역사"
 
 #: ../komikku/servers/comick/__init__.py:169
-#: ../komikku/servers/mangadex/__init__.py:132
+#: ../komikku/servers/mangadex/__init__.py:141
 msgid "Horror"
 msgstr "호러"
 
 #: ../komikku/servers/comick/__init__.py:170
-#: ../komikku/servers/mangadex/__init__.py:133
+#: ../komikku/servers/mangadex/__init__.py:142
 msgid "Isekai"
 msgstr "이세계"
 
 #: ../komikku/servers/comick/__init__.py:171
-#: ../komikku/servers/mangadex/__init__.py:134
+#: ../komikku/servers/mangadex/__init__.py:143
 msgid "Magical Girls"
 msgstr "마법소녀"
 
@@ -2767,22 +2785,22 @@ msgid "Mature"
 msgstr "성인 취향"
 
 #: ../komikku/servers/comick/__init__.py:173
-#: ../komikku/servers/mangadex/__init__.py:135
+#: ../komikku/servers/mangadex/__init__.py:144
 msgid "Mecha"
 msgstr "메카"
 
 #: ../komikku/servers/comick/__init__.py:174
-#: ../komikku/servers/mangadex/__init__.py:136
+#: ../komikku/servers/mangadex/__init__.py:145
 msgid "Medical"
 msgstr "의학"
 
 #: ../komikku/servers/comick/__init__.py:175
-#: ../komikku/servers/mangadex/__init__.py:137
+#: ../komikku/servers/mangadex/__init__.py:146
 msgid "Mystery"
 msgstr "미스터리"
 
 #: ../komikku/servers/comick/__init__.py:176
-#: ../komikku/servers/mangadex/__init__.py:138
+#: ../komikku/servers/mangadex/__init__.py:147
 msgid "Philosophical"
 msgstr "철학"
 
@@ -2791,12 +2809,12 @@ msgid "Psychological"
 msgstr "심리"
 
 #: ../komikku/servers/comick/__init__.py:178
-#: ../komikku/servers/mangadex/__init__.py:139
+#: ../komikku/servers/mangadex/__init__.py:148
 msgid "Romance"
 msgstr "로맨스"
 
 #: ../komikku/servers/comick/__init__.py:179
-#: ../komikku/servers/mangadex/__init__.py:140
+#: ../komikku/servers/mangadex/__init__.py:149
 msgid "Sci-Fi"
 msgstr "SF"
 
@@ -2806,32 +2824,32 @@ msgid "Shoujo Ai"
 msgstr "소녀애"
 
 #: ../komikku/servers/comick/__init__.py:181
-#: ../komikku/servers/mangadex/__init__.py:141
+#: ../komikku/servers/mangadex/__init__.py:150
 msgid "Slice of Life"
 msgstr "일상"
 
 #: ../komikku/servers/comick/__init__.py:182
-#: ../komikku/servers/mangadex/__init__.py:142
+#: ../komikku/servers/mangadex/__init__.py:151
 msgid "Sports"
 msgstr "스포츠"
 
 #: ../komikku/servers/comick/__init__.py:183
-#: ../komikku/servers/mangadex/__init__.py:143
+#: ../komikku/servers/mangadex/__init__.py:152
 msgid "Superhero"
 msgstr "슈퍼히어로"
 
 #: ../komikku/servers/comick/__init__.py:184
-#: ../komikku/servers/mangadex/__init__.py:144
+#: ../komikku/servers/mangadex/__init__.py:153
 msgid "Thriller"
 msgstr "스릴러"
 
 #: ../komikku/servers/comick/__init__.py:185
-#: ../komikku/servers/mangadex/__init__.py:145
+#: ../komikku/servers/mangadex/__init__.py:154
 msgid "Tragedy"
 msgstr "비극"
 
 #: ../komikku/servers/comick/__init__.py:186
-#: ../komikku/servers/mangadex/__init__.py:146
+#: ../komikku/servers/mangadex/__init__.py:155
 msgid "Wuxia"
 msgstr "무협"
 
@@ -3025,49 +3043,49 @@ msgstr "성인 콘텐츠"
 msgid "Whether to show series containing adult content"
 msgstr "성인 콘텐츠가 포함된 시리즈 표시 여부"
 
-#: ../komikku/servers/mangadex/__init__.py:65
+#: ../komikku/servers/mangadex/__init__.py:74
 #: ../komikku/servers/mangafire/__init__.py:127
 #: ../komikku/servers/mangak/__init__.py:54
 #: ../komikku/servers/weebdex/__init__.py:55
 msgid "Pornographic"
 msgstr "포르노"
 
-#: ../komikku/servers/mangadex/__init__.py:112
+#: ../komikku/servers/mangadex/__init__.py:121
 msgid "Self-Published"
 msgstr "자가 출판"
 
-#: ../komikku/servers/mangadex/__init__.py:125
+#: ../komikku/servers/mangadex/__init__.py:134
 msgid "Boys Love"
 msgstr "BL"
 
-#: ../komikku/servers/mangadex/__init__.py:130
+#: ../komikku/servers/mangadex/__init__.py:139
 msgid "Girls Love"
 msgstr "GL"
 
-#: ../komikku/servers/mangadex/__init__.py:152
+#: ../komikku/servers/mangadex/__init__.py:161
 msgid "Tags Inclusion Mode"
 msgstr "태그 포함 모드"
 
-#: ../komikku/servers/mangadex/__init__.py:153
+#: ../komikku/servers/mangadex/__init__.py:162
 msgid "Include manga that match <b>all</b> tags (AND) or <b>any</b> tag (OR)"
 msgstr ""
 "<b>모든</b> 태그와 일치하는 만화(AND) 또는 <b>하나 이상의</b> 태그와 일치하"
 "는 만화(OR) 포함"
 
-#: ../komikku/servers/mangadex/__init__.py:157
+#: ../komikku/servers/mangadex/__init__.py:166
 msgid "AND"
 msgstr "AND"
 
-#: ../komikku/servers/mangadex/__init__.py:158
+#: ../komikku/servers/mangadex/__init__.py:167
 msgid "OR"
 msgstr "OR"
 
-#: ../komikku/servers/mangadex/__init__.py:167
+#: ../komikku/servers/mangadex/__init__.py:176
 #: ../komikku/servers/weebdex/__init__.py:98
 msgid "Data Saver Mode"
 msgstr "데이터 절약 모드"
 
-#: ../komikku/servers/mangadex/__init__.py:168
+#: ../komikku/servers/mangadex/__init__.py:177
 #: ../komikku/servers/weebdex/__init__.py:99
 msgid "Fetch lower quality images to save bandwidth"
 msgstr "대역폭을 절약하기 위해 저화질 이미지 가져오기"

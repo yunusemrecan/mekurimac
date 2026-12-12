@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 1.64.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 23:45+0100\n"
+"POT-Creation-Date: 2026-12-12 01:37+0100\n"
 "PO-Revision-Date: 2026-03-22 00:09+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/komikku/main/ta/>\n"
@@ -416,7 +416,7 @@ msgstr "பக்கத்தை சேமிக்கவும்"
 msgid "Preferences"
 msgstr "விருப்பத்தேர்வுகள்"
 
-#: ../data/ui/preferences.blp:14 ../data/ui/reader_settings.blp:64
+#: ../data/ui/preferences.blp:14 ../data/ui/reader_settings.blp:69
 msgid "General"
 msgstr "பொது"
 
@@ -661,7 +661,7 @@ msgstr "பின்னணி நிறம்"
 msgid "Page Numbering"
 msgstr "பக்க எண்"
 
-#: ../data/ui/preferences.blp:317 ../data/ui/reader_settings.blp:49
+#: ../data/ui/preferences.blp:317 ../data/ui/reader_settings.blp:54
 msgid "Hide the page numbering at the bottom of the screen while reading"
 msgstr "படிக்கும் போது திரையின் அடிப்பகுதியில் பக்க எண்ணை மறைக்கவும்"
 
@@ -702,7 +702,7 @@ msgstr ""
 msgid "Landscape Pages Zoom"
 msgstr "இயற்கை பக்கங்கள் பெரிதாக்கு"
 
-#: ../data/ui/preferences.blp:350 ../data/ui/reader_settings.blp:34
+#: ../data/ui/preferences.blp:350 ../data/ui/reader_settings.blp:39
 msgid ""
 "Zoom page to fit height when page is landscape (Adapt to Screen scaling only)"
 msgstr ""
@@ -725,11 +725,11 @@ msgstr ""
 " குறிப்பு: அதிக சிபியு பயன்பாடு தேவைப்படுகிறது மற்றும் வழங்குதல் மற்றும் அனிமேசன் "
 "மந்தநிலைகளை ஏற்படுத்தும், குறிப்பாக மொபைல் சாதனங்களில்."
 
-#: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:43
+#: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:48
 msgid "Borders Cropping Threshold"
 msgstr ""
 
-#: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:44
+#: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:49
 msgid "Control which pixels are classified as 'white' during borders detection"
 msgstr ""
 
@@ -770,11 +770,11 @@ msgstr "இழுக்கும் உணர்திறன்"
 msgid "Multiplier for drag scrolling sensitivity"
 msgstr "இழுவை ச்க்ரோலிங் உணர்திறனுக்கான பெருக்கி"
 
-#: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:54
+#: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:59
 msgid "OCR Translator"
 msgstr ""
 
-#: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:57
+#: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:62
 msgid "OCR Language"
 msgstr ""
 
@@ -964,18 +964,26 @@ msgid "Pages"
 msgstr ""
 
 #: ../data/ui/reader_settings.blp:33
+msgid "Offset Double Pages"
+msgstr ""
+
+#: ../data/ui/reader_settings.blp:34
+msgid "Offset double spreads by one page"
+msgstr ""
+
+#: ../data/ui/reader_settings.blp:38
 msgid "Zoom Landscape Pages"
 msgstr "பெரிதாக்க நிலப்பரப்பு பக்கங்கள்"
 
-#: ../data/ui/reader_settings.blp:38
+#: ../data/ui/reader_settings.blp:43
 msgid "Crop Borders"
 msgstr "பயிர் எல்லைகள்"
 
-#: ../data/ui/reader_settings.blp:39
+#: ../data/ui/reader_settings.blp:44
 msgid "Crop white borders of pages"
 msgstr ""
 
-#: ../data/ui/reader_settings.blp:48
+#: ../data/ui/reader_settings.blp:53
 msgid "Hide Page Numbering"
 msgstr "பக்க எண்ணை மறைக்கவும்"
 
@@ -1024,7 +1032,7 @@ msgctxt "Shortcut window description"
 msgid "Select All"
 msgstr "அனைத்தையும் தெரிவுசெய்"
 
-#: ../data/ui/shortcuts.blp:51 ../data/ui/shortcuts.blp:160
+#: ../data/ui/shortcuts.blp:51 ../data/ui/shortcuts.blp:172
 msgctxt "Shortcut window description"
 msgid "Search"
 msgstr "தேடல்"
@@ -1096,30 +1104,40 @@ msgstr "பெரிதாக்கு மீட்டமைப்பு"
 
 #: ../data/ui/shortcuts.blp:128
 msgctxt "Shortcut window description"
+msgid "Toggle Double Page View"
+msgstr ""
+
+#: ../data/ui/shortcuts.blp:133
+msgctxt "Shortcut window description"
+msgid "Toggle Double Pages Offset"
+msgstr ""
+
+#: ../data/ui/shortcuts.blp:140
+msgctxt "Shortcut window description"
 msgid "Toggle OCR Translator"
 msgstr ""
 
-#: ../data/ui/shortcuts.blp:135
+#: ../data/ui/shortcuts.blp:147
 msgctxt "Shortcut window description"
 msgid "Toggle Fullscreen Mode"
 msgstr "முழுத்திரை பயன்முறையை மாற்றவும்"
 
-#: ../data/ui/shortcuts.blp:142
+#: ../data/ui/shortcuts.blp:154
 msgctxt "Shortcut window description"
 msgid "Save Page"
 msgstr "பக்கத்தை சேமிக்கவும்"
 
-#: ../data/ui/shortcuts.blp:148
+#: ../data/ui/shortcuts.blp:160
 msgctxt "Shortcut window description"
 msgid "Download Manager"
 msgstr "மேலாளரைப் பதிவிறக்கவும்"
 
-#: ../data/ui/shortcuts.blp:151
+#: ../data/ui/shortcuts.blp:163
 msgctxt "Shortcut window description"
 msgid "Select All Downloads"
 msgstr "எல்லா பதிவிறக்கங்களையும் தேர்ந்தெடுக்கவும்"
 
-#: ../data/ui/shortcuts.blp:157
+#: ../data/ui/shortcuts.blp:169
 msgctxt "Shortcut window description"
 msgid "History"
 msgstr ""
@@ -1184,15 +1202,15 @@ msgstr "பல முகவரி கள் ஆதரிக்கப்படவ
 msgid "Invalid URL {}, not handled by any server."
 msgstr "தவறான முகவரி {}, எந்த சேவையகமும் கையாளப்படவில்லை."
 
-#: ../komikku/application.py:452
+#: ../komikku/application.py:453
 msgid "Servers modules have been updated"
 msgstr "சேவையக தொகுதிகள் புதுப்பிக்கப்பட்டுள்ளன"
 
-#: ../komikku/application.py:459
+#: ../komikku/application.py:460
 msgid "External Servers Modules Update"
 msgstr "வெளிப்புற சேவையக தொகுதிகள் புதுப்பிக்கப்படுகின்றன"
 
-#: ../komikku/application.py:460
+#: ../komikku/application.py:461
 msgid ""
 "Updating of external server modules is temporarily suspended, as changes are "
 "currently making them incompatible with the current version of the "
@@ -1202,12 +1220,12 @@ msgstr ""
 "ஏனெனில் மாற்றங்கள் தற்போது பயன்பாட்டின் தற்போதைய பதிப்போடு பொருந்தாது. அண்மைக் கால பதிப்பு "
 "இருந்தால் தயவுசெய்து அதைப் புதுப்பிக்கவும்."
 
-#: ../komikku/application.py:461 ../komikku/application.py:711
+#: ../komikku/application.py:462 ../komikku/application.py:712
 #: ../komikku/explorer/common.py:322
 msgid "Close"
 msgstr "மூடு"
 
-#: ../komikku/application.py:476
+#: ../komikku/application.py:477
 msgid ""
 "A manga, webtoons and comics reader\n"
 "\n"
@@ -1221,77 +1239,77 @@ msgstr ""
 "அதிகாரப்பூர்வ காமிக்சை வாங்குவதன் மூலம் \n"
 "உங்கள் பிராந்தியத்தில்/மொழியில் கிடைக்கும்."
 
-#: ../komikku/application.py:485
+#: ../komikku/application.py:486
 msgid "Supporters"
 msgstr "ஆதரவாளர்கள்"
 
-#: ../komikku/application.py:487
+#: ../komikku/application.py:488
 msgid "Join Chat"
 msgstr "அரட்டையில் சேரவும்"
 
-#: ../komikku/application.py:580 ../komikku/card/__init__.py:162
+#: ../komikku/application.py:581 ../komikku/card/__init__.py:162
 #: ../komikku/card/__init__.py:163 ../komikku/categories_editor.py:188
 #: ../komikku/downloader.py:388 ../komikku/downloader.py:389
 #: ../komikku/library/__init__.py:844 ../komikku/library/__init__.py:845
 msgid "Cancel"
 msgstr "ரத்துசெய்"
 
-#: ../komikku/application.py:629
+#: ../komikku/application.py:630
 msgid "Copy Text"
 msgstr ""
 
-#: ../komikku/application.py:637
+#: ../komikku/application.py:638
 msgid "Context"
 msgstr ""
 
-#: ../komikku/application.py:657
+#: ../komikku/application.py:658
 msgid "Stack Trace"
 msgstr ""
 
-#: ../komikku/application.py:686
+#: ../komikku/application.py:687
 msgid "Debug Information"
 msgstr ""
 
-#: ../komikku/application.py:706
+#: ../komikku/application.py:707
 msgid "Server Error"
 msgstr ""
 
-#: ../komikku/application.py:707
+#: ../komikku/application.py:708
 msgid ""
 "You have encountered a problem with a server (it has been updated or an "
 "unexpected case has arisen). Here is a pre-formatted text that you can copy "
 "and paste when filling out the issue."
 msgstr ""
 
-#: ../komikku/application.py:712
+#: ../komikku/application.py:713
 msgid "Create an Issue"
 msgstr ""
 
-#: ../komikku/application.py:746
+#: ../komikku/application.py:747
 msgid "Are you sure you want to quit?"
 msgstr "நீங்கள் நிச்சயமாக வெளியேற விரும்புகிறீர்களா?"
 
-#: ../komikku/application.py:749
+#: ../komikku/application.py:750
 msgid "Some chapters are currently being downloaded."
 msgstr "சில அத்தியாயங்கள் தற்போது பதிவிறக்கம் செய்யப்படுகின்றன."
 
-#: ../komikku/application.py:751
+#: ../komikku/application.py:752
 msgid "Some mangas are currently being updated."
 msgstr "சில மங்காக்கள் தற்போது புதுப்பிக்கப்பட்டு வருகின்றன."
 
-#: ../komikku/application.py:755
+#: ../komikku/application.py:756
 msgid "Quit?"
 msgstr "வெளியேறவா?"
 
-#: ../komikku/application.py:757
+#: ../komikku/application.py:758
 msgid "Quit"
 msgstr "வெளியேறு"
 
-#: ../komikku/application.py:778
+#: ../komikku/application.py:779
 msgid "Restart?"
 msgstr "மறுதொடக்கம் செய்யவா?"
 
-#: ../komikku/application.py:780
+#: ../komikku/application.py:781
 msgid "Restart"
 msgstr "மறுதொடக்கம்"
 
@@ -1444,7 +1462,7 @@ msgstr "கண்காணிப்பை ரத்துசெய்"
 #: ../komikku/servers/comix/__init__.py:322
 #: ../komikku/servers/jmanga/__init__.py:46
 #: ../komikku/servers/mangaball/__init__.py:84
-#: ../komikku/servers/mangadex/__init__.py:72
+#: ../komikku/servers/mangadex/__init__.py:81
 #: ../komikku/servers/mangak/__init__.py:91
 #: ../komikku/servers/mangakawaii/__init__.py:47
 #: ../komikku/servers/mangalivreblog/__init__.py:37
@@ -1940,7 +1958,7 @@ msgstr "பதிவிறக்கம் ரத்து செய்யப்�
 msgid "Download error"
 msgstr "பிழையைப் பதிவிறக்கவும்"
 
-#: ../komikku/models/database/mangas.py:45
+#: ../komikku/models/database/mangas.py:46
 #: ../komikku/servers/jmanga/__init__.py:53
 #: ../komikku/servers/mangakawaii/__init__.py:54
 #: ../komikku/servers/mangamana/__init__.py:69
@@ -1952,13 +1970,13 @@ msgstr "பிழையைப் பதிவிறக்கவும்"
 msgid "Complete"
 msgstr "முழுமையானது"
 
-#: ../komikku/models/database/mangas.py:46
+#: ../komikku/models/database/mangas.py:47
 #: ../komikku/servers/comick/__init__.py:81
 #: ../komikku/servers/comix/__init__.py:326
 #: ../komikku/servers/flamescans/__init__.py:53
 #: ../komikku/servers/jmanga/__init__.py:52
 #: ../komikku/servers/mangaball/__init__.py:90
-#: ../komikku/servers/mangadex/__init__.py:76
+#: ../komikku/servers/mangadex/__init__.py:85
 #: ../komikku/servers/mangafire/__init__.py:163
 #: ../komikku/servers/mangak/__init__.py:97
 #: ../komikku/servers/mangakawaii/__init__.py:52
@@ -1977,7 +1995,7 @@ msgstr "முழுமையானது"
 msgid "Ongoing"
 msgstr "நடந்து கொண்டிருக்கிறது"
 
-#: ../komikku/models/database/mangas.py:47
+#: ../komikku/models/database/mangas.py:48
 #: ../komikku/servers/mangakawaii/__init__.py:51
 #: ../komikku/servers/mangamana/__init__.py:70
 #: ../komikku/servers/mangaworld/__init__.py:80
@@ -1985,11 +2003,11 @@ msgstr "நடந்து கொண்டிருக்கிறது"
 msgid "Suspended"
 msgstr "இடைநீக்கம்"
 
-#: ../komikku/models/database/mangas.py:48
+#: ../komikku/models/database/mangas.py:49
 #: ../komikku/servers/comix/__init__.py:328
 #: ../komikku/servers/flamescans/__init__.py:55
 #: ../komikku/servers/mangaball/__init__.py:92
-#: ../komikku/servers/mangadex/__init__.py:78
+#: ../komikku/servers/mangadex/__init__.py:87
 #: ../komikku/servers/mangafire/__init__.py:165
 #: ../komikku/servers/mangak/__init__.py:99
 #: ../komikku/servers/mangakawaii/__init__.py:53
@@ -2116,7 +2134,7 @@ msgstr "வெப்வியூ தற்போது பயன்படுத�
 msgid "Disconnect from {}"
 msgstr "{} இலிருந்து துண்டிக்கவும்"
 
-#: ../komikku/reader/__init__.py:364
+#: ../komikku/reader/__init__.py:391
 msgid "Page successfully saved"
 msgstr "பக்கம் வெற்றிகரமாக சேமிக்கப்பட்டது"
 
@@ -2125,35 +2143,35 @@ msgstr "பக்கம் வெற்றிகரமாக சேமிக்�
 msgid "Copied to clipboard"
 msgstr ""
 
-#: ../komikku/reader/pagers/__init__.py:179
+#: ../komikku/reader/pagers/__init__.py:176
 msgid "Failed to sync read progress with server"
 msgstr "சேவையகத்துடன் முன்னேற்றத்தைப் படிக்க ஒத்திசைக்கத் தவறிவிட்டது"
 
-#: ../komikku/reader/pagers/longstrip_pager.py:102
-#: ../komikku/reader/pagers/paged_pager.py:310
+#: ../komikku/reader/pagers/longstrip_pager.py:103
+#: ../komikku/reader/pagers/paged_pager.py:313
 msgid "It was the last chapter."
 msgstr "அது கடைசி அத்தியாயம்."
 
-#: ../komikku/reader/pagers/longstrip_pager.py:104
-#: ../komikku/reader/pagers/paged_pager.py:308
+#: ../komikku/reader/pagers/longstrip_pager.py:105
+#: ../komikku/reader/pagers/paged_pager.py:311
 msgid "There is no previous chapter."
 msgstr "முந்தைய அத்தியாயம் எதுவும் இல்லை."
 
-#: ../komikku/reader/pagers/longstrip_pager.py:180
-#: ../komikku/reader/pagers/paged_pager.py:481
+#: ../komikku/reader/pagers/longstrip_pager.py:181
+#: ../komikku/reader/pagers/paged_pager.py:484
 msgid "This chapter is inaccessible."
 msgstr "இந்த அத்தியாயம் அணுக முடியாதது."
 
-#: ../komikku/reader/pagers/page.py:405
+#: ../komikku/reader/pagers/page.py:458
 msgid "Failed to load image"
 msgstr "படத்தை ஏற்றுவதில் தோல்வி"
 
-#: ../komikku/reader/pagers/page.py:407
+#: ../komikku/reader/pagers/page.py:460
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr ""
 
-#: ../komikku/reader/pagers/page.py:528
+#: ../komikku/reader/pagers/page.py:581
 msgid "Retry"
 msgstr "மீண்டும் முயற்சிக்கவும்"
 
@@ -2205,43 +2223,43 @@ msgstr "தெவிட்டல்"
 msgid "Super-saturate or desaturate pages"
 msgstr "சூப்பர் சாச்சுரேட் அல்லது டெசாச்சுரேட் பக்கங்கள்"
 
-#: ../komikku/reader/settings.py:105
+#: ../komikku/reader/settings.py:106
 msgid "Adapt to Screen"
 msgstr "திரைக்கு ஏற்றவாறு"
 
-#: ../komikku/reader/settings.py:106
+#: ../komikku/reader/settings.py:107
 msgid "Adapt to Width"
 msgstr "அகலத்திற்கு ஏற்ப"
 
-#: ../komikku/reader/settings.py:107
+#: ../komikku/reader/settings.py:108
 msgid "Adapt to Height"
 msgstr "உயரத்திற்கு ஏற்ப"
 
-#: ../komikku/reader/settings.py:108
+#: ../komikku/reader/settings.py:109
 msgid "Original Size"
 msgstr "அசல் அளவு"
 
-#: ../komikku/reader/settings.py:119
+#: ../komikku/reader/settings.py:122
 msgid "Linear"
 msgstr "நேரியல்"
 
-#: ../komikku/reader/settings.py:120
+#: ../komikku/reader/settings.py:123
 msgid "Trilinear"
 msgstr "முக்கோடு"
 
-#: ../komikku/reader/settings.py:131
+#: ../komikku/reader/settings.py:136
 msgid "White"
 msgstr "வெள்ளை"
 
-#: ../komikku/reader/settings.py:132
+#: ../komikku/reader/settings.py:137
 msgid "Gray"
 msgstr "சாம்பல்"
 
-#: ../komikku/reader/settings.py:133
+#: ../komikku/reader/settings.py:138
 msgid "Black"
 msgstr "கருப்பு"
 
-#: ../komikku/reader/settings.py:134
+#: ../komikku/reader/settings.py:139
 msgid "System Style"
 msgstr "கணினி நடை"
 
@@ -2266,7 +2284,7 @@ msgstr "சுயமாக வெளியிடுதல்"
 #: ../komikku/servers/fosscomics/__init__.py:29
 #: ../komikku/servers/grisebouille/__init__.py:24
 #: ../komikku/servers/jensorensen/__init__.py:25
-#: ../komikku/servers/mangadex/__init__.py:113
+#: ../komikku/servers/mangadex/__init__.py:122
 #: ../komikku/servers/monkeyuser/__init__.py:23
 #: ../komikku/servers/nixofnothing/__init__.py:19
 #: ../komikku/servers/peppercarrot/__init__.py:54
@@ -2444,19 +2462,19 @@ msgid "B/W"
 msgstr "B/w"
 
 #: ../komikku/servers/comick/__init__.py:65
-#: ../komikku/servers/mangadex/__init__.py:58
+#: ../komikku/servers/mangadex/__init__.py:67
 #: ../komikku/servers/weebdex/__init__.py:48
 msgid "Rating"
 msgstr "செயல்வரம்பு"
 
 #: ../komikku/servers/comick/__init__.py:66
-#: ../komikku/servers/mangadex/__init__.py:59
+#: ../komikku/servers/mangadex/__init__.py:68
 #: ../komikku/servers/weebdex/__init__.py:49
 msgid "Filter by Content Ratings"
 msgstr "உள்ளடக்க மதிப்பீடுகள் மூலம் வடிகட்டவும்"
 
 #: ../komikku/servers/comick/__init__.py:69
-#: ../komikku/servers/mangadex/__init__.py:62
+#: ../komikku/servers/mangadex/__init__.py:71
 #: ../komikku/servers/mangafire/__init__.py:124
 #: ../komikku/servers/mangak/__init__.py:51
 #: ../komikku/servers/weebdex/__init__.py:52
@@ -2464,7 +2482,7 @@ msgid "Safe"
 msgstr "பாதுகாப்பானது"
 
 #: ../komikku/servers/comick/__init__.py:70
-#: ../komikku/servers/mangadex/__init__.py:63
+#: ../komikku/servers/mangadex/__init__.py:72
 #: ../komikku/servers/mangafire/__init__.py:125
 #: ../komikku/servers/mangak/__init__.py:52
 #: ../komikku/servers/weebdex/__init__.py:53
@@ -2472,7 +2490,7 @@ msgid "Suggestive"
 msgstr "பரிந்துரைக்கும்"
 
 #: ../komikku/servers/comick/__init__.py:71
-#: ../komikku/servers/mangadex/__init__.py:64
+#: ../komikku/servers/mangadex/__init__.py:73
 #: ../komikku/servers/mangafire/__init__.py:126
 #: ../komikku/servers/mangak/__init__.py:53
 #: ../komikku/servers/weebdex/__init__.py:54
@@ -2482,7 +2500,7 @@ msgstr "காமம்"
 #: ../komikku/servers/comick/__init__.py:78
 #: ../komikku/servers/comix/__init__.py:323
 #: ../komikku/servers/flamescans/__init__.py:50
-#: ../komikku/servers/mangadex/__init__.py:73
+#: ../komikku/servers/mangadex/__init__.py:82
 #: ../komikku/servers/mangafire/__init__.py:160
 #: ../komikku/servers/mangakawaii/__init__.py:48
 #: ../komikku/servers/mangaworld/__init__.py:75
@@ -2497,7 +2515,7 @@ msgstr "நிலைகள் மூலம் வடிகட்டவும்"
 #: ../komikku/servers/comix/__init__.py:327
 #: ../komikku/servers/flamescans/__init__.py:54
 #: ../komikku/servers/mangaball/__init__.py:91
-#: ../komikku/servers/mangadex/__init__.py:77
+#: ../komikku/servers/mangadex/__init__.py:86
 #: ../komikku/servers/mangafire/__init__.py:164
 #: ../komikku/servers/mangak/__init__.py:98
 #: ../komikku/servers/mangatown/__init__.py:73
@@ -2513,7 +2531,7 @@ msgstr "முடிந்தது"
 #: ../komikku/servers/comix/__init__.py:329
 #: ../komikku/servers/flamescans/__init__.py:57
 #: ../komikku/servers/mangaball/__init__.py:93
-#: ../komikku/servers/mangadex/__init__.py:79
+#: ../komikku/servers/mangadex/__init__.py:88
 #: ../komikku/servers/mangafire/__init__.py:166
 #: ../komikku/servers/mangak/__init__.py:100
 #: ../komikku/servers/mangaworld/__init__.py:82
@@ -2557,13 +2575,13 @@ msgstr "சீனா (மன்உவா)"
 
 #: ../komikku/servers/comick/__init__.py:116
 #: ../komikku/servers/comix/__init__.py:348
-#: ../komikku/servers/mangadex/__init__.py:85
+#: ../komikku/servers/mangadex/__init__.py:94
 msgid "Publication Demographic"
 msgstr "வெளியீட்டு புள்ளிவிவரங்கள்"
 
 #: ../komikku/servers/comick/__init__.py:117
 #: ../komikku/servers/comix/__init__.py:349
-#: ../komikku/servers/mangadex/__init__.py:86
+#: ../komikku/servers/mangadex/__init__.py:95
 #: ../komikku/servers/mangafire/__init__.py:147
 #: ../komikku/servers/weebdex/__init__.py:75
 msgid "Filter by Publication Demographics"
@@ -2572,7 +2590,7 @@ msgstr "வெளியீட்டு புள்ளிவிவரங்க�
 #: ../komikku/servers/comick/__init__.py:120
 #: ../komikku/servers/comix/__init__.py:355
 #: ../komikku/servers/mangaball/__init__.py:73
-#: ../komikku/servers/mangadex/__init__.py:89
+#: ../komikku/servers/mangadex/__init__.py:98
 #: ../komikku/servers/mangafire/__init__.py:153
 #: ../komikku/servers/mangak/__init__.py:82
 #: ../komikku/servers/mangatown/__init__.py:52
@@ -2584,7 +2602,7 @@ msgstr "சவுன்"
 #: ../komikku/servers/comick/__init__.py:121
 #: ../komikku/servers/comix/__init__.py:354
 #: ../komikku/servers/mangaball/__init__.py:74
-#: ../komikku/servers/mangadex/__init__.py:90
+#: ../komikku/servers/mangadex/__init__.py:99
 #: ../komikku/servers/mangafire/__init__.py:152
 #: ../komikku/servers/mangak/__init__.py:83
 #: ../komikku/servers/mangatown/__init__.py:54
@@ -2596,7 +2614,7 @@ msgstr "சோசோ"
 #: ../komikku/servers/comick/__init__.py:122
 #: ../komikku/servers/comix/__init__.py:353
 #: ../komikku/servers/mangaball/__init__.py:75
-#: ../komikku/servers/mangadex/__init__.py:92
+#: ../komikku/servers/mangadex/__init__.py:101
 #: ../komikku/servers/mangafire/__init__.py:151
 #: ../komikku/servers/mangak/__init__.py:84
 #: ../komikku/servers/mangatown/__init__.py:53
@@ -2608,7 +2626,7 @@ msgstr "அவரது"
 #: ../komikku/servers/comick/__init__.py:123
 #: ../komikku/servers/comix/__init__.py:352
 #: ../komikku/servers/mangaball/__init__.py:76
-#: ../komikku/servers/mangadex/__init__.py:91
+#: ../komikku/servers/mangadex/__init__.py:100
 #: ../komikku/servers/mangafire/__init__.py:150
 #: ../komikku/servers/mangak/__init__.py:85
 #: ../komikku/servers/mangatown/__init__.py:57
@@ -2622,39 +2640,39 @@ msgid "None"
 msgstr "எதுவுமில்லை"
 
 #: ../komikku/servers/comick/__init__.py:130
-#: ../komikku/servers/mangadex/__init__.py:98
+#: ../komikku/servers/mangadex/__init__.py:107
 msgid "Tags"
 msgstr "குறிச்சொற்கள்"
 
 #: ../komikku/servers/comick/__init__.py:131
-#: ../komikku/servers/mangadex/__init__.py:99
+#: ../komikku/servers/mangadex/__init__.py:108
 msgid "Filter by Formats"
 msgstr "வடிவங்களால் வடிகட்டவும்"
 
 #: ../komikku/servers/comick/__init__.py:134
-#: ../komikku/servers/mangadex/__init__.py:102
+#: ../komikku/servers/mangadex/__init__.py:111
 msgid "4-Koma"
 msgstr "4-வருகை"
 
 #: ../komikku/servers/comick/__init__.py:135
-#: ../komikku/servers/mangadex/__init__.py:103
+#: ../komikku/servers/mangadex/__init__.py:112
 msgid "Adaptation"
 msgstr "தழுவல்"
 
 #: ../komikku/servers/comick/__init__.py:136
-#: ../komikku/servers/mangadex/__init__.py:104
+#: ../komikku/servers/mangadex/__init__.py:113
 msgid "Anthology"
 msgstr "பேந்தாலசி"
 
 #: ../komikku/servers/comick/__init__.py:137
-#: ../komikku/servers/mangadex/__init__.py:105
+#: ../komikku/servers/mangadex/__init__.py:114
 msgid "Award Winning"
 msgstr "பட்டம் வென்றது"
 
 #: ../komikku/servers/comick/__init__.py:138
 #: ../komikku/servers/dbmultiverse/__init__.py:58
 #: ../komikku/servers/dbnewhope/__init__.py:30
-#: ../komikku/servers/mangadex/__init__.py:106
+#: ../komikku/servers/mangadex/__init__.py:115
 #: ../komikku/servers/mangakawaii/__init__.py:65
 #: ../komikku/servers/mangapill/__init__.py:43
 #: ../komikku/servers/rncalation/__init__.py:45
@@ -2662,27 +2680,27 @@ msgid "Doujinshi"
 msgstr "டூசின்சி"
 
 #: ../komikku/servers/comick/__init__.py:139
-#: ../komikku/servers/mangadex/__init__.py:107
+#: ../komikku/servers/mangadex/__init__.py:116
 msgid "Fan Colored"
 msgstr "விசிறி நிறம்"
 
 #: ../komikku/servers/comick/__init__.py:140
-#: ../komikku/servers/mangadex/__init__.py:108
+#: ../komikku/servers/mangadex/__init__.py:117
 msgid "Full Color"
 msgstr "முழு நிறம்"
 
 #: ../komikku/servers/comick/__init__.py:141
-#: ../komikku/servers/mangadex/__init__.py:109
+#: ../komikku/servers/mangadex/__init__.py:118
 msgid "Long Strip"
 msgstr "நீண்ட துண்டு"
 
 #: ../komikku/servers/comick/__init__.py:144
-#: ../komikku/servers/mangadex/__init__.py:110
+#: ../komikku/servers/mangadex/__init__.py:119
 msgid "Official Colored"
 msgstr "அதிகாரப்பூர்வ வண்ணம்"
 
 #: ../komikku/servers/comick/__init__.py:147
-#: ../komikku/servers/mangadex/__init__.py:111
+#: ../komikku/servers/mangadex/__init__.py:120
 #: ../komikku/servers/mangakawaii/__init__.py:69
 #: ../komikku/servers/mangapill/__init__.py:42
 #: ../komikku/servers/mangatube/__init__.py:136
@@ -2696,17 +2714,17 @@ msgid "User Created"
 msgstr "பயனர் உருவாக்கப்பட்டது"
 
 #: ../komikku/servers/comick/__init__.py:155
-#: ../komikku/servers/mangadex/__init__.py:119
+#: ../komikku/servers/mangadex/__init__.py:128
 msgid "Genres"
 msgstr "வகைகள்"
 
 #: ../komikku/servers/comick/__init__.py:156
-#: ../komikku/servers/mangadex/__init__.py:120
+#: ../komikku/servers/mangadex/__init__.py:129
 msgid "Filter by Genres"
 msgstr "வகைகளால் வடிகட்டவும்"
 
 #: ../komikku/servers/comick/__init__.py:159
-#: ../komikku/servers/mangadex/__init__.py:123
+#: ../komikku/servers/mangadex/__init__.py:132
 msgid "Action"
 msgstr "செயல்"
 
@@ -2715,22 +2733,22 @@ msgid "Adult"
 msgstr "அகவை வந்தோர்"
 
 #: ../komikku/servers/comick/__init__.py:161
-#: ../komikku/servers/mangadex/__init__.py:124
+#: ../komikku/servers/mangadex/__init__.py:133
 msgid "Adventure"
 msgstr "துணிவு"
 
 #: ../komikku/servers/comick/__init__.py:162
-#: ../komikku/servers/mangadex/__init__.py:126
+#: ../komikku/servers/mangadex/__init__.py:135
 msgid "Comedy"
 msgstr "நகைச்சுவை"
 
 #: ../komikku/servers/comick/__init__.py:163
-#: ../komikku/servers/mangadex/__init__.py:127
+#: ../komikku/servers/mangadex/__init__.py:136
 msgid "Crime"
 msgstr "குற்றம்"
 
 #: ../komikku/servers/comick/__init__.py:164
-#: ../komikku/servers/mangadex/__init__.py:128
+#: ../komikku/servers/mangadex/__init__.py:137
 msgid "Drama"
 msgstr "நாடகம்"
 
@@ -2739,7 +2757,7 @@ msgid "Ecchi"
 msgstr "Cchi"
 
 #: ../komikku/servers/comick/__init__.py:166
-#: ../komikku/servers/mangadex/__init__.py:129
+#: ../komikku/servers/mangadex/__init__.py:138
 msgid "Fantasy"
 msgstr "கற்பனை"
 
@@ -2748,22 +2766,22 @@ msgid "Gender Bender"
 msgstr "பாலின பெண்டர்"
 
 #: ../komikku/servers/comick/__init__.py:168
-#: ../komikku/servers/mangadex/__init__.py:131
+#: ../komikku/servers/mangadex/__init__.py:140
 msgid "Historical"
 msgstr "வரலாற்று"
 
 #: ../komikku/servers/comick/__init__.py:169
-#: ../komikku/servers/mangadex/__init__.py:132
+#: ../komikku/servers/mangadex/__init__.py:141
 msgid "Horror"
 msgstr "அதிர்ச்சி"
 
 #: ../komikku/servers/comick/__init__.py:170
-#: ../komikku/servers/mangadex/__init__.py:133
+#: ../komikku/servers/mangadex/__init__.py:142
 msgid "Isekai"
 msgstr "மற்றொரு உலகம்"
 
 #: ../komikku/servers/comick/__init__.py:171
-#: ../komikku/servers/mangadex/__init__.py:134
+#: ../komikku/servers/mangadex/__init__.py:143
 msgid "Magical Girls"
 msgstr "மந்திர பெண்கள்"
 
@@ -2772,22 +2790,22 @@ msgid "Mature"
 msgstr "முதிர்ந்த"
 
 #: ../komikku/servers/comick/__init__.py:173
-#: ../komikku/servers/mangadex/__init__.py:135
+#: ../komikku/servers/mangadex/__init__.py:144
 msgid "Mecha"
 msgstr "மெச்சா"
 
 #: ../komikku/servers/comick/__init__.py:174
-#: ../komikku/servers/mangadex/__init__.py:136
+#: ../komikku/servers/mangadex/__init__.py:145
 msgid "Medical"
 msgstr "மருத்துவ"
 
 #: ../komikku/servers/comick/__init__.py:175
-#: ../komikku/servers/mangadex/__init__.py:137
+#: ../komikku/servers/mangadex/__init__.py:146
 msgid "Mystery"
 msgstr "மர்மம்"
 
 #: ../komikku/servers/comick/__init__.py:176
-#: ../komikku/servers/mangadex/__init__.py:138
+#: ../komikku/servers/mangadex/__init__.py:147
 msgid "Philosophical"
 msgstr "தத்துவ"
 
@@ -2796,12 +2814,12 @@ msgid "Psychological"
 msgstr "உளவியல்"
 
 #: ../komikku/servers/comick/__init__.py:178
-#: ../komikku/servers/mangadex/__init__.py:139
+#: ../komikku/servers/mangadex/__init__.py:148
 msgid "Romance"
 msgstr "காதல்"
 
 #: ../komikku/servers/comick/__init__.py:179
-#: ../komikku/servers/mangadex/__init__.py:140
+#: ../komikku/servers/mangadex/__init__.py:149
 msgid "Sci-Fi"
 msgstr "அறிவியல் புனைகதை"
 
@@ -2811,32 +2829,32 @@ msgid "Shoujo Ai"
 msgstr "பெண் காதல்"
 
 #: ../komikku/servers/comick/__init__.py:181
-#: ../komikku/servers/mangadex/__init__.py:141
+#: ../komikku/servers/mangadex/__init__.py:150
 msgid "Slice of Life"
 msgstr "வாழ்க்கையின் துண்டு"
 
 #: ../komikku/servers/comick/__init__.py:182
-#: ../komikku/servers/mangadex/__init__.py:142
+#: ../komikku/servers/mangadex/__init__.py:151
 msgid "Sports"
 msgstr "விளையாட்டு"
 
 #: ../komikku/servers/comick/__init__.py:183
-#: ../komikku/servers/mangadex/__init__.py:143
+#: ../komikku/servers/mangadex/__init__.py:152
 msgid "Superhero"
 msgstr "சூப்பர் ஈரோ"
 
 #: ../komikku/servers/comick/__init__.py:184
-#: ../komikku/servers/mangadex/__init__.py:144
+#: ../komikku/servers/mangadex/__init__.py:153
 msgid "Thriller"
 msgstr "த்ரில்லர்"
 
 #: ../komikku/servers/comick/__init__.py:185
-#: ../komikku/servers/mangadex/__init__.py:145
+#: ../komikku/servers/mangadex/__init__.py:154
 msgid "Tragedy"
 msgstr "சோகம்"
 
 #: ../komikku/servers/comick/__init__.py:186
-#: ../komikku/servers/mangadex/__init__.py:146
+#: ../komikku/servers/mangadex/__init__.py:155
 msgid "Wuxia"
 msgstr "w U- ஏவன்"
 
@@ -3031,49 +3049,49 @@ msgstr ""
 msgid "Whether to show series containing adult content"
 msgstr ""
 
-#: ../komikku/servers/mangadex/__init__.py:65
+#: ../komikku/servers/mangadex/__init__.py:74
 #: ../komikku/servers/mangafire/__init__.py:127
 #: ../komikku/servers/mangak/__init__.py:54
 #: ../komikku/servers/weebdex/__init__.py:55
 msgid "Pornographic"
 msgstr "ஆபாச"
 
-#: ../komikku/servers/mangadex/__init__.py:112
+#: ../komikku/servers/mangadex/__init__.py:121
 msgid "Self-Published"
 msgstr "தன்வய வெளியீடு"
 
-#: ../komikku/servers/mangadex/__init__.py:125
+#: ../komikku/servers/mangadex/__init__.py:134
 msgid "Boys Love"
 msgstr "சிறுவர்கள் நேசிக்கிறார்கள்"
 
-#: ../komikku/servers/mangadex/__init__.py:130
+#: ../komikku/servers/mangadex/__init__.py:139
 msgid "Girls Love"
 msgstr "பெண்கள் நேசிக்கிறார்கள்"
 
-#: ../komikku/servers/mangadex/__init__.py:152
+#: ../komikku/servers/mangadex/__init__.py:161
 msgid "Tags Inclusion Mode"
 msgstr "குறிச்சொற்கள் சேர்க்கும் முறை"
 
-#: ../komikku/servers/mangadex/__init__.py:153
+#: ../komikku/servers/mangadex/__init__.py:162
 msgid "Include manga that match <b>all</b> tags (AND) or <b>any</b> tag (OR)"
 msgstr ""
 "<b>அனைத்து</b> குறிச்சொற்கள் (மற்றும்) அல்லது <b>ஏதேனும்</b> குறிச்சொல் (அல்லது) "
 "பொருந்தக்கூடிய மங்காவைச் சேர்"
 
-#: ../komikku/servers/mangadex/__init__.py:157
+#: ../komikku/servers/mangadex/__init__.py:166
 msgid "AND"
 msgstr "மற்றும்"
 
-#: ../komikku/servers/mangadex/__init__.py:158
+#: ../komikku/servers/mangadex/__init__.py:167
 msgid "OR"
 msgstr "அல்லது"
 
-#: ../komikku/servers/mangadex/__init__.py:167
+#: ../komikku/servers/mangadex/__init__.py:176
 #: ../komikku/servers/weebdex/__init__.py:98
 msgid "Data Saver Mode"
 msgstr "டேட்டா சேவர் பயன்முறை"
 
-#: ../komikku/servers/mangadex/__init__.py:168
+#: ../komikku/servers/mangadex/__init__.py:177
 #: ../komikku/servers/weebdex/__init__.py:99
 msgid "Fetch lower quality images to save bandwidth"
 msgstr "அலைவரிசையைச் சேமிக்க குறைந்த தரமான படங்களைப் பெறவும்"

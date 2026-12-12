@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 1.12.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 23:45+0100\n"
+"POT-Creation-Date: 2026-12-12 01:37+0100\n"
 "PO-Revision-Date: 2026-10-04 07:51+0000\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/komikku/main/fi/"
@@ -418,7 +418,7 @@ msgstr "Tallenna sivu"
 msgid "Preferences"
 msgstr "Asetukset"
 
-#: ../data/ui/preferences.blp:14 ../data/ui/reader_settings.blp:64
+#: ../data/ui/preferences.blp:14 ../data/ui/reader_settings.blp:69
 msgid "General"
 msgstr "Yleinen"
 
@@ -663,7 +663,7 @@ msgstr "Taustan väri"
 msgid "Page Numbering"
 msgstr "Sivunumerointi"
 
-#: ../data/ui/preferences.blp:317 ../data/ui/reader_settings.blp:49
+#: ../data/ui/preferences.blp:317 ../data/ui/reader_settings.blp:54
 msgid "Hide the page numbering at the bottom of the screen while reading"
 msgstr "Piilota sivunumerointi lukemisen aikana näytön alaosasta"
 
@@ -704,7 +704,7 @@ msgstr ""
 msgid "Landscape Pages Zoom"
 msgstr "Vaakatason sivujen lähennys"
 
-#: ../data/ui/preferences.blp:350 ../data/ui/reader_settings.blp:34
+#: ../data/ui/preferences.blp:350 ../data/ui/reader_settings.blp:39
 msgid ""
 "Zoom page to fit height when page is landscape (Adapt to Screen scaling only)"
 msgstr ""
@@ -727,11 +727,11 @@ msgstr ""
 "HUOMIO: Vaatii enemmän suorituskykyä suorittimelta ja voi aiheuttaa "
 "hidastumista etenkin mobiililaitteilla."
 
-#: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:43
+#: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:48
 msgid "Borders Cropping Threshold"
 msgstr ""
 
-#: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:44
+#: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:49
 msgid "Control which pixels are classified as 'white' during borders detection"
 msgstr ""
 
@@ -772,11 +772,11 @@ msgstr "Vetämisen herkkyys"
 msgid "Multiplier for drag scrolling sensitivity"
 msgstr ""
 
-#: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:54
+#: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:59
 msgid "OCR Translator"
 msgstr "OCR-kääntäjä"
 
-#: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:57
+#: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:62
 msgid "OCR Language"
 msgstr "OCR-kieli"
 
@@ -967,18 +967,26 @@ msgid "Pages"
 msgstr "Sivut"
 
 #: ../data/ui/reader_settings.blp:33
+msgid "Offset Double Pages"
+msgstr ""
+
+#: ../data/ui/reader_settings.blp:34
+msgid "Offset double spreads by one page"
+msgstr ""
+
+#: ../data/ui/reader_settings.blp:38
 msgid "Zoom Landscape Pages"
 msgstr "Lähennä vaakatason sivut"
 
-#: ../data/ui/reader_settings.blp:38
+#: ../data/ui/reader_settings.blp:43
 msgid "Crop Borders"
 msgstr "Rajaa reunat"
 
-#: ../data/ui/reader_settings.blp:39
+#: ../data/ui/reader_settings.blp:44
 msgid "Crop white borders of pages"
 msgstr ""
 
-#: ../data/ui/reader_settings.blp:48
+#: ../data/ui/reader_settings.blp:53
 msgid "Hide Page Numbering"
 msgstr "Piilota sivunumerointi"
 
@@ -1027,7 +1035,7 @@ msgctxt "Shortcut window description"
 msgid "Select All"
 msgstr "Valitse kaikki"
 
-#: ../data/ui/shortcuts.blp:51 ../data/ui/shortcuts.blp:160
+#: ../data/ui/shortcuts.blp:51 ../data/ui/shortcuts.blp:172
 msgctxt "Shortcut window description"
 msgid "Search"
 msgstr "Etsi"
@@ -1099,30 +1107,40 @@ msgstr "Nollaa lähennys"
 
 #: ../data/ui/shortcuts.blp:128
 msgctxt "Shortcut window description"
+msgid "Toggle Double Page View"
+msgstr ""
+
+#: ../data/ui/shortcuts.blp:133
+msgctxt "Shortcut window description"
+msgid "Toggle Double Pages Offset"
+msgstr ""
+
+#: ../data/ui/shortcuts.blp:140
+msgctxt "Shortcut window description"
 msgid "Toggle OCR Translator"
 msgstr ""
 
-#: ../data/ui/shortcuts.blp:135
+#: ../data/ui/shortcuts.blp:147
 msgctxt "Shortcut window description"
 msgid "Toggle Fullscreen Mode"
 msgstr "Koko näytön tila päällä/pois"
 
-#: ../data/ui/shortcuts.blp:142
+#: ../data/ui/shortcuts.blp:154
 msgctxt "Shortcut window description"
 msgid "Save Page"
 msgstr "Tallenna sivu"
 
-#: ../data/ui/shortcuts.blp:148
+#: ../data/ui/shortcuts.blp:160
 msgctxt "Shortcut window description"
 msgid "Download Manager"
 msgstr "Lataushallinta"
 
-#: ../data/ui/shortcuts.blp:151
+#: ../data/ui/shortcuts.blp:163
 msgctxt "Shortcut window description"
 msgid "Select All Downloads"
 msgstr "Valitse kaikki lataukset"
 
-#: ../data/ui/shortcuts.blp:157
+#: ../data/ui/shortcuts.blp:169
 msgctxt "Shortcut window description"
 msgid "History"
 msgstr "Historia"
@@ -1187,15 +1205,15 @@ msgstr "Useat URL-osoitteet ei tueta"
 msgid "Invalid URL {}, not handled by any server."
 msgstr "Virheellinen URL-osoite {}, jota mikään palvelin ei käsittele."
 
-#: ../komikku/application.py:452
+#: ../komikku/application.py:453
 msgid "Servers modules have been updated"
 msgstr "Palvelinmoduulit on päivitetty"
 
-#: ../komikku/application.py:459
+#: ../komikku/application.py:460
 msgid "External Servers Modules Update"
 msgstr "Ulkoisten palvelimien moduulien päivitys"
 
-#: ../komikku/application.py:460
+#: ../komikku/application.py:461
 msgid ""
 "Updating of external server modules is temporarily suspended, as changes are "
 "currently making them incompatible with the current version of the "
@@ -1205,12 +1223,12 @@ msgstr ""
 "muutokset tekevät niistä yhteensopimattomia sovelluksen nykyisen version "
 "kanssa. Päivitäthän se, jos uudempi versio on saatavilla."
 
-#: ../komikku/application.py:461 ../komikku/application.py:711
+#: ../komikku/application.py:462 ../komikku/application.py:712
 #: ../komikku/explorer/common.py:322
 msgid "Close"
 msgstr "Sulje"
 
-#: ../komikku/application.py:476
+#: ../komikku/application.py:477
 msgid ""
 "A manga, webtoons and comics reader\n"
 "\n"
@@ -1224,77 +1242,77 @@ msgstr ""
 "ostamalla virallisia sarjakuvia, kun ne ovat\n"
 "saatavilla alueellasi/kielelläsi."
 
-#: ../komikku/application.py:485
+#: ../komikku/application.py:486
 msgid "Supporters"
 msgstr "Tukijat"
 
-#: ../komikku/application.py:487
+#: ../komikku/application.py:488
 msgid "Join Chat"
 msgstr "Liity pikakeskusteluun"
 
-#: ../komikku/application.py:580 ../komikku/card/__init__.py:162
+#: ../komikku/application.py:581 ../komikku/card/__init__.py:162
 #: ../komikku/card/__init__.py:163 ../komikku/categories_editor.py:188
 #: ../komikku/downloader.py:388 ../komikku/downloader.py:389
 #: ../komikku/library/__init__.py:844 ../komikku/library/__init__.py:845
 msgid "Cancel"
 msgstr "Peru"
 
-#: ../komikku/application.py:629
+#: ../komikku/application.py:630
 msgid "Copy Text"
 msgstr "Kopioi teksti"
 
-#: ../komikku/application.py:637
+#: ../komikku/application.py:638
 msgid "Context"
 msgstr "Asiayhteys"
 
-#: ../komikku/application.py:657
+#: ../komikku/application.py:658
 msgid "Stack Trace"
 msgstr ""
 
-#: ../komikku/application.py:686
+#: ../komikku/application.py:687
 msgid "Debug Information"
 msgstr ""
 
-#: ../komikku/application.py:706
+#: ../komikku/application.py:707
 msgid "Server Error"
 msgstr "Palvelinvirhe"
 
-#: ../komikku/application.py:707
+#: ../komikku/application.py:708
 msgid ""
 "You have encountered a problem with a server (it has been updated or an "
 "unexpected case has arisen). Here is a pre-formatted text that you can copy "
 "and paste when filling out the issue."
 msgstr ""
 
-#: ../komikku/application.py:712
+#: ../komikku/application.py:713
 msgid "Create an Issue"
 msgstr "Luo ongelma"
 
-#: ../komikku/application.py:746
+#: ../komikku/application.py:747
 msgid "Are you sure you want to quit?"
 msgstr "Oletko varma, että haluat lopettaa?"
 
-#: ../komikku/application.py:749
+#: ../komikku/application.py:750
 msgid "Some chapters are currently being downloaded."
 msgstr "Joitakin lukuja ladataan parhaillaan."
 
-#: ../komikku/application.py:751
+#: ../komikku/application.py:752
 msgid "Some mangas are currently being updated."
 msgstr "Joitakin mangoja päivitetään parhaillaan."
 
-#: ../komikku/application.py:755
+#: ../komikku/application.py:756
 msgid "Quit?"
 msgstr "Lopetetaanko?"
 
-#: ../komikku/application.py:757
+#: ../komikku/application.py:758
 msgid "Quit"
 msgstr "Lopeta"
 
-#: ../komikku/application.py:778
+#: ../komikku/application.py:779
 msgid "Restart?"
 msgstr "Käynnistetäänkö uudelleen?"
 
-#: ../komikku/application.py:780
+#: ../komikku/application.py:781
 msgid "Restart"
 msgstr "Käynnistä uudelleen"
 
@@ -1448,7 +1466,7 @@ msgstr "Peru seuranta"
 #: ../komikku/servers/comix/__init__.py:322
 #: ../komikku/servers/jmanga/__init__.py:46
 #: ../komikku/servers/mangaball/__init__.py:84
-#: ../komikku/servers/mangadex/__init__.py:72
+#: ../komikku/servers/mangadex/__init__.py:81
 #: ../komikku/servers/mangak/__init__.py:91
 #: ../komikku/servers/mangakawaii/__init__.py:47
 #: ../komikku/servers/mangalivreblog/__init__.py:37
@@ -1937,7 +1955,7 @@ msgstr "Lataus peruttu"
 msgid "Download error"
 msgstr "Latausvirhe"
 
-#: ../komikku/models/database/mangas.py:45
+#: ../komikku/models/database/mangas.py:46
 #: ../komikku/servers/jmanga/__init__.py:53
 #: ../komikku/servers/mangakawaii/__init__.py:54
 #: ../komikku/servers/mangamana/__init__.py:69
@@ -1949,13 +1967,13 @@ msgstr "Latausvirhe"
 msgid "Complete"
 msgstr "Valmis"
 
-#: ../komikku/models/database/mangas.py:46
+#: ../komikku/models/database/mangas.py:47
 #: ../komikku/servers/comick/__init__.py:81
 #: ../komikku/servers/comix/__init__.py:326
 #: ../komikku/servers/flamescans/__init__.py:53
 #: ../komikku/servers/jmanga/__init__.py:52
 #: ../komikku/servers/mangaball/__init__.py:90
-#: ../komikku/servers/mangadex/__init__.py:76
+#: ../komikku/servers/mangadex/__init__.py:85
 #: ../komikku/servers/mangafire/__init__.py:163
 #: ../komikku/servers/mangak/__init__.py:97
 #: ../komikku/servers/mangakawaii/__init__.py:52
@@ -1974,7 +1992,7 @@ msgstr "Valmis"
 msgid "Ongoing"
 msgstr "Meneillään"
 
-#: ../komikku/models/database/mangas.py:47
+#: ../komikku/models/database/mangas.py:48
 #: ../komikku/servers/mangakawaii/__init__.py:51
 #: ../komikku/servers/mangamana/__init__.py:70
 #: ../komikku/servers/mangaworld/__init__.py:80
@@ -1982,11 +2000,11 @@ msgstr "Meneillään"
 msgid "Suspended"
 msgstr "Keskeytetty"
 
-#: ../komikku/models/database/mangas.py:48
+#: ../komikku/models/database/mangas.py:49
 #: ../komikku/servers/comix/__init__.py:328
 #: ../komikku/servers/flamescans/__init__.py:55
 #: ../komikku/servers/mangaball/__init__.py:92
-#: ../komikku/servers/mangadex/__init__.py:78
+#: ../komikku/servers/mangadex/__init__.py:87
 #: ../komikku/servers/mangafire/__init__.py:165
 #: ../komikku/servers/mangak/__init__.py:99
 #: ../komikku/servers/mangakawaii/__init__.py:53
@@ -2117,7 +2135,7 @@ msgstr "WebView on tällä hetkellä käytössä. Yritäthän myöhemmin uudelle
 msgid "Disconnect from {}"
 msgstr "Katkaise yhteys kohteeseen {}"
 
-#: ../komikku/reader/__init__.py:364
+#: ../komikku/reader/__init__.py:391
 msgid "Page successfully saved"
 msgstr "Sivu tallennettu"
 
@@ -2126,35 +2144,35 @@ msgstr "Sivu tallennettu"
 msgid "Copied to clipboard"
 msgstr "Kopioitu leikepöydälle"
 
-#: ../komikku/reader/pagers/__init__.py:179
+#: ../komikku/reader/pagers/__init__.py:176
 msgid "Failed to sync read progress with server"
 msgstr "Lukemisen etenemistä ei onnistuttu synkronoimaan palvelimen kanssa"
 
-#: ../komikku/reader/pagers/longstrip_pager.py:102
-#: ../komikku/reader/pagers/paged_pager.py:310
+#: ../komikku/reader/pagers/longstrip_pager.py:103
+#: ../komikku/reader/pagers/paged_pager.py:313
 msgid "It was the last chapter."
 msgstr "Se oli viimeinen luku."
 
-#: ../komikku/reader/pagers/longstrip_pager.py:104
-#: ../komikku/reader/pagers/paged_pager.py:308
+#: ../komikku/reader/pagers/longstrip_pager.py:105
+#: ../komikku/reader/pagers/paged_pager.py:311
 msgid "There is no previous chapter."
 msgstr "Edellistä lukua ei ole."
 
-#: ../komikku/reader/pagers/longstrip_pager.py:180
-#: ../komikku/reader/pagers/paged_pager.py:481
+#: ../komikku/reader/pagers/longstrip_pager.py:181
+#: ../komikku/reader/pagers/paged_pager.py:484
 msgid "This chapter is inaccessible."
 msgstr "Tämä luku on saavuttamaton."
 
-#: ../komikku/reader/pagers/page.py:405
+#: ../komikku/reader/pagers/page.py:458
 msgid "Failed to load image"
 msgstr "Kuvan lataaminen epäonnistui"
 
-#: ../komikku/reader/pagers/page.py:407
+#: ../komikku/reader/pagers/page.py:460
 #, python-brace-format
 msgid "Corrupted file or unsupported image format ({0})"
 msgstr ""
 
-#: ../komikku/reader/pagers/page.py:528
+#: ../komikku/reader/pagers/page.py:581
 msgid "Retry"
 msgstr "Yritä uudelleen"
 
@@ -2206,43 +2224,43 @@ msgstr "Kylläisyys"
 msgid "Super-saturate or desaturate pages"
 msgstr "Ylikyllästyneet sivut tai sivut, joiden ylikyllästyneisyys poistettiin"
 
-#: ../komikku/reader/settings.py:105
+#: ../komikku/reader/settings.py:106
 msgid "Adapt to Screen"
 msgstr "Sovita näytölle"
 
-#: ../komikku/reader/settings.py:106
+#: ../komikku/reader/settings.py:107
 msgid "Adapt to Width"
 msgstr "Sovita leveyteen"
 
-#: ../komikku/reader/settings.py:107
+#: ../komikku/reader/settings.py:108
 msgid "Adapt to Height"
 msgstr "Sovita korkeuteen"
 
-#: ../komikku/reader/settings.py:108
+#: ../komikku/reader/settings.py:109
 msgid "Original Size"
 msgstr "Alkuperäinen koko"
 
-#: ../komikku/reader/settings.py:119
+#: ../komikku/reader/settings.py:122
 msgid "Linear"
 msgstr "Lineaarinen"
 
-#: ../komikku/reader/settings.py:120
+#: ../komikku/reader/settings.py:123
 msgid "Trilinear"
 msgstr "Kolmilineaarinen"
 
-#: ../komikku/reader/settings.py:131
+#: ../komikku/reader/settings.py:136
 msgid "White"
 msgstr "Valkoinen"
 
-#: ../komikku/reader/settings.py:132
+#: ../komikku/reader/settings.py:137
 msgid "Gray"
 msgstr "Harmaa"
 
-#: ../komikku/reader/settings.py:133
+#: ../komikku/reader/settings.py:138
 msgid "Black"
 msgstr "Musta"
 
-#: ../komikku/reader/settings.py:134
+#: ../komikku/reader/settings.py:139
 msgid "System Style"
 msgstr "Järjestelmän tyyli"
 
@@ -2267,7 +2285,7 @@ msgstr ""
 #: ../komikku/servers/fosscomics/__init__.py:29
 #: ../komikku/servers/grisebouille/__init__.py:24
 #: ../komikku/servers/jensorensen/__init__.py:25
-#: ../komikku/servers/mangadex/__init__.py:113
+#: ../komikku/servers/mangadex/__init__.py:122
 #: ../komikku/servers/monkeyuser/__init__.py:23
 #: ../komikku/servers/nixofnothing/__init__.py:19
 #: ../komikku/servers/peppercarrot/__init__.py:54
@@ -2445,19 +2463,19 @@ msgid "B/W"
 msgstr ""
 
 #: ../komikku/servers/comick/__init__.py:65
-#: ../komikku/servers/mangadex/__init__.py:58
+#: ../komikku/servers/mangadex/__init__.py:67
 #: ../komikku/servers/weebdex/__init__.py:48
 msgid "Rating"
 msgstr "Arvostelu"
 
 #: ../komikku/servers/comick/__init__.py:66
-#: ../komikku/servers/mangadex/__init__.py:59
+#: ../komikku/servers/mangadex/__init__.py:68
 #: ../komikku/servers/weebdex/__init__.py:49
 msgid "Filter by Content Ratings"
 msgstr "Suodata sisältöarvion perusteella"
 
 #: ../komikku/servers/comick/__init__.py:69
-#: ../komikku/servers/mangadex/__init__.py:62
+#: ../komikku/servers/mangadex/__init__.py:71
 #: ../komikku/servers/mangafire/__init__.py:124
 #: ../komikku/servers/mangak/__init__.py:51
 #: ../komikku/servers/weebdex/__init__.py:52
@@ -2465,7 +2483,7 @@ msgid "Safe"
 msgstr "Turvallinen"
 
 #: ../komikku/servers/comick/__init__.py:70
-#: ../komikku/servers/mangadex/__init__.py:63
+#: ../komikku/servers/mangadex/__init__.py:72
 #: ../komikku/servers/mangafire/__init__.py:125
 #: ../komikku/servers/mangak/__init__.py:52
 #: ../komikku/servers/weebdex/__init__.py:53
@@ -2473,7 +2491,7 @@ msgid "Suggestive"
 msgstr "Vihjaileva"
 
 #: ../komikku/servers/comick/__init__.py:71
-#: ../komikku/servers/mangadex/__init__.py:64
+#: ../komikku/servers/mangadex/__init__.py:73
 #: ../komikku/servers/mangafire/__init__.py:126
 #: ../komikku/servers/mangak/__init__.py:53
 #: ../komikku/servers/weebdex/__init__.py:54
@@ -2483,7 +2501,7 @@ msgstr "Erotiikkaa"
 #: ../komikku/servers/comick/__init__.py:78
 #: ../komikku/servers/comix/__init__.py:323
 #: ../komikku/servers/flamescans/__init__.py:50
-#: ../komikku/servers/mangadex/__init__.py:73
+#: ../komikku/servers/mangadex/__init__.py:82
 #: ../komikku/servers/mangafire/__init__.py:160
 #: ../komikku/servers/mangakawaii/__init__.py:48
 #: ../komikku/servers/mangaworld/__init__.py:75
@@ -2498,7 +2516,7 @@ msgstr "Suodata tilojen perusteella"
 #: ../komikku/servers/comix/__init__.py:327
 #: ../komikku/servers/flamescans/__init__.py:54
 #: ../komikku/servers/mangaball/__init__.py:91
-#: ../komikku/servers/mangadex/__init__.py:77
+#: ../komikku/servers/mangadex/__init__.py:86
 #: ../komikku/servers/mangafire/__init__.py:164
 #: ../komikku/servers/mangak/__init__.py:98
 #: ../komikku/servers/mangatown/__init__.py:73
@@ -2514,7 +2532,7 @@ msgstr "Valmis"
 #: ../komikku/servers/comix/__init__.py:329
 #: ../komikku/servers/flamescans/__init__.py:57
 #: ../komikku/servers/mangaball/__init__.py:93
-#: ../komikku/servers/mangadex/__init__.py:79
+#: ../komikku/servers/mangadex/__init__.py:88
 #: ../komikku/servers/mangafire/__init__.py:166
 #: ../komikku/servers/mangak/__init__.py:100
 #: ../komikku/servers/mangaworld/__init__.py:82
@@ -2558,13 +2576,13 @@ msgstr "Kiina (Manhua)"
 
 #: ../komikku/servers/comick/__init__.py:116
 #: ../komikku/servers/comix/__init__.py:348
-#: ../komikku/servers/mangadex/__init__.py:85
+#: ../komikku/servers/mangadex/__init__.py:94
 msgid "Publication Demographic"
 msgstr "Julkaisun demografia"
 
 #: ../komikku/servers/comick/__init__.py:117
 #: ../komikku/servers/comix/__init__.py:349
-#: ../komikku/servers/mangadex/__init__.py:86
+#: ../komikku/servers/mangadex/__init__.py:95
 #: ../komikku/servers/mangafire/__init__.py:147
 #: ../komikku/servers/weebdex/__init__.py:75
 msgid "Filter by Publication Demographics"
@@ -2573,7 +2591,7 @@ msgstr "Suodata julkaisun demografisten tietojen mukaan"
 #: ../komikku/servers/comick/__init__.py:120
 #: ../komikku/servers/comix/__init__.py:355
 #: ../komikku/servers/mangaball/__init__.py:73
-#: ../komikku/servers/mangadex/__init__.py:89
+#: ../komikku/servers/mangadex/__init__.py:98
 #: ../komikku/servers/mangafire/__init__.py:153
 #: ../komikku/servers/mangak/__init__.py:82
 #: ../komikku/servers/mangatown/__init__.py:52
@@ -2585,7 +2603,7 @@ msgstr ""
 #: ../komikku/servers/comick/__init__.py:121
 #: ../komikku/servers/comix/__init__.py:354
 #: ../komikku/servers/mangaball/__init__.py:74
-#: ../komikku/servers/mangadex/__init__.py:90
+#: ../komikku/servers/mangadex/__init__.py:99
 #: ../komikku/servers/mangafire/__init__.py:152
 #: ../komikku/servers/mangak/__init__.py:83
 #: ../komikku/servers/mangatown/__init__.py:54
@@ -2597,7 +2615,7 @@ msgstr ""
 #: ../komikku/servers/comick/__init__.py:122
 #: ../komikku/servers/comix/__init__.py:353
 #: ../komikku/servers/mangaball/__init__.py:75
-#: ../komikku/servers/mangadex/__init__.py:92
+#: ../komikku/servers/mangadex/__init__.py:101
 #: ../komikku/servers/mangafire/__init__.py:151
 #: ../komikku/servers/mangak/__init__.py:84
 #: ../komikku/servers/mangatown/__init__.py:53
@@ -2609,7 +2627,7 @@ msgstr ""
 #: ../komikku/servers/comick/__init__.py:123
 #: ../komikku/servers/comix/__init__.py:352
 #: ../komikku/servers/mangaball/__init__.py:76
-#: ../komikku/servers/mangadex/__init__.py:91
+#: ../komikku/servers/mangadex/__init__.py:100
 #: ../komikku/servers/mangafire/__init__.py:150
 #: ../komikku/servers/mangak/__init__.py:85
 #: ../komikku/servers/mangatown/__init__.py:57
@@ -2623,39 +2641,39 @@ msgid "None"
 msgstr "Ei mitään"
 
 #: ../komikku/servers/comick/__init__.py:130
-#: ../komikku/servers/mangadex/__init__.py:98
+#: ../komikku/servers/mangadex/__init__.py:107
 msgid "Tags"
 msgstr "Tunnisteet"
 
 #: ../komikku/servers/comick/__init__.py:131
-#: ../komikku/servers/mangadex/__init__.py:99
+#: ../komikku/servers/mangadex/__init__.py:108
 msgid "Filter by Formats"
 msgstr "Suodata muotojen perusteella"
 
 #: ../komikku/servers/comick/__init__.py:134
-#: ../komikku/servers/mangadex/__init__.py:102
+#: ../komikku/servers/mangadex/__init__.py:111
 msgid "4-Koma"
 msgstr ""
 
 #: ../komikku/servers/comick/__init__.py:135
-#: ../komikku/servers/mangadex/__init__.py:103
+#: ../komikku/servers/mangadex/__init__.py:112
 msgid "Adaptation"
 msgstr "Sovitus"
 
 #: ../komikku/servers/comick/__init__.py:136
-#: ../komikku/servers/mangadex/__init__.py:104
+#: ../komikku/servers/mangadex/__init__.py:113
 msgid "Anthology"
 msgstr "Antologia"
 
 #: ../komikku/servers/comick/__init__.py:137
-#: ../komikku/servers/mangadex/__init__.py:105
+#: ../komikku/servers/mangadex/__init__.py:114
 msgid "Award Winning"
 msgstr "Palkittu"
 
 #: ../komikku/servers/comick/__init__.py:138
 #: ../komikku/servers/dbmultiverse/__init__.py:58
 #: ../komikku/servers/dbnewhope/__init__.py:30
-#: ../komikku/servers/mangadex/__init__.py:106
+#: ../komikku/servers/mangadex/__init__.py:115
 #: ../komikku/servers/mangakawaii/__init__.py:65
 #: ../komikku/servers/mangapill/__init__.py:43
 #: ../komikku/servers/rncalation/__init__.py:45
@@ -2663,27 +2681,27 @@ msgid "Doujinshi"
 msgstr "Doujinshi"
 
 #: ../komikku/servers/comick/__init__.py:139
-#: ../komikku/servers/mangadex/__init__.py:107
+#: ../komikku/servers/mangadex/__init__.py:116
 msgid "Fan Colored"
 msgstr "Viuhkavärinen"
 
 #: ../komikku/servers/comick/__init__.py:140
-#: ../komikku/servers/mangadex/__init__.py:108
+#: ../komikku/servers/mangadex/__init__.py:117
 msgid "Full Color"
 msgstr "Täysvärinen"
 
 #: ../komikku/servers/comick/__init__.py:141
-#: ../komikku/servers/mangadex/__init__.py:109
+#: ../komikku/servers/mangadex/__init__.py:118
 msgid "Long Strip"
 msgstr "Pitkä kaistale"
 
 #: ../komikku/servers/comick/__init__.py:144
-#: ../komikku/servers/mangadex/__init__.py:110
+#: ../komikku/servers/mangadex/__init__.py:119
 msgid "Official Colored"
 msgstr "Virallinen värillinen"
 
 #: ../komikku/servers/comick/__init__.py:147
-#: ../komikku/servers/mangadex/__init__.py:111
+#: ../komikku/servers/mangadex/__init__.py:120
 #: ../komikku/servers/mangakawaii/__init__.py:69
 #: ../komikku/servers/mangapill/__init__.py:42
 #: ../komikku/servers/mangatube/__init__.py:136
@@ -2697,17 +2715,17 @@ msgid "User Created"
 msgstr "Käyttäjän luoma"
 
 #: ../komikku/servers/comick/__init__.py:155
-#: ../komikku/servers/mangadex/__init__.py:119
+#: ../komikku/servers/mangadex/__init__.py:128
 msgid "Genres"
 msgstr "Tyylilajit"
 
 #: ../komikku/servers/comick/__init__.py:156
-#: ../komikku/servers/mangadex/__init__.py:120
+#: ../komikku/servers/mangadex/__init__.py:129
 msgid "Filter by Genres"
 msgstr "Suodata tyylilajien perusteella"
 
 #: ../komikku/servers/comick/__init__.py:159
-#: ../komikku/servers/mangadex/__init__.py:123
+#: ../komikku/servers/mangadex/__init__.py:132
 msgid "Action"
 msgstr "Toiminta"
 
@@ -2716,22 +2734,22 @@ msgid "Adult"
 msgstr "Aikuisille"
 
 #: ../komikku/servers/comick/__init__.py:161
-#: ../komikku/servers/mangadex/__init__.py:124
+#: ../komikku/servers/mangadex/__init__.py:133
 msgid "Adventure"
 msgstr "Seikkailu"
 
 #: ../komikku/servers/comick/__init__.py:162
-#: ../komikku/servers/mangadex/__init__.py:126
+#: ../komikku/servers/mangadex/__init__.py:135
 msgid "Comedy"
 msgstr "Komedia"
 
 #: ../komikku/servers/comick/__init__.py:163
-#: ../komikku/servers/mangadex/__init__.py:127
+#: ../komikku/servers/mangadex/__init__.py:136
 msgid "Crime"
 msgstr "Rikos"
 
 #: ../komikku/servers/comick/__init__.py:164
-#: ../komikku/servers/mangadex/__init__.py:128
+#: ../komikku/servers/mangadex/__init__.py:137
 msgid "Drama"
 msgstr "Draama"
 
@@ -2740,7 +2758,7 @@ msgid "Ecchi"
 msgstr ""
 
 #: ../komikku/servers/comick/__init__.py:166
-#: ../komikku/servers/mangadex/__init__.py:129
+#: ../komikku/servers/mangadex/__init__.py:138
 msgid "Fantasy"
 msgstr "Fantasia"
 
@@ -2749,22 +2767,22 @@ msgid "Gender Bender"
 msgstr "Sukupuolen taivuttaja"
 
 #: ../komikku/servers/comick/__init__.py:168
-#: ../komikku/servers/mangadex/__init__.py:131
+#: ../komikku/servers/mangadex/__init__.py:140
 msgid "Historical"
 msgstr "Historiallinen"
 
 #: ../komikku/servers/comick/__init__.py:169
-#: ../komikku/servers/mangadex/__init__.py:132
+#: ../komikku/servers/mangadex/__init__.py:141
 msgid "Horror"
 msgstr "Kauhu"
 
 #: ../komikku/servers/comick/__init__.py:170
-#: ../komikku/servers/mangadex/__init__.py:133
+#: ../komikku/servers/mangadex/__init__.py:142
 msgid "Isekai"
 msgstr ""
 
 #: ../komikku/servers/comick/__init__.py:171
-#: ../komikku/servers/mangadex/__init__.py:134
+#: ../komikku/servers/mangadex/__init__.py:143
 msgid "Magical Girls"
 msgstr ""
 
@@ -2773,22 +2791,22 @@ msgid "Mature"
 msgstr "Varttuneille"
 
 #: ../komikku/servers/comick/__init__.py:173
-#: ../komikku/servers/mangadex/__init__.py:135
+#: ../komikku/servers/mangadex/__init__.py:144
 msgid "Mecha"
 msgstr ""
 
 #: ../komikku/servers/comick/__init__.py:174
-#: ../komikku/servers/mangadex/__init__.py:136
+#: ../komikku/servers/mangadex/__init__.py:145
 msgid "Medical"
 msgstr "Lääketieteellinen"
 
 #: ../komikku/servers/comick/__init__.py:175
-#: ../komikku/servers/mangadex/__init__.py:137
+#: ../komikku/servers/mangadex/__init__.py:146
 msgid "Mystery"
 msgstr "Mysteeri"
 
 #: ../komikku/servers/comick/__init__.py:176
-#: ../komikku/servers/mangadex/__init__.py:138
+#: ../komikku/servers/mangadex/__init__.py:147
 msgid "Philosophical"
 msgstr "Filosofinen"
 
@@ -2797,12 +2815,12 @@ msgid "Psychological"
 msgstr "Psykologinen"
 
 #: ../komikku/servers/comick/__init__.py:178
-#: ../komikku/servers/mangadex/__init__.py:139
+#: ../komikku/servers/mangadex/__init__.py:148
 msgid "Romance"
 msgstr "Romanssi"
 
 #: ../komikku/servers/comick/__init__.py:179
-#: ../komikku/servers/mangadex/__init__.py:140
+#: ../komikku/servers/mangadex/__init__.py:149
 msgid "Sci-Fi"
 msgstr "Tieteiskirjallisuus"
 
@@ -2812,32 +2830,32 @@ msgid "Shoujo Ai"
 msgstr ""
 
 #: ../komikku/servers/comick/__init__.py:181
-#: ../komikku/servers/mangadex/__init__.py:141
+#: ../komikku/servers/mangadex/__init__.py:150
 msgid "Slice of Life"
 msgstr ""
 
 #: ../komikku/servers/comick/__init__.py:182
-#: ../komikku/servers/mangadex/__init__.py:142
+#: ../komikku/servers/mangadex/__init__.py:151
 msgid "Sports"
 msgstr "Urheilu"
 
 #: ../komikku/servers/comick/__init__.py:183
-#: ../komikku/servers/mangadex/__init__.py:143
+#: ../komikku/servers/mangadex/__init__.py:152
 msgid "Superhero"
 msgstr "Supersankari"
 
 #: ../komikku/servers/comick/__init__.py:184
-#: ../komikku/servers/mangadex/__init__.py:144
+#: ../komikku/servers/mangadex/__init__.py:153
 msgid "Thriller"
 msgstr "Trilleri"
 
 #: ../komikku/servers/comick/__init__.py:185
-#: ../komikku/servers/mangadex/__init__.py:145
+#: ../komikku/servers/mangadex/__init__.py:154
 msgid "Tragedy"
 msgstr "Tragedia"
 
 #: ../komikku/servers/comick/__init__.py:186
-#: ../komikku/servers/mangadex/__init__.py:146
+#: ../komikku/servers/mangadex/__init__.py:155
 msgid "Wuxia"
 msgstr ""
 
@@ -3033,49 +3051,49 @@ msgstr "Aikuissisältö"
 msgid "Whether to show series containing adult content"
 msgstr ""
 
-#: ../komikku/servers/mangadex/__init__.py:65
+#: ../komikku/servers/mangadex/__init__.py:74
 #: ../komikku/servers/mangafire/__init__.py:127
 #: ../komikku/servers/mangak/__init__.py:54
 #: ../komikku/servers/weebdex/__init__.py:55
 msgid "Pornographic"
 msgstr "Pornografinen"
 
-#: ../komikku/servers/mangadex/__init__.py:112
+#: ../komikku/servers/mangadex/__init__.py:121
 msgid "Self-Published"
 msgstr "Itse julkaistu"
 
-#: ../komikku/servers/mangadex/__init__.py:125
+#: ../komikku/servers/mangadex/__init__.py:134
 msgid "Boys Love"
 msgstr "Poikien suosiossa"
 
-#: ../komikku/servers/mangadex/__init__.py:130
+#: ../komikku/servers/mangadex/__init__.py:139
 msgid "Girls Love"
 msgstr "Tyttöjen suosiossa"
 
-#: ../komikku/servers/mangadex/__init__.py:152
+#: ../komikku/servers/mangadex/__init__.py:161
 msgid "Tags Inclusion Mode"
 msgstr "Tunnisteiden osallisuustila"
 
-#: ../komikku/servers/mangadex/__init__.py:153
+#: ../komikku/servers/mangadex/__init__.py:162
 msgid "Include manga that match <b>all</b> tags (AND) or <b>any</b> tag (OR)"
 msgstr ""
 "Sisällytä manga joka vastaa <b>kaikkia</b> tunnisteita (AND) tai <b>mitä "
 "tahansa</b> tunnistetta (OR)"
 
-#: ../komikku/servers/mangadex/__init__.py:157
+#: ../komikku/servers/mangadex/__init__.py:166
 msgid "AND"
 msgstr "JA"
 
-#: ../komikku/servers/mangadex/__init__.py:158
+#: ../komikku/servers/mangadex/__init__.py:167
 msgid "OR"
 msgstr "TAI"
 
-#: ../komikku/servers/mangadex/__init__.py:167
+#: ../komikku/servers/mangadex/__init__.py:176
 #: ../komikku/servers/weebdex/__init__.py:98
 msgid "Data Saver Mode"
 msgstr "Datan säästötila"
 
-#: ../komikku/servers/mangadex/__init__.py:168
+#: ../komikku/servers/mangadex/__init__.py:177
 #: ../komikku/servers/weebdex/__init__.py:99
 msgid "Fetch lower quality images to save bandwidth"
 msgstr "Nouda matalalaatuisempia kuvia säästääksesi kaistanleveyttä"
