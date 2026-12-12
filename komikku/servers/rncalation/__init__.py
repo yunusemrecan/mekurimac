@@ -3,7 +3,9 @@
 # Author: Valéry Febvre <vfebvre@easter-eggs.com>
 
 from gettext import gettext as _
+import logging
 import time
+from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
 import requests
@@ -15,6 +17,8 @@ from komikku.servers.utils import convert_date_string
 from komikku.utils import get_buffer_mime_type
 from komikku.utils import get_response_elapsed
 from komikku.utils import is_number
+
+logger = logging.getLogger(__name__)
 
 
 class Rncalation(Server):
@@ -166,6 +170,34 @@ class Rncalation(Server):
 
         soup = BeautifulSoup(r.text, 'lxml')
 
+        if element := soup.select_one('input[name="redirect_url"]'):
+            redirect_url = element.get('value')
+            redirect_url_parsed = urlparse(redirect_url)
+            redirect_base_url = f'{redirect_url_parsed.scheme}://{redirect_url_parsed.netloc}'
+            data = {
+                'rt': soup.select_one('input[name="rt"]').get('value'),
+                'chapter_id': soup.select_one('input[name="chapter_id"]').get('value'),
+                'manga_id': soup.select_one('input[name="manga_id"]').get('value'),
+                'slug': soup.select_one('input[name="slug"]').get('value'),
+                'redirect_url': redirect_url,
+            }
+        else:
+            logger.error('Failed to retrieve payload for redirect authorization')
+            return None
+
+        r = self.session_post(
+            redirect_base_url + '/wp-json/rk/v1/authorize',
+            data=data,
+            headers={
+                'Referer': f'{self.base_url}/',
+            }
+        )
+        if r.status_code != 200:
+            logger.error('Failed to redirect to reader site')
+            return None
+
+        soup = BeautifulSoup(r.text, 'lxml')
+
         data = {
             'pages': [],
         }
@@ -195,9 +227,10 @@ class Rncalation(Server):
             soup = BeautifulSoup(r.text, 'lxml')
 
             items = []
-            for a_element in soup.select('a'):
-                if date_element := a_element.select_one('span.uppercase'):
-                    date = date_element.text.strip()
+            for a_element in soup.select('a[data-chapter-id]'):
+                if date_element := a_element.select_one('span[data-ts]'):
+                    date = date_element.text.strip().split('T')[0]
+                    print(date)
                 else:
                     date = None
                 num = a_element.get('data-chapter-num')
@@ -206,7 +239,7 @@ class Rncalation(Server):
                     'title': a_element.get('data-chapter-label'),
                     'slug': a_element.get('href').split('/')[-1],
                     'num': num if is_number(num) else None,
-                    'date': convert_date_string(date, format='%B %d, %Y'),
+                    'date': convert_date_string(date, format='%b %d, %Y') if date else None,
                 })
 
             more = len(items) == 30
