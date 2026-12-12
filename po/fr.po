@@ -11,16 +11,16 @@ msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-12 01:37+0100\n"
-"PO-Revision-Date: 2026-12-03 22:54+0000\n"
+"PO-Revision-Date: 2026-12-12 01:18+0000\n"
 "Last-Translator: Valéry Febvre <valos@users.noreply.hosted.weblate.org>\n"
-"Language-Team: French <https://hosted.weblate.org/projects/komikku/main/fr/"
-">\n"
+"Language-Team: French <https://hosted.weblate.org/projects/komikku/main/fr/>"
+"\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../data/info.febvre.Komikku.desktop.in:2
 msgid "@prettyname@"
@@ -989,11 +989,11 @@ msgstr "Pages"
 
 #: ../data/ui/reader_settings.blp:33
 msgid "Offset Double Pages"
-msgstr ""
+msgstr "Décaler les doubles pages"
 
 #: ../data/ui/reader_settings.blp:34
 msgid "Offset double spreads by one page"
-msgstr ""
+msgstr "Décaler les doubles pages d'une page"
 
 #: ../data/ui/reader_settings.blp:38
 msgid "Zoom Landscape Pages"
@@ -1129,12 +1129,12 @@ msgstr "Réinitialiser le zoom"
 #: ../data/ui/shortcuts.blp:128
 msgctxt "Shortcut window description"
 msgid "Toggle Double Page View"
-msgstr ""
+msgstr "Activer/désactiver l'affichage en double page"
 
 #: ../data/ui/shortcuts.blp:133
 msgctxt "Shortcut window description"
 msgid "Toggle Double Pages Offset"
-msgstr ""
+msgstr "Activer/désactiver le décalage des doubles pages"
 
 #: ../data/ui/shortcuts.blp:140
 msgctxt "Shortcut window description"
