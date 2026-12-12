@@ -177,6 +177,8 @@ class ReaderPage(Adw.NavigationPage):
     def add_accelerators(self):
         self.window.application.set_accels_for_action('app.reader.fullscreen', ['F11'])
         self.window.application.set_accels_for_action('app.reader.save-page', ['<Primary>s'])
+        self.window.application.set_accels_for_action('app.reader.toggle-double-page', ['<Primary>d'])
+        self.window.application.set_accels_for_action('app.reader.toggle-double-page-offset', ['<Primary>o'])
         self.window.application.set_accels_for_action('app.reader.toggle-ocr-translator', ['<Primary>t'])
 
     def add_actions(self):
@@ -187,9 +189,14 @@ class ReaderPage(Adw.NavigationPage):
         self.window.application.add_action(self.reading_mode_action)
 
         # Double page
-        self.double_page_action = Gio.SimpleAction.new_stateful('reader.double-page', None, GLib.Variant('b', False))
+        self.double_page_action = Gio.SimpleAction.new_stateful('reader.toggle-double-page', None, GLib.Variant('b', False))
         self.double_page_action.connect('change-state', self.on_double_page_changed)
         self.window.application.add_action(self.double_page_action)
+
+        # Double page offset
+        self.double_page_offset_action = Gio.SimpleAction.new_stateful('reader.toggle-double-page-offset', None, GLib.Variant('b', False))
+        self.double_page_offset_action.connect('change-state', self.on_double_page_offset_changed)
+        self.window.application.add_action(self.double_page_offset_action)
 
         # Open settings dialog
         self.open_settings_dialog_action = Gio.SimpleAction.new('reader.open-settings-dialog', None)
@@ -252,6 +259,9 @@ class ReaderPage(Adw.NavigationPage):
         self.window.navigationview.pop()
 
     def on_double_page_changed(self, _action, variant):
+        if self.window.page != self.props.tag:
+            return
+
         value = variant.get_boolean()
         if value == self.double_page:
             return
@@ -260,6 +270,16 @@ class ReaderPage(Adw.NavigationPage):
             'double_page': value if value != Settings.get_default().double_page else None,
         })
         self.set_action_double_page()
+
+        self.init_pager(self.pager.current_page.chapter)
+
+    def on_double_page_offset_changed(self, _action, variant):
+        if self.window.page != self.props.tag or not self.double_page:
+            return
+
+        self.manga.update({
+            'double_page_offset': not self.double_page_offset,
+        })
 
         self.init_pager(self.pager.current_page.chapter)
 
