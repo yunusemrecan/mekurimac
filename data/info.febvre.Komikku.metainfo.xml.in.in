@@ -124,6 +124,19 @@
     <url type="donation">https://febvre.info/donate.html</url>
 
     <releases>
+        <release version="51.7.0" date="2026-12-13">
+            <description translate="no">
+                <ul>
+                    <li>[Reader] Double page view: Added `Offset Double Pages` setting</li>
+                    <li>[Reader] Double page view: Added keyboard shortcuts</li>
+                    <li>[Servers] Manga-Scantrad (FR): Update</li>
+                    <li>[Servers] Mangalek (AR): Update</li>
+                    <li>[Servers] Rncalation (ES): Update</li>
+                    <li>[L10n] Updated  Chinese (Simplified), French, Korean, Russian and Ukrainian translations</li>
+                </ul>
+                <p>Happy reading.</p>
+            </description>
+        </release>
         <release version="51.6.0" date="2026-12-05">
             <description translate="no">
                 <ul>

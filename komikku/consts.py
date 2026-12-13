@@ -273,13 +273,12 @@ CREDITS = {
 
 RELEASE_NOTES = """
 <ul>
-    <li>[Servers] JManga (JA): Update</li>
-    <li>[Servers] Lelscan (FR): Update</li>
-    <li>[Servers] M440.in (ES): Fixed `Most popular`</li>
-    <li>[Servers] MangaDex (multi): Improved `Latest Updates`</li>
-    <li>[Servers] Niadd (DE/ES/FR/IT/pt_BR/RU): Update</li>
-    <li>[Servers] SushiScan (FR): Disabled</li>
-    <li>[L10n] Updated French, Russian and Ukrainian translations</li>
+    <li>[Reader] Double page view: Added `Offset Double Pages` setting</li>
+    <li>[Reader] Double page view: Added keyboard shortcuts</li>
+    <li>[Servers] Manga-Scantrad (FR): Update</li>
+    <li>[Servers] Mangalek (AR): Update</li>
+    <li>[Servers] Rncalation (ES): Update</li>
+    <li>[L10n] Updated  Chinese (Simplified), French, Korean, Russian and Ukrainian translations</li>
 </ul>
 <p>Happy reading.</p>
 """
