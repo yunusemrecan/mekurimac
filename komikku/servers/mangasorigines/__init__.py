@@ -2,28 +2,69 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Author: Valéry Febvre <vfebvre@easter-eggs.com>
 
+import datetime
+from functools import wraps
 from gettext import gettext as _
+import logging
 
-from bs4 import BeautifulSoup
+import requests
 
-from komikku.servers.multi.madara import Madara
-from komikku.servers.utils import convert_date_string
+from komikku.consts import USER_AGENT
+from komikku.servers import Server
+from komikku.utils import get_buffer_mime_type
 from komikku.utils import is_number
 
+logger = logging.getLogger(__name__)
 
-class Mangasorigines(Madara):
+
+def get_catalog(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        server = args[0]
+        if not server.catalog:
+            r = server.session_get(server.api_catalog_url, headers={'Referer': server.catalog_url})
+            if r.status_code != 200:
+                return func(*args, **kwargs)
+
+            resp_data = r.json()
+
+            results = []
+            for item in resp_data['s']:
+                if item[5] == 3:
+                    # Web novel
+                    continue
+
+                results.append({
+                    'name': item[1],
+                    'slug': item[2],
+                    'cover': item[3],
+                    'type': item[5],  # 0: manhwa, 1: manhua, 2: manga
+                    'views': item[8],
+                    'status': item[10],  # 0: ongoing, 1: complete
+                    'update': item[12],
+                    'last_chapter': item[15][0] if item[15] else None,
+                })
+
+            server.catalog = results
+        return func(*args, **kwargs)
+
+    return wrapper
+
+
+class Mangasorigines(Server):
     id = 'mangasorigines'
-    name = 'Mangas Origines'
+    name = 'Mangas Kaï (Mangas Origines)'
     lang = 'fr'
     is_nsfw = True
 
-    series_name = 'oeuvre'
-    date_format = '%d/%m/%y'
-    images_src_attr = 'data-src'
-
-    base_url = 'https://mangas-origines.fr'
-    logo_url = base_url + '/wp-content/uploads/2026/09/cropped-icon_MO-32x32.png'
-    api_url = base_url + '/wp-admin/admin-ajax.php'
+    base_url = 'https://mangaskai.com'
+    logo_url = base_url + '/favicon-32.png'
+    catalog_url = base_url + '/catalogue'
+    manga_url = base_url + '/manga/{0}/'
+    api_url = base_url + '/wp'
+    api_catalog_url = api_url + '/oeuvres'
+    api_manga_url = api_url + '/serie/{0}'
+    api_chapter_url = api_url + '/chapitre/{0}/{1}'
 
     filters = [
         {
@@ -33,9 +74,9 @@ class Mangasorigines(Madara):
             'description': _('Filter by Types'),
             'value_type': 'multiple',
             'options': [
-                {'key': 'manhwa', 'name': _('Manhwa'), 'default': False},
-                {'key': 'manhua', 'name': _('Manhua'), 'default': False},
-                {'key': 'manga', 'name': _('Manga'), 'default': False},
+                {'key': '0', 'name': _('Manhwa'), 'default': False},
+                {'key': '1', 'name': _('Manhua'), 'default': False},
+                {'key': '2', 'name': _('Manga'), 'default': False},
             ],
         },
         {
@@ -44,38 +85,43 @@ class Mangasorigines(Madara):
             'name': _('Status'),
             'description': _('Filter by Status'),
             'value_type': 'single',
-            'default': 'tous',
+            'default': '',
             'options': [
-                {'key': 'tous', 'name': _('All')},
-                {'key': 'en-cours', 'name': _('Ongoing')},
-                {'key': 'termine', 'name': _('Complete')},
+                {'key': '', 'name': _('All')},
+                {'key': '0', 'name': _('Ongoing')},
+                {'key': '1', 'name': _('Complete')},
             ],
         },
     ]
 
+    catalog = None
+
+    def __init__(self):
+        if self.session is None:
+            self.session = requests.Session()
+            self.session.headers.update({'User-Agent': USER_AGENT})
+
     def get_manga_data(self, initial_data):
         """
-        Returns manga data by scraping manga HTML page content
+        Returns manga data using API
 
         Initial data should contain at least manga's slug (provided by search)
         """
         assert 'slug' in initial_data, 'Manga slug is missing in initial data'
 
         r = self.session_get(
-            self.manga_url.format(initial_data['slug']),
-            headers={
-                'Referer': f'{self.base_url}/',
-            }
+            self.api_manga_url.format(initial_data['slug']),
+            headers={'Referer': f'{self.base_url}/'},
         )
         if r.status_code != 200:
             return None
 
-        soup = BeautifulSoup(r.text, 'lxml')
+        resp_data = r.json()
 
         data = initial_data.copy()
         data.update({
             'authors': [],
-            'scanlators': [],
+            'scanlators': [],  # not available
             'genres': [],
             'status': None,
             'synopsis': None,
@@ -83,95 +129,127 @@ class Mangasorigines(Madara):
             'server_id': self.id,
         })
 
-        data['name'] = soup.select_one('.ori-sr-title').text.strip()
-        data['cover'] = soup.select_one('.ori-sr-cover img').get('src')
+        data['name'] = resp_data['t']
+        data['cover'] = self.base_url + resp_data['couv']
 
         # Details
-        if element := soup.select_one('.ori-sr-badge-statut'):
-            status = element.text.strip()
-            if status == 'En cours':
-                data['status'] = 'ongoing'
-            elif status == 'Terminé':
-                data['status'] = 'complete'
+        if resp_data['statut'] == 'on-going':
+            data['status'] = 'ongoing'
+        elif resp_data['statut'] == 'end':
+            data['status'] = 'complete'
 
-        for element in soup.select('.ori-sr-signature > a'):
-            author = element.text.strip()
-            if author not in data['authors']:
-                data['authors'].append(author)
+        for key in ('auteurs', 'artistes', 'createurs'):
+            for author in resp_data[key]:
+                if author not in data['authors']:
+                    data['authors'].append(author)
 
-        if element := soup.select_one('.ori-sr-badge .ori-flag'):
-            type_ = element.parent.text.strip()
-            data['genres'].append(type_)
+        for genre in resp_data['genres']:
+            data['genres'].append(genre['nom'])
+        if resp_data['type'] and resp_data['type'].capitalize() not in data['genres']:
+            data['genres'].append(resp_data['type'].capitalize())
 
-        if element := soup.select_one('.ori-sr-syn-texte'):
-            data['synopsis'] = element.text.strip()
+        data['synopsis'] = resp_data['synopsis']
 
         # Chapters
-        for element in reversed(soup.select('.ori-chl-liste .ori-chl-row')):
-            a_element = element.select_one('.ori-chl-num')
-            num = element.get('data-num')
-            if date_element := element.select_one('.ori-chl-date'):
-                date = date_element.text.strip()
-            else:
-                date = None
+        for chapter in reversed(resp_data['chapitres']):
+            num = chapter['slug'].split('-')[-1]
 
             data['chapters'].append({
-                'slug': a_element.get('href').split('/')[-2],
-                'title': element.select_one('.ori-chl-nom-long').text.strip(),
+                'slug': chapter['slug'],
+                'title': chapter['nom'],
                 'num': num if is_number(num) else None,
-                'date': convert_date_string(date, format=self.date_format, languages=[self.lang]) if date else None,
+                'date': datetime.datetime.fromtimestamp(chapter['date']).date(),
             })
 
         return data
+
+    def get_manga_chapter_data(self, manga_slug, manga_name, chapter_slug, chapter_url):
+        """
+        Returns manga chapter data using API
+
+        Currently, only pages are expected.
+        """
+        r = self.session_get(
+            self.api_chapter_url.format(manga_slug, chapter_slug),
+            headers={
+                'Referer': self.manga_url.format(manga_slug),
+            },
+        )
+        if r.status_code != 200:
+            return None
+
+        resp_data = r.json()
+
+        data = {
+            'pages': [],
+        }
+        for page in resp_data['pages']:
+            data['pages'].append({
+                'slug': None,
+                'image': page['u'],
+            })
+
+        return data
+
+    def get_manga_chapter_page_image(self, manga_slug, manga_name, chapter_slug, page):
+        """
+        Returns chapter page scan (image) content
+        """
+        r = self.session_get(page['image'])
+        if r.status_code != 200:
+            return None
+
+        mime_type = get_buffer_mime_type(r.content)
+        if not mime_type.startswith('image'):
+            return None
+
+        return {
+            'buffer': r.content,
+            'mime_type': mime_type,
+            'name': page['image'].split('/')[-1],
+        }
+
+    def get_manga_url(self, slug, url):
+        """
+        Returns manga absolute URL
+        """
+        return self.manga_url.format(slug)
 
     def get_latest_updates(self, types, status):
         return self.search(None, types, status, 'latest')
 
     def get_most_populars(self, types, status):
-        return self.search(None, types, status, 'populars')
+        return self.search(None, types, status, 'popular')
 
+    @get_catalog
     def search(self, term, types, status, orderby=None):
-        params = {
-            'action': 'madara_child_catalogue',
-            's': term or '',
-            'genres': '',
-            'statut': status,
-            'note': '0',
-            'origine': ','.join(types),
-            'tri': 'recents',
-            'chmin': '0',
-            'chmax': '0',
-            'page': '1',
-            'auteur': '',
-            'artiste': '',
-            'annee': '',
-            'vue': 'detail',
-        }
-
-        if orderby == 'populars':
-            params['tri'] = 'populaire'
-
-        r = self.session_post(self.api_url, data=params)
-        if r.status_code != 200:
+        if not self.catalog:
+            logger.warning('Failed to get catalog')
             return None
 
-        resp_data = r.json()
-        if not resp_data.get('success'):
-            return None
-
-        soup = BeautifulSoup(resp_data['data']['html'], 'lxml')
+        if orderby == 'popular':
+            items = sorted(self.catalog, key=lambda i: i['views'], reverse=True)[:100]
+        elif orderby == 'latest':
+            items = sorted(self.catalog, key=lambda i: i['update'], reverse=True)[:100]
+        else:
+            items = self.catalog
 
         results = []
-        for element in soup.select('.ori-cat-fiche'):
-            a_element = element.select_one('.ori-cat-fiche-titre')
-            cover_element = element.select_one('.ori-cat-fiche-cover > img')
-            last_chapter_element = element.select_one('.ori-cat-fiche-chaps a:first-child span')
+        for item in items:
+            if term and term.lower() not in item['name'].lower():
+                continue
+
+            if types and str(item['type']) not in types:
+                continue
+
+            if status and orderby != 'latest' and status != str(item['status']):
+                continue
 
             results.append({
-                'slug': a_element.get('href').split('/')[-2],
-                'name': a_element.text.strip(),
-                'cover': cover_element.get('src'),
-                'last_chapter': last_chapter_element.text.strip() if last_chapter_element else None,
+                'slug': item['slug'],
+                'name': item['name'],
+                'cover': self.base_url + item['cover'],
+                'last_chapter': item['last_chapter'],
             })
 
         return results
