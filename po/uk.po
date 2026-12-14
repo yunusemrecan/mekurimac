@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: Komikku 1.17.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-12 01:37+0100\n"
-"PO-Revision-Date: 2026-12-09 11:51+0000\n"
+"PO-Revision-Date: 2026-12-14 07:31+0000\n"
 "Last-Translator: Димко <Dymkovych@proton.me>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/komikku/main/"
 "uk/>\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../data/info.febvre.Komikku.desktop.in:2
 msgid "@prettyname@"
@@ -984,11 +984,11 @@ msgstr "Перегляд"
 
 #: ../data/ui/reader_settings.blp:33
 msgid "Offset Double Pages"
-msgstr ""
+msgstr "Зміщення сторінки"
 
 #: ../data/ui/reader_settings.blp:34
 msgid "Offset double spreads by one page"
-msgstr ""
+msgstr "Зсув у двосторінковому перегляді на сторінку"
 
 #: ../data/ui/reader_settings.blp:38
 msgid "Zoom Landscape Pages"
@@ -1124,12 +1124,12 @@ msgstr "Скинути масштаб"
 #: ../data/ui/shortcuts.blp:128
 msgctxt "Shortcut window description"
 msgid "Toggle Double Page View"
-msgstr ""
+msgstr "Зміна кількості сторінок при перегляді"
 
 #: ../data/ui/shortcuts.blp:133
 msgctxt "Shortcut window description"
 msgid "Toggle Double Pages Offset"
-msgstr ""
+msgstr "Змістити на сторінку"
 
 #: ../data/ui/shortcuts.blp:140
 msgctxt "Shortcut window description"
@@ -2603,7 +2603,7 @@ msgstr "Китай (Маньхуа)"
 #: ../komikku/servers/comix/__init__.py:348
 #: ../komikku/servers/mangadex/__init__.py:94
 msgid "Publication Demographic"
-msgstr "Демографія публікації"
+msgstr "Спрямування твору"
 
 #: ../komikku/servers/comick/__init__.py:117
 #: ../komikku/servers/comix/__init__.py:349
@@ -2611,7 +2611,7 @@ msgstr "Демографія публікації"
 #: ../komikku/servers/mangafire/__init__.py:147
 #: ../komikku/servers/weebdex/__init__.py:75
 msgid "Filter by Publication Demographics"
-msgstr "Фільтрувати за демографічними показниками публікації"
+msgstr "Для кого писався твір"
 
 #: ../komikku/servers/comick/__init__.py:120
 #: ../komikku/servers/comix/__init__.py:355
@@ -3031,14 +3031,14 @@ msgstr "Мальописи, збережені локально у формат�
 #: ../komikku/servers/skymangas/__init__.py:73
 #: ../komikku/servers/weebdex/__init__.py:74
 msgid "Demographic"
-msgstr "Демографічні дані"
+msgstr "Коло читачів"
 
 #: ../komikku/servers/mangaball/__init__.py:68
 #: ../komikku/servers/mangak/__init__.py:75
 #: ../komikku/servers/mangatown/__init__.py:47
 #: ../komikku/servers/skymangas/__init__.py:74
 msgid "Filter by Publication Demographic"
-msgstr "Фільтрувати за демографічними показниками публікації"
+msgstr "Відбір за віком і статтю"
 
 #: ../komikku/servers/mangaball/__init__.py:72
 #: ../komikku/servers/mangaball/__init__.py:89
@@ -3096,13 +3096,11 @@ msgstr "Лесбійське"
 
 #: ../komikku/servers/mangadex/__init__.py:161
 msgid "Tags Inclusion Mode"
-msgstr "Режим включення тегів"
+msgstr "Умова відбору"
 
 #: ../komikku/servers/mangadex/__init__.py:162
 msgid "Include manga that match <b>all</b> tags (AND) or <b>any</b> tag (OR)"
-msgstr ""
-"Включити мальописи, що відповідають <b>всі</b> теги (та) або <b>будь-які</b> "
-"теги"
+msgstr "Збіг за <b>всіма</b> критеріями або <b>хоча б одним</b>"
 
 #: ../komikku/servers/mangadex/__init__.py:166
 msgid "AND"
