@@ -9,6 +9,7 @@ class Hijala(MangaStream):
     id = 'hijala'
     name = 'Hijala'
     lang = 'ar'
+    status = 'disabled'
 
     has_cf = True
 
