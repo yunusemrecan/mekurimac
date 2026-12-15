@@ -7,7 +7,7 @@ from komikku.servers.multi.fuzzydoodle import FuzzyDoodle
 
 class Lelscanvf(FuzzyDoodle):
     id = 'lelscanvf'
-    name = 'Lelscanfr'
+    name = 'LelscanFR'
     lang = 'fr'
 
     base_url = 'https://lelscanfr.com'
@@ -29,14 +29,14 @@ class Lelscanvf(FuzzyDoodle):
     latest_updates_cover_img_selector = '#card-real a > figure > img'
     latest_updates_last_chapter_selector = 'div:last-child > div > a > b'
 
-    details_name_selector = 'main > section > div > div:nth-child(2) > div:nth-child(3) > h2'
+    details_name_selector = 'div.flex > h1'
     details_cover_selector = 'main > section > div > div > div.relative > img'
     details_status_selector = 'main > section > div > div > div.hidden > p:-soup-contains("Statut") > a > span'
     details_author_selector = 'main > section > div > div > div.hidden > p:-soup-contains("Auteur") > span:last-child'
     details_artist_selector = 'main > section > div > div > div.hidden > p:-soup-contains("Artiste") > span:last-child'
     details_type_selector = 'main > section > div > div > div.hidden > p:-soup-contains("Type") > a > span'
     details_genres_selector = 'main > section > div > div:nth-child(2) > div.flex.flex-wrap.gap-1 a'
-    details_synopsis_selector = 'main > section > div > div:nth-child(2) > div:nth-child(4) > div p'
+    details_synopsis_selector = '#description'
 
     chapters_selector = '#chapters-list > a'
     chapters_title_selector = 'div > div > span'
