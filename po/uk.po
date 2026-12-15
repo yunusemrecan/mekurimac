@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: Komikku 1.17.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-12 01:37+0100\n"
-"PO-Revision-Date: 2026-12-14 07:31+0000\n"
+"PO-Revision-Date: 2026-12-15 07:51+0000\n"
 "Last-Translator: Димко <Dymkovych@proton.me>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/komikku/main/"
 "uk/>\n"
@@ -37,7 +37,8 @@ msgstr "@description@"
 
 #: ../data/info.febvre.Komikku.desktop.in:15
 msgid "manga;reader;viewer;comic;manhwa;manhua;webtoon;webcomic;scanlation;book;ebook;offline;GTK;GNOME;"
-msgstr "manga;reader;viewer;comic;manhwa;manhua;webtoon;webcomic;scanlation;book;ebook;offline;мальопис;манґа;манга;читач;переглядач;комікс;манхва;манхуа;вебтун;вебкомікс;сканування;сканлейт;сканляція;сканлятори;книга;електронна;книга;офлайн;GTK;Adwaita;GNOME;"
+msgstr ""
+"manga;reader;viewer;comic;manhwa;manhua;webtoon;webcomic;scanlation;book;ebook;offline;мальопис;манґа;манга;читач;переглядач;комікс;манхва;маньхва;вебтун;вебкомікс;сканування;сканлейт;сканляція;сканлятори;електронна;книга;офлайн;GTK;Adwaita;GNOME;"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:11
 msgid "Discover and read manga & comics"
@@ -136,7 +137,7 @@ msgstr "манхва"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:39
 msgid "manhua"
-msgstr "маньхуа"
+msgstr "маньхва"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:40
 msgid "webtoon"
@@ -277,7 +278,7 @@ msgstr "Фільтр пошуку"
 
 #: ../data/ui/explorer_search.blp:34
 msgid "Open in Browser"
-msgstr "Відкрити в браузері"
+msgstr "Відкрити у вебоглядачі"
 
 #: ../data/ui/explorer_search.blp:147
 msgid "Most Popular"
@@ -486,7 +487,7 @@ msgstr "Смужка поступу"
 
 #: ../data/ui/preferences.blp:84
 msgid "Theme to use for progress bars"
-msgstr "Оберіть вигляд смужки поступу"
+msgstr "Вигляд смужки поступу"
 
 #: ../data/ui/preferences.blp:88
 msgid "Backdrop in Details Page"
@@ -510,13 +511,11 @@ msgstr "Сповіщення"
 
 #: ../data/ui/preferences.blp:104
 msgid "Desktop Notifications"
-msgstr "Сповіщення на робочому столі"
+msgstr "Системні"
 
 #: ../data/ui/preferences.blp:105
 msgid "Use desktop notifications for downloads and library updates"
-msgstr ""
-"Використовувати сповіщення на робочому столі про завантаження та оновлення "
-"бібліотеки"
+msgstr "Про завантаження й оновлення бібліотеки"
 
 #: ../data/ui/preferences.blp:113
 msgid "Synchronize reading progress"
@@ -802,7 +801,7 @@ msgstr "Перекладач"
 
 #: ../data/ui/preferences.blp:424
 msgid "Service to use for translations"
-msgstr "Надавач послуч"
+msgstr "Надавач послуг"
 
 #: ../data/ui/preferences.blp:435
 msgid "Edit Translator Settings"
@@ -1029,7 +1028,7 @@ msgstr "Вийти"
 #: ../data/ui/shortcuts.blp:29
 msgctxt "Shortcut window description"
 msgid "Explorer"
-msgstr "Провідник"
+msgstr "Огляд"
 
 #: ../data/ui/shortcuts.blp:32
 msgctxt "Shortcut window description"
@@ -1203,11 +1202,11 @@ msgstr "Пожертви та підтримка"
 
 #: ../data/ui/support.blp:100 ../data/ui/support.blp:132
 msgid "One-time donation"
-msgstr "Однаразові пожертви"
+msgstr "Одноразові пожертви"
 
 #: ../data/ui/support.blp:116
 msgid "One-time or monthly donation"
-msgstr "Однаразові та одномісячні пожертви"
+msgstr "Одноразові та одномісячні пожертви"
 
 #: ../data/ui/support.blp:144
 msgid "Copy to Clipboard"
@@ -2597,7 +2596,7 @@ msgstr "Корейська (манхва)"
 
 #: ../komikku/servers/comick/__init__.py:110
 msgid "China (Manhua)"
-msgstr "Китай (Маньхуа)"
+msgstr "Китай (Маньхва)"
 
 #: ../komikku/servers/comick/__init__.py:116
 #: ../komikku/servers/comix/__init__.py:348
@@ -2813,7 +2812,7 @@ msgstr "Магічні дівчата"
 
 #: ../komikku/servers/comick/__init__.py:172
 msgid "Mature"
-msgstr "Зріла"
+msgstr "Зріле"
 
 #: ../komikku/servers/comick/__init__.py:173
 #: ../komikku/servers/mangadex/__init__.py:144
@@ -2915,8 +2914,7 @@ msgstr "Приховати вміст для дорослих"
 
 #: ../komikku/servers/comix/__init__.py:367
 msgid "Hide NSFW content from popular, latest, and search lists"
-msgstr ""
-"Приховати вміст для дорослих від популярних, найновіших та пошукових списків"
+msgstr "Приховати вміст для дорослих у списках популярного, новинок і пошуку"
 
 #: ../komikku/servers/dbmultiverse/__init__.py:58
 #: ../komikku/servers/dbnewhope/__init__.py:30
@@ -2937,7 +2935,7 @@ msgstr "Доджінші"
 
 #: ../komikku/servers/dynasty/__init__.py:46
 msgid "Issues"
-msgstr "Проблеми"
+msgstr "Випуски"
 
 #: ../komikku/servers/dynasty/__init__.py:47
 msgid "Series"
@@ -2979,7 +2977,7 @@ msgstr ""
 
 #: ../komikku/servers/exceptions.py:26
 msgid "Failed to complete browser challenge. Please try again."
-msgstr "Не вдалося виконати виклик браузера. Будь ласка, спробуйте ще раз."
+msgstr "Не вдалося виконати виклик вебоглядача. Будь ласка, спробуйте ще раз."
 
 #: ../komikku/servers/exceptions.py:36
 msgid "No longer exists."
@@ -3080,7 +3078,7 @@ msgstr "Чи показувати серії із вмістом для доро
 #: ../komikku/servers/mangak/__init__.py:54
 #: ../komikku/servers/weebdex/__init__.py:55
 msgid "Pornographic"
-msgstr "Порнографія"
+msgstr "Розпуста"
 
 #: ../komikku/servers/mangadex/__init__.py:121
 msgid "Self-Published"
@@ -3194,7 +3192,7 @@ msgstr "16+"
 #: ../komikku/servers/multi/mangareader/__init__.py:119
 #, python-brace-format
 msgid "Not available in {0} language"
-msgstr "Не доступно {0}"
+msgstr "Недоступно мовою: {0}"
 
 #: ../komikku/servers/readmanhwa/__init__.py:45
 msgid "NSFW Content"
