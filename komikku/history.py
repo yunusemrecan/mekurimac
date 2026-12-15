@@ -4,12 +4,13 @@
 
 import datetime
 from gettext import gettext as _
-import pytz
 
 from gi.repository import Adw
 from gi.repository import GLib
 from gi.repository import GObject
 from gi.repository import Gtk
+import pytz
+import unidecode
 
 from komikku.consts import MISSING_IMG_RESOURCE_PATH
 from komikku.consts import TIMEZONE
@@ -158,11 +159,11 @@ class HistoryPage(Adw.NavigationPage):
         - True if the row should be displayed
         - False if the row should not be displayed
         """
-        term = self.searchentry.get_text().strip().lower()
+        term = unidecode.unidecode(self.searchentry.get_text().strip().lower())
 
         ret = (
-            term in row.chapter.title.lower() or
-            term in row.chapter.manga.name.lower()
+            term in unidecode.unidecode(row.chapter.title.lower())
+            or term in unidecode.unidecode(row.chapter.manga.name.lower()),
         )
 
         if ret:

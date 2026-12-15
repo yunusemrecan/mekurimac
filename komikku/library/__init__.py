@@ -12,6 +12,7 @@ from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import GObject
 from gi.repository import Gtk
+import unidecode
 
 from komikku.library.categories_list import CategoriesList
 from komikku.library.flowbox_child import LibraryCompactFlowBoxChild
@@ -157,16 +158,16 @@ class LibraryPage(Adw.NavigationPage):
                 ret = True
 
             if ret:
-                term = self.search_entry.get_text().lower()
+                term = unidecode.unidecode(self.search_entry.get_text().lower())
 
                 # Search in name
-                ret = term in manga.name.lower()
+                ret = term in unidecode.unidecode(manga.name.lower())
 
                 # Search in server name
-                ret = ret or term in manga.server.name.lower()
+                ret = ret or term in unidecode.unidecode(manga.server.name.lower())
 
                 # Search in genres (exact match)
-                ret = ret or term in [genre.lower() for genre in manga.genres]
+                ret = ret or term in [unidecode.unidecode(genre.lower()) for genre in manga.genres]
 
                 # Optional menu filters
                 if ret and 'downloaded' in self.selected_filters:
@@ -575,7 +576,7 @@ class LibraryPage(Adw.NavigationPage):
                 Gdk.KEY_Up, Gdk.KEY_KP_Up,
                 Gdk.KEY_Down, Gdk.KEY_KP_Down,
                 Gdk.KEY_Left, Gdk.KEY_KP_Left,
-                Gdk.KEY_Right, Gdk.KEY_KP_Right
+                Gdk.KEY_Right, Gdk.KEY_KP_Right,
             )
             if keyval not in arrow_keys:
                 return Gdk.EVENT_PROPAGATE

@@ -10,6 +10,7 @@ from gi.repository import Gio
 from gi.repository import GLib
 from gi.repository import GObject
 from gi.repository import Gtk
+import unidecode
 
 from komikku.explorer.common import ExplorerServerRow
 from komikku.explorer.common import set_missing_server_logos
@@ -94,7 +95,7 @@ class ExplorerServersPage(Adw.NavigationPage):
         - True if the row should be displayed
         - False if the row should not be displayed
         """
-        term = self.searchentry.get_text().strip().lower()
+        term = unidecode.unidecode(self.searchentry.get_text().strip().lower())
 
         if not hasattr(row, 'server_data'):
             # Languages headers should always be displayed
@@ -105,9 +106,9 @@ class ExplorerServersPage(Adw.NavigationPage):
 
         # Search in name and language
         return (
-            term in server_name.lower() or
-            term in LANGUAGES.get(server_lang, _('Other')).lower() or
-            term in server_lang.lower()
+            term in unidecode.unidecode(server_name.lower())
+            or term in LANGUAGES.get(server_lang, _('Other')).lower()
+            or term in server_lang.lower()
         )
 
     def on_global_search_button_clicked(self, _button):
