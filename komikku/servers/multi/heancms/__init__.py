@@ -6,7 +6,7 @@
 
 # Supported servers:
 # Aurora Scans [EN] (disabled)
-# Hijala Scans [EN]
+# Hijala Scans [EN] (disabled)
 # Hive Toon [EN]
 # Kenscans [EN]
 # Mode Scanlator [pt_BR] (disabled)

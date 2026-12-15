@@ -9,6 +9,7 @@ class Hijalascans(HeanCMS):
     id = 'hijalascans'
     name = 'Hijala Scans'
     lang = 'en'
+    status = 'disabled'
 
     base_url = 'https://en-hijala.com'
     logo_url = base_url + '/favicon-32x32.png'
