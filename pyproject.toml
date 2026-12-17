@@ -1,35 +1,7 @@
 [tool.flake8]
 extend-ignore = ["E402", "E501", "W503", "W504"]
-max-line-length = 160
+max-line-length = 140
 
 [tool.pytest]
 log_cli = true
 log_cli_level = "INFO"
-
-[tool.ruff]
-indent-width = 4
-line-length = 160
-
-[tool.ruff.format]
-indent-style = "space"
-line-ending = "auto"
-preview = true
-quote-style = "single"
-skip-magic-trailing-comma = false
-
-[tool.ruff.lint]
-ignore = ["C417", "C901", "E402", "E501"]
-select = [
-  "C",  # mccabe
-  "E",  # pycodestyle errors
-  "W",  # pycodestyle warnings
-  "F",  # pyflakes
-]
-
-[tool.ruff.lint.flake8-comprehensions]
-allow-dict-calls-with-keyword-arguments = false
-
-[tool.ruff.lint.isort]
-force-sort-within-sections = true
-force-wrap-aliases = true
-combine-as-imports = true
