@@ -133,6 +133,7 @@ class Mangahere(Server):
 
         soup = BeautifulSoup(r.text, 'lxml')
 
+        js_code = None
         for script_element in soup.find_all('script'):
             script = script_element.string
             if script is None:
@@ -149,6 +150,10 @@ class Mangahere(Server):
 
                     nb_pages = int(line.strip().split('=')[-1].strip())
                     break
+
+        if js_code is None:
+            # Manga content has been removed
+            return None
 
         data = dict(
             pages=[],
