@@ -44,6 +44,11 @@ class Page(Gtk.Overlay):
             else:
                 self.sides.insert(0, PageSide(self.reader.manga, chapter, index - 1))
 
+        # Store a copy of initial state (will be used on retry)
+        self.sides_initial = []
+        for side in self.sides:
+            self.sides_initial.append(side.copy())
+
         self.image = None
         self.retry_button = None
 
@@ -184,9 +189,10 @@ class Page(Gtk.Overlay):
         ctx.paint()
 
     def on_button_retry_clicked(self, _button):
-        for side in self.sides:
-            if side:
-                side.reset()
+        # Reset sides to initial state
+        self.sides = []
+        for side in self.sides_initial:
+            self.sides.append(side.copy())
 
         self.retry_button.set_visible(False)
 
@@ -297,21 +303,16 @@ class Page(Gtk.Overlay):
         def run():
             errors = {}
             for side in self.sides:
-                if side is None:
-                    # Side is none only if it's a retry
+                res, error_code, error_message, stack_trace = side.resolve()
+                if res == 'error':
+                    if error_code not in errors:
+                        errors[error_code] = {
+                            'message': error_message,
+                            'stack_trace': stack_trace,
+                        }
                     continue
 
-                if not retry:
-                    res, error_code, error_message, stack_trace = side.resolve()
-                    if res == 'error':
-                        if error_code not in errors:
-                            errors[error_code] = {
-                                'message': error_message,
-                                'stack_trace': stack_trace,
-                            }
-                        continue
-
-                    self.loadable = True
+                self.loadable = True
 
                 if not self.reader.manga.is_local:
                     path = side.chapter.get_page_path(side.index)
@@ -347,8 +348,8 @@ class Page(Gtk.Overlay):
                                 'stack_trace': stack_trace,
                             }
 
-            if self.double and not retry:
-                if sum(side.offlimit for side in self.sides if side is not None) == 1:
+            if self.double:
+                if sum(side.offlimit for side in self.sides) == 1:
                     # Both sides must be offlimit for page to be considered offlimit
                     errors.pop('offlimit')
 
@@ -586,21 +587,18 @@ class PageSide:
     def __init__(self, manga, chapter, index):
         self.manga = manga
         self.chapter = chapter
-        self.chapter_initial = chapter
         self.index = index
-        self.index_initial = index
 
         self.path: str = None
         self.buffer: bytes = None
 
         self.offlimit = False
 
-    def reset(self):
-        self.chapter = self.chapter_initial
-        self.index = self.index_initial
+    def copy(self):
+        return PageSide(self.manga, self.chapter, self.index)
 
     def resolve(self, prior_chapter=None):
-        """Calculate correct chapter and index if there is a chapter change (index < 0 or index > number of pages)"""
+        """Resolves actual chapter and index for out-of-range indexes (index < 0 or index + 1 > number of pages)"""
 
         if self.chapter is None:
             self.offlimit = True
