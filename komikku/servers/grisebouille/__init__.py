@@ -11,6 +11,7 @@ import requests
 from komikku.consts import USER_AGENT
 from komikku.servers import Server
 from komikku.servers.utils import convert_date_string
+from komikku.servers.utils import remove_emoji_from_string
 from komikku.servers.utils import TextImage
 from komikku.utils import get_buffer_mime_type
 from komikku.utils import ServerContent
@@ -105,7 +106,16 @@ class Grisebouille(Server):
         data = dict(
             pages=[],
         )
-        for index, element in enumerate(soup.select('.main.block > p, .main.block :has(> img)')):
+        selectors = (
+            '.main.block > p',
+            '.main.block p.box',
+            '.main.block p.small',
+            '.main.block p.mediun',
+            '.main.block p.large',
+            '.main.block p.footnote',
+            '.main.block :has(> img)',
+        )
+        for index, element in enumerate(soup.select(','.join(selectors))):
             if img_element := element.img:
                 url = img_element.get('src')
                 if not url.startswith(self.base_url):
@@ -116,6 +126,8 @@ class Grisebouille(Server):
                     image=url.encode('iso-8859-1').decode(),
                 ))
             else:
+                if element.span:
+                    element.span.extract()
                 text = element.text.strip()
                 try:
                     text = text.encode('iso-8859-1').decode()
@@ -124,7 +136,7 @@ class Grisebouille(Server):
                 data['pages'].append(dict(
                     slug=None,
                     image=None,
-                    text=text,
+                    text=remove_emoji_from_string(text),
                     index=index + 1,
                 ))
 
