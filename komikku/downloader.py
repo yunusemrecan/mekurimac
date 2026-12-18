@@ -322,14 +322,14 @@ class DownloadManagerPage(Adw.NavigationPage):
     selection_mode_range = False
     selection_mode_last_row_index = None
 
-    left_button = Gtk.Template.Child('left_button')
-    title = Gtk.Template.Child('title')
-    start_stop_button = Gtk.Template.Child('start_stop_button')
-    menu_button = Gtk.Template.Child('menu_button')
+    left_button = Gtk.Template.Child()
+    title = Gtk.Template.Child()
+    start_stop_button = Gtk.Template.Child()
+    menu_button = Gtk.Template.Child()
 
-    stack = Gtk.Template.Child('stack')
-    listbox = Gtk.Template.Child('listbox')
-    selection_mode_actionbar = Gtk.Template.Child('selection_mode_actionbar')
+    stack = Gtk.Template.Child()
+    listbox = Gtk.Template.Child()
+    selection_mode_actionbar = Gtk.Template.Child()
 
     def __init__(self, window):
         Adw.NavigationPage.__init__(self)

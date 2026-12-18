@@ -16,12 +16,12 @@ logger = logging.getLogger('komikku.support')
 class SupportPage(Adw.NavigationPage):
     __gtype_name__ = 'SupportPage'
 
-    title_box = Gtk.Template.Child('title_box')
-    liberapay_button = Gtk.Template.Child('liberapay_button')
-    paypal_button = Gtk.Template.Child('paypal_button')
-    kofi_button = Gtk.Template.Child('kofi_button')
-    bitcoin_label = Gtk.Template.Child('bitcoin_label')
-    bitcoin_button = Gtk.Template.Child('bitcoin_button')
+    title_box = Gtk.Template.Child()
+    liberapay_button = Gtk.Template.Child()
+    paypal_button = Gtk.Template.Child()
+    kofi_button = Gtk.Template.Child()
+    bitcoin_label = Gtk.Template.Child()
+    bitcoin_button = Gtk.Template.Child()
 
     payment_methods = {
         'liberapay': 'https://liberapay.com/valos/donate',

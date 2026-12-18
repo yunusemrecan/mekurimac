@@ -73,12 +73,12 @@ for pathname in ('komikku/servers/multi/*/', 'komikku/servers/*/'):
                 print('Failed to get server languages', id, e)
 
             if not module_info['languages']:
-                # Skip disabled module
+                # Skip module: all of its servers are disabled
                 continue
 
             module_info['languages'] = sorted(list(module_info['languages']))
             if module_info['languages'] == ['']:
-                # Server has no specific languages: a self-hosted digital library or local
+                # No specific languages: a self-hosted digital library server or local server
                 module_info['languages'] = None
 
         data['modules'][id] = module_info

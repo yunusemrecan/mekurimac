@@ -20,11 +20,11 @@ class CategoriesEditorPage(Adw.NavigationPage):
 
     edited_row = None
 
-    add_entry = Gtk.Template.Child('add_entry')
-    add_button = Gtk.Template.Child('add_button')
+    add_entry = Gtk.Template.Child()
+    add_button = Gtk.Template.Child()
 
-    stack = Gtk.Template.Child('stack')
-    listbox = Gtk.Template.Child('listbox')
+    stack = Gtk.Template.Child()
+    listbox = Gtk.Template.Child()
 
     def __init__(self, window):
         Adw.NavigationPage.__init__(self)

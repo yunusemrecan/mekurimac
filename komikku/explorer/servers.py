@@ -24,14 +24,14 @@ from komikku.utils import get_data_dir
 class ExplorerServersPage(Adw.NavigationPage):
     __gtype_name__ = 'ExplorerServersPage'
 
-    global_search_button = Gtk.Template.Child('global_search_button')
-    search_button = Gtk.Template.Child('search_button')
+    global_search_button = Gtk.Template.Child()
+    search_button = Gtk.Template.Child()
 
-    searchbar = Gtk.Template.Child('searchbar')
-    searchbar_separator = Gtk.Template.Child('searchbar_separator')
-    searchentry = Gtk.Template.Child('searchentry')
-    listbox = Gtk.Template.Child('listbox')
-    pinned_listbox = Gtk.Template.Child('pinned_listbox')
+    searchbar = Gtk.Template.Child()
+    searchbar_separator = Gtk.Template.Child()
+    searchentry = Gtk.Template.Child()
+    listbox = Gtk.Template.Child()
+    pinned_listbox = Gtk.Template.Child()
 
     preselection = False
 

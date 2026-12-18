@@ -29,34 +29,34 @@ from komikku.models import update_rows
 class LibraryPage(Adw.NavigationPage):
     __gtype_name__ = 'LibraryPage'
 
-    left_button = Gtk.Template.Child('left_button')
-    categories_togglebutton = Gtk.Template.Child('categories_togglebutton')
-    filters_button = Gtk.Template.Child('filters_button')
-    title = Gtk.Template.Child('title')
-    search_button = Gtk.Template.Child('search_button')
-    menu_button = Gtk.Template.Child('menu_button')
+    left_button = Gtk.Template.Child()
+    categories_togglebutton = Gtk.Template.Child()
+    filters_button = Gtk.Template.Child()
+    title = Gtk.Template.Child()
+    search_button = Gtk.Template.Child()
+    menu_button = Gtk.Template.Child()
 
-    searchbar = Gtk.Template.Child('searchbar')
-    searchbar_separator = Gtk.Template.Child('searchbar_separator')
-    search_entry = Gtk.Template.Child('searchentry')
-    overlaysplitview = Gtk.Template.Child('overlaysplitview')
-    stack = Gtk.Template.Child('stack')
+    searchbar = Gtk.Template.Child()
+    searchbar_separator = Gtk.Template.Child()
+    searchentry = Gtk.Template.Child()
+    overlaysplitview = Gtk.Template.Child()
+    stack = Gtk.Template.Child()
 
-    categories_stack = Gtk.Template.Child('categories_stack')
-    categories_listbox = Gtk.Template.Child('categories_listbox')
-    categories_edit_mode_buttonbox = Gtk.Template.Child('categories_edit_mode_buttonbox')
-    categories_edit_mode_cancel_button = Gtk.Template.Child('categories_edit_mode_cancel_button')
-    categories_edit_mode_ok_button = Gtk.Template.Child('categories_edit_mode_ok_button')
+    categories_stack = Gtk.Template.Child()
+    categories_listbox = Gtk.Template.Child()
+    categories_edit_mode_buttonbox = Gtk.Template.Child()
+    categories_edit_mode_cancel_button = Gtk.Template.Child()
+    categories_edit_mode_ok_button = Gtk.Template.Child()
 
-    activity_progressbar = Gtk.Template.Child('activity_progressbar')
-    flowbox = Gtk.Template.Child('flowbox')
-    selection_mode_actionbar = Gtk.Template.Child('selection_mode_actionbar')
-    selection_mode_menubutton = Gtk.Template.Child('selection_mode_menubutton')
+    activity_progressbar = Gtk.Template.Child()
+    flowbox = Gtk.Template.Child()
+    selection_mode_actionbar = Gtk.Template.Child()
+    selection_mode_menubutton = Gtk.Template.Child()
 
-    start_page_progressbar = Gtk.Template.Child('start_page_progressbar')
-    start_page_logo_image = Gtk.Template.Child('start_page_logo_image')
-    start_page_title_label = Gtk.Template.Child('start_page_title_label')
-    start_page_discover_button = Gtk.Template.Child('start_page_discover_button')
+    start_page_progressbar = Gtk.Template.Child()
+    start_page_logo_image = Gtk.Template.Child()
+    start_page_title_label = Gtk.Template.Child()
+    start_page_discover_button = Gtk.Template.Child()
 
     flowbox_child_cover_size = None
     page = None
@@ -88,8 +88,8 @@ class LibraryPage(Adw.NavigationPage):
         self.menu_button.get_popover().connect('closed', lambda _popover: self.menu_button.grab_focus())
 
         # Search
-        self.search_entry.connect('activate', self.on_search_entry_activated)
-        self.search_entry.connect('changed', self.search)
+        self.searchentry.connect('activate', self.on_searchentry_activated)
+        self.searchentry.connect('changed', self.search)
         self.searchbar.bind_property(
             'search-mode-enabled', self.search_button, 'active',
             GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE
@@ -98,7 +98,7 @@ class LibraryPage(Adw.NavigationPage):
             'search-mode-enabled', self.searchbar_separator, 'visible',
             GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE
         )
-        self.searchbar.connect_entry(self.search_entry)
+        self.searchbar.connect_entry(self.searchentry)
         self.searchbar.set_key_capture_widget(self.window)
 
         # Filters dialog
@@ -158,7 +158,7 @@ class LibraryPage(Adw.NavigationPage):
                 ret = True
 
             if ret:
-                term = unidecode.unidecode(self.search_entry.get_text().lower())
+                term = unidecode.unidecode(self.searchentry.get_text().lower())
 
                 # Search in name
                 ret = term in unidecode.unidecode(manga.name.lower())
@@ -637,14 +637,14 @@ class LibraryPage(Adw.NavigationPage):
         # Wait until there are no higher priority events pending to the default main loop
         GLib.idle_add(do_resize)
 
-    def on_search_entry_activated(self, _entry):
+    def on_searchentry_activated(self, _entry):
         """Open first manga in search when <Enter> is pressed"""
         if child := self.flowbox.get_child_at_pos(0, 0):
             self.on_flowbox_child_activated(None, child)
 
     def on_shown(self, _page):
         if self.searchbar.get_search_mode():
-            self.search_entry.grab_focus()
+            self.searchentry.grab_focus()
 
         self.show_activity_indicator()
 
@@ -747,7 +747,7 @@ class LibraryPage(Adw.NavigationPage):
                 break
             child = child.get_next_sibling()
 
-    def search(self, _search_entry):
+    def search(self, _searchentry):
         self.flowbox.invalidate_filter()
 
     def select_all(self, _action=None, _param=None):

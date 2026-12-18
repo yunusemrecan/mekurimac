@@ -165,14 +165,14 @@ class ApplicationWindow(Adw.ApplicationWindow):
     last_navigation_action = None
     servers_external_modules_update_at_startup_done = False
 
-    overlay = Gtk.Template.Child('overlay')
-    navigationview = Gtk.Template.Child('navigationview')
-    breakpoint = Gtk.Template.Child('breakpoint')
-    banner = Gtk.Template.Child('banner')
-    notification_label = Gtk.Template.Child('notification_label')
-    notification_revealer = Gtk.Template.Child('notification_revealer')
-    pool_to_update_revealer = Gtk.Template.Child('pool_to_update_revealer')
-    pool_to_update_spinner = Gtk.Template.Child('pool_to_update_spinner')
+    overlay = Gtk.Template.Child()
+    navigationview = Gtk.Template.Child()
+    breakpoint = Gtk.Template.Child()
+    banner = Gtk.Template.Child()
+    notification_label = Gtk.Template.Child()
+    notification_revealer = Gtk.Template.Child()
+    pool_to_update_revealer = Gtk.Template.Child()
+    pool_to_update_spinner = Gtk.Template.Child()
 
     notification_active = False
     notification_queue = deque()
@@ -416,7 +416,8 @@ class ApplicationWindow(Adw.ApplicationWindow):
             Adw.StyleManager.get_default().set_color_scheme(color_scheme)
 
         if not self._night_light_proxy:
-            # Watch night light changes
+            # XDG portal does not expose night light state
+            # Connect to GNOME Settings Daemon Color interface to watch night light changes
             self._night_light_proxy = Gio.DBusProxy.new_sync(
                 Gio.bus_get_sync(Gio.BusType.SESSION, None),
                 Gio.DBusProxyFlags.NONE,

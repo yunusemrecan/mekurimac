@@ -31,7 +31,7 @@ THUMB_HEIGHT = 136
 class TrackingDialog(Adw.PreferencesDialog):
     __gtype_name__ = 'TrackingDialog'
 
-    group = Gtk.Template.Child('group')
+    group = Gtk.Template.Child()
     selected_tracker_row = None
     tracker_rows = []
 
@@ -425,10 +425,10 @@ class TrackerRow(Adw.ExpanderRow):
 class TrackingSearchSubPage(Adw.NavigationPage):
     __gtype_name__ = 'TrackingSearchSubPage'
 
-    searchentry = Gtk.Template.Child('searchentry')
-    stack = Gtk.Template.Child('stack')
-    listbox = Gtk.Template.Child('listbox')
-    no_results_status_page = Gtk.Template.Child('no_results_status_page')
+    searchentry = Gtk.Template.Child()
+    stack = Gtk.Template.Child()
+    listbox = Gtk.Template.Child()
+    no_results_status_page = Gtk.Template.Child()
 
     def __init__(self, window):
         super().__init__()

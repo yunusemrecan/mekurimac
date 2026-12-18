@@ -24,29 +24,29 @@ from komikku.utils import get_image_info
 class ReaderPage(Adw.NavigationPage):
     __gtype_name__ = 'ReaderPage'
 
-    headerbar_revealer = Gtk.Template.Child('headerbar_revealer')
-    back_button = Gtk.Template.Child('back_button')
-    title = Gtk.Template.Child('title')
-    fullscreen_button = Gtk.Template.Child('fullscreen_button')
-    ocr_translator_togglebutton = Gtk.Template.Child('ocr_translator_togglebutton')
-    menu_button = Gtk.Template.Child('menu_button')
+    headerbar_revealer = Gtk.Template.Child()
+    back_button = Gtk.Template.Child()
+    title = Gtk.Template.Child()
+    fullscreen_button = Gtk.Template.Child()
+    ocr_translator_togglebutton = Gtk.Template.Child()
+    menu_button = Gtk.Template.Child()
 
-    overlay = Gtk.Template.Child('reader_overlay')
+    overlay = Gtk.Template.Child()
 
-    ocr_translator_bottomsheet = Gtk.Template.Child('ocr_translator_bottomsheet')
-    ocr_translator_box = Gtk.Template.Child('ocr_translator_box')
+    ocr_translator_bottomsheet = Gtk.Template.Child()
+    ocr_translator_box = Gtk.Template.Child()
 
-    ocr_translator_src_dropdown = Gtk.Template.Child('ocr_translator_src_dropdown')
-    ocr_translator_src_scrolledwindow = Gtk.Template.Child('ocr_translator_src_scrolledwindow')
-    ocr_translator_src_clear_button = Gtk.Template.Child('ocr_translator_src_clear_button')
-    ocr_translator_src_copy_button = Gtk.Template.Child('ocr_translator_src_copy_button')
-    ocr_translator_chars_counter_label = Gtk.Template.Child('ocr_translator_chars_counter_label')
-    ocr_translator_translate_button = Gtk.Template.Child('ocr_translator_translate_button')
+    ocr_translator_src_dropdown = Gtk.Template.Child()
+    ocr_translator_src_scrolledwindow = Gtk.Template.Child()
+    ocr_translator_src_clear_button = Gtk.Template.Child()
+    ocr_translator_src_copy_button = Gtk.Template.Child()
+    ocr_translator_chars_counter_label = Gtk.Template.Child()
+    ocr_translator_translate_button = Gtk.Template.Child()
 
-    ocr_translator_dst_dropdown = Gtk.Template.Child('ocr_translator_dst_dropdown')
-    ocr_translator_dst_scrolledwindow = Gtk.Template.Child('ocr_translator_dst_scrolledwindow')
-    ocr_translator_translate_spinner = Gtk.Template.Child('ocr_translator_translate_spinner')
-    ocr_translator_dst_copy_button = Gtk.Template.Child('ocr_translator_dst_copy_button')
+    ocr_translator_dst_dropdown = Gtk.Template.Child()
+    ocr_translator_dst_scrolledwindow = Gtk.Template.Child()
+    ocr_translator_translate_spinner = Gtk.Template.Child()
+    ocr_translator_dst_copy_button = Gtk.Template.Child()
 
     manga = None
     init_chapter = None

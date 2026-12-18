@@ -49,8 +49,8 @@ class WebviewPage(Adw.NavigationPage):
         'cancelled': (GObject.SignalFlags.RUN_FIRST, None, ()),
     }
 
-    toolbarview = Gtk.Template.Child('toolbarview')
-    title = Gtk.Template.Child('title')
+    toolbarview = Gtk.Template.Child()
+    title = Gtk.Template.Child()
 
     challenger = None  # Current challenger
     challengers = deque()  # List of pending challengers

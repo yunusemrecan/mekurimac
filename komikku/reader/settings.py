@@ -74,16 +74,16 @@ class KeyLabelPair(GObject.Object):
 class ReaderSettingsDialog(Adw.PreferencesDialog):
     __gtype_name__ = 'ReaderSettingsDialog'
 
-    page_filters_group = Gtk.Template.Child('page_filters_group')
-    scaling_row = Gtk.Template.Child('scaling_row')
-    scaling_filter_row = Gtk.Template.Child('scaling_filter_row')
-    background_color_row = Gtk.Template.Child('background_color_row')
-    double_page_offset_switch = Gtk.Template.Child('double_page_offset_switch')
-    landscape_zoom_switch = Gtk.Template.Child('landscape_zoom_switch')
-    borders_crop_switch = Gtk.Template.Child('borders_crop_switch')
-    borders_crop_threshold_row = Gtk.Template.Child('borders_crop_threshold_row')
-    page_numbering_switch = Gtk.Template.Child('page_numbering_switch')
-    ocr_lang_row = Gtk.Template.Child('ocr_lang_row')
+    page_filters_group = Gtk.Template.Child()
+    scaling_row = Gtk.Template.Child()
+    scaling_filter_row = Gtk.Template.Child()
+    background_color_row = Gtk.Template.Child()
+    double_page_offset_switch = Gtk.Template.Child()
+    landscape_zoom_switch = Gtk.Template.Child()
+    borders_crop_switch = Gtk.Template.Child()
+    borders_crop_threshold_row = Gtk.Template.Child()
+    page_numbering_switch = Gtk.Template.Child()
+    ocr_lang_row = Gtk.Template.Child()
 
     def __init__(self, reader):
         Adw.PreferencesDialog.__init__(self)

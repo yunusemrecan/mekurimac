@@ -70,9 +70,9 @@ class LibraryFlowBoxChildBase:
 class LibraryCompactFlowBoxChild(Gtk.FlowBoxChild, LibraryFlowBoxChildBase):
     __gtype_name__ = 'LibraryCompactFlowBoxChild'
 
-    overlay = Gtk.Template.Child('overlay')
-    cover_picture = Gtk.Template.Child('cover_picture')
-    name_label = Gtk.Template.Child('name_label')
+    overlay = Gtk.Template.Child()
+    cover_picture = Gtk.Template.Child()
+    name_label = Gtk.Template.Child()
 
     def __init__(self, parent, manga, width, height):
         Gtk.FlowBoxChild.__init__(self)
@@ -93,9 +93,9 @@ class LibraryCompactFlowBoxChild(Gtk.FlowBoxChild, LibraryFlowBoxChildBase):
 class LibraryFlowBoxChild(Gtk.FlowBoxChild, LibraryFlowBoxChildBase):
     __gtype_name__ = 'LibraryFlowBoxChild'
 
-    grid = Gtk.Template.Child('grid')
-    cover_picture = Gtk.Template.Child('cover_picture')
-    name_label = Gtk.Template.Child('name_label')
+    grid = Gtk.Template.Child()
+    cover_picture = Gtk.Template.Child()
+    name_label = Gtk.Template.Child()
 
     def __init__(self, parent, manga, width, height):
         Gtk.FlowBoxChild.__init__(self)

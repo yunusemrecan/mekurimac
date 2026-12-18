@@ -114,13 +114,13 @@ class HistoryDateChapterRow(Adw.ActionRow):
 class HistoryPage(Adw.NavigationPage):
     __gtype_name__ = 'HistoryPage'
 
-    search_button = Gtk.Template.Child('search_button')
+    search_button = Gtk.Template.Child()
 
-    stack = Gtk.Template.Child('stack')
-    dates_box = Gtk.Template.Child('dates_box')
-    searchbar = Gtk.Template.Child('searchbar')
-    searchbar_separator = Gtk.Template.Child('searchbar_separator')
-    searchentry = Gtk.Template.Child('searchentry')
+    stack = Gtk.Template.Child()
+    dates_box = Gtk.Template.Child()
+    searchbar = Gtk.Template.Child()
+    searchbar_separator = Gtk.Template.Child()
+    searchentry = Gtk.Template.Child()
 
     def __init__(self, window):
         Adw.NavigationPage.__init__(self)

@@ -544,16 +544,16 @@ class ChaptersList:
 class ChaptersListRow(Gtk.Box):
     __gtype_name__ = 'ChaptersListRow'
 
-    primary_hbox = Gtk.Template.Child('primary_hbox')
-    title_label = Gtk.Template.Child('title_label')
-    scanlators_label = Gtk.Template.Child('scanlators_label')
-    menubutton = Gtk.Template.Child('menubutton')
-    secondary_hbox = Gtk.Template.Child('secondary_hbox')
-    badge_label = Gtk.Template.Child('badge_label')
-    subtitle_label = Gtk.Template.Child('subtitle_label')
-    download_progress_progressbar = Gtk.Template.Child('download_progress_progressbar')
-    download_stop_button = Gtk.Template.Child('download_stop_button')
-    read_progress_label = Gtk.Template.Child('read_progress_label')
+    primary_hbox = Gtk.Template.Child()
+    title_label = Gtk.Template.Child()
+    scanlators_label = Gtk.Template.Child()
+    menubutton = Gtk.Template.Child()
+    secondary_hbox = Gtk.Template.Child()
+    badge_label = Gtk.Template.Child()
+    subtitle_label = Gtk.Template.Child()
+    download_progress_progressbar = Gtk.Template.Child()
+    download_stop_button = Gtk.Template.Child()
+    read_progress_label = Gtk.Template.Child()
 
     def __init__(self, card):
         Gtk.Box.__init__(self)

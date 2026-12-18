@@ -20,8 +20,8 @@ from komikku.utils import html_escape
 class PreferencesServerParamsSupPage(Adw.NavigationPage):
     __gtype_name__ = 'PreferencesServerParamsSubPage'
 
-    headerbar = Gtk.Template.Child('headerbar')
-    page = Gtk.Template.Child('page')
+    headerbar = Gtk.Template.Child()
+    page = Gtk.Template.Child()
 
     def __init__(self, data):
         Adw.NavigationPage.__init__(self)
@@ -260,7 +260,7 @@ class PreferencesServerParamsSupPage(Adw.NavigationPage):
 class PreferencesServersLanguagesSubPage(Adw.NavigationPage):
     __gtype_name__ = 'PreferencesServersLanguagesSubPage'
 
-    group = Gtk.Template.Child('group')
+    group = Gtk.Template.Child()
 
     def __init__(self, parent):
         Adw.NavigationPage.__init__(self)
@@ -306,7 +306,7 @@ class PreferencesServersLanguagesSubPage(Adw.NavigationPage):
 class PreferencesServersSettingsSubPage(Adw.NavigationPage):
     __gtype_name__ = 'PreferencesServersSettingsSubPage'
 
-    group = Gtk.Template.Child('group')
+    group = Gtk.Template.Child()
 
     def __init__(self, parent):
         Adw.NavigationPage.__init__(self)
