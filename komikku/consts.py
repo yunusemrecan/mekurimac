@@ -273,12 +273,17 @@ CREDITS = {
 
 RELEASE_NOTES = """
 <ul>
-    <li>[Reader] Double page view: Added `Offset Double Pages` setting</li>
-    <li>[Reader] Double page view: Added keyboard shortcuts</li>
-    <li>[Servers] Manga-Scantrad (FR): Update</li>
-    <li>[Servers] Mangalek (AR): Update</li>
-    <li>[Servers] Rncalation (ES): Update</li>
-    <li>[L10n] Updated  Chinese (Simplified), French, Korean, Russian and Ukrainian translations</li>
+    <li>[Reader] Fixed `Retry` button</li>
+    <li>[Servers] Anime-Sama (FR): Update</li>
+    <li>[Servers] Grise Bouille (FR): Update</li>
+    <li>[Servers] Hijala (AR): Disabled</li>
+    <li>[Servers] Hijala Scans (EN): Disabled</li>
+    <li>[Servers] JManga (JA): Update</li>
+    <li>[Servers] LelscanFR (FR): Update</li>
+    <li>[Servers] MangaFire (EN/ES/FR/JA/PT/pt_BR): Update</li>
+    <li>[Servers] MangaHere (EN): Update</li>
+    <li>[Servers] Mangas Origines (FR): Update</li>
+    <li>[L10n] Updated Korean and Ukrainian translations</li>
 </ul>
-<p>Happy reading.</p>
+<p>Enjoy holiday season and Happy reading.</p>
 """
