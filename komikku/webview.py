@@ -579,7 +579,7 @@ class Challenger:
         self.webview.close_page()
 
 
-def eval_js(code, uri=None, wait_ready=False):
+def eval_js(code, uri=None, wait_ready=False, wait_resolved=False):
     error = None
     res = None
     webview = Gio.Application.get_default().window.webview
@@ -589,7 +589,7 @@ def eval_js(code, uri=None, wait_ready=False):
             let count = 0;
             let intervalID = setInterval(() => {
                 if (count > 50) {
-                    document.title = 'ready';
+                    document.title = 'abort';
                     clearInterval(intervalID);
                     return;
                 }
@@ -605,7 +605,7 @@ def eval_js(code, uri=None, wait_ready=False):
         """ % code
 
     def load_page():
-        if not webview.load_page(uri=uri or 'about:blank'):
+        if not webview.load_page(uri=uri or 'about:blank', auto_load_images=False):
             return True
 
         webview.connect_webview_signal('load-changed', on_load_changed)
@@ -615,9 +615,6 @@ def eval_js(code, uri=None, wait_ready=False):
     def on_evaluate_javascript_finish(_webkit_webview, result, _user_data=None):
         nonlocal error
         nonlocal res
-
-        if wait_ready:
-            return
 
         try:
             js_result = webview.webkit_webview.evaluate_javascript_finish(result)
@@ -630,32 +627,42 @@ def eval_js(code, uri=None, wait_ready=False):
             if res is None:
                 error = 'Failed to eval JS code'
 
-        webview.close_page()
-
     def on_get_result_finish(_webkit_webview, result, _user_data=None):
         nonlocal error
         nonlocal res
 
-        js_result = webview.webkit_webview.evaluate_javascript_finish(result)
-        if js_result.is_string():
-            res = js_result.to_string()
+        try:
+            js_result = webview.webkit_webview.evaluate_javascript_finish(result)
+        except GLib.GError as e:
+            logger.error(e)
+            error = 'Failed to eval JS code'
+        else:
+            if js_result.is_string():
+                res = js_result.to_string()
 
-        if res is None:
-            error = 'Failed to execute JS code'
-        webview.close_page()
+            if res is None:
+                error = 'Failed to execute JS code'
 
     def on_load_changed(_webkit_webview, event):
         if event != WebKit.LoadEvent.FINISHED:
             return
 
-        webview.webkit_webview.evaluate_javascript(code, -1, None, None, None, on_evaluate_javascript_finish)
+        webview.webkit_webview.evaluate_javascript(
+            code, -1, None, None, None, on_evaluate_javascript_finish if not wait_ready else None
+        )
 
     def on_title_changed(_webkit_webview, _title):
         nonlocal error
 
         if webview.webkit_webview.props.title == 'ready':
-            # Everything we need has been loaded, we can retrieve page HTML
-            webview.webkit_webview.evaluate_javascript('window.eval_js_result', -1, None, None, None, on_get_result_finish)
+            # Everything we need has been loaded, we can eval JS result (wait_ready=True)
+            webview.webkit_webview.evaluate_javascript(
+                'window.eval_js_result', -1, None, None, None, on_get_result_finish if not wait_resolved else None
+            )
+
+        elif webview.webkit_webview.props.title == 'resolved':
+            # Code has been resolved, we can get result (wait_resolved=True)
+            webview.webkit_webview.evaluate_javascript('window.result', -1, None, None, None, on_get_result_finish)
 
         elif webview.webkit_webview.props.title == 'abort':
             error = 'Failed to execute JS code'
@@ -665,6 +672,8 @@ def eval_js(code, uri=None, wait_ready=False):
 
     while res is None and error is None:
         time.sleep(1)
+
+    webview.close_page()
 
     if error:
         logger.warning(error)
