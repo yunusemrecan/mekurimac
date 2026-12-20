@@ -2,18 +2,17 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Author: Valéry Febvre <vfebvre@easter-eggs.com>
 
-import base64
 import datetime
 from gettext import gettext as _
+import json
 import time
-from urllib.parse import urlparse
+from urllib.parse import urlencode
 
 from komikku.consts import DOWNLOAD_MAX_DELAY
 from komikku.servers import Server
 from komikku.utils import get_buffer_mime_type
-from komikku.utils import get_response_elapsed
 from komikku.utils import is_number
-from komikku.webview import CompleteChallenge
+from komikku.webview import eval_js
 
 LANGUAGES_CODES = {
     'en': 'en',
@@ -28,68 +27,47 @@ SEARCH_RESULTS_PAGES = 3
 SEARCH_RESULTS_PAGE_LIMIT = 30
 CHAPTERS_PAGE_LIMIT = 100
 
-VRF_STAGES = [
-    {
-        'table': base64.b64decode('yINlmUNho8VYJT+ibTIP+9ESiULpVEtMOoD6U6lRE0R/xwXo/Xp9NrUgC4cw/Lmo33vUyjUE40kUoEWIr/fxfNNcq2s79ShQ5NhNrFnJ4hXPwOu/SuXzIbuTQKGFvfm08E9jvCfqAtoDqvQq3dVWPQFmJjgvkISBeXY3BgANR+yVnjGbcxZ47d6kLNfZPIayTq3/YGySb1KuVZodWp/WGNAO5pfMcpaK53Hhs0allBszaMaxuouOwdxbwgxIw6YunSsXjI05Yi0j9j4eHKfSXR8Ifo/Od+8iamRfCXTyvm7NGRGYdcQ0ywcK/u6RXhrbcCm4t2eCtrDgQVecJGkQ+A=='),
-        'key': base64.b64decode('0Ec58JOY3uBzJK9m3zqIOpdlF7UFiax9DmA='),
-        'iv': 0x5A,
-    },
-    {
-        'table': base64.b64decode('IUFltCxD3Oc2cwCgkJffthaOg9cgPUb0LgW6H/VtfcF0kc5F25t+aWj6JH9VOhOaY0rAFdUxlDnl5BLNvwEJvQtP5qcw7vdb/K+chnbwnspSHT8mz5lqwz41TezG0hkO06FTjJZhsyNuFLDpD2ZZxQj/QIRcF90zpmQ7Byu483WsQqUE0C342HL+JXngRB6fRzxRyVTaKu83h7UYTJ0QMt6ixFh6S3F8gqkKwrGTL3jHNBsD45UnifK8+RGtishQV2K3rujLKEkiZxpr2dYcudFW4oFsDKhad3CLBvuyTqsCo4B7mL5IKQ1vXo/MOOvq1I1d8ar9X6Ttu5KF4fZgiA=='),
-        'key': base64.b64decode('AAdjb1iPY8CiDmq9H34tKTBF8a3oDQ=='),
-        'iv': 0x35,
-    },
-    {
-        'table': base64.b64decode('NQHlu1/wVO5EmkwQymF810qqY2xG1k2obcas4Z9mCsPEIFl9pRIjFxbJ7ybMHbBckT5Ton85E0FOeHezbh/mjlEYpmpnlXOS8dgrqeq2KfxImTh1YK9y0PeMNhzA1OQzSY9brYOJq/l2QnE/hwOeZIhPixVSKIUlDb5vLcH6RWKxkIEMuP0bDwIqQ71AJJaEaMJL7A6YtyIwoRT+L5v4aZzodN/0+3nOGsfblFjgxSfPzVDjNFeNl5P26+kEC/8AHgdrpAbt3hHz3HrRN1Y6e+JHgF7ncFWnoF0y3THL1S71WgWGCa6KtSzTCCG58n68nTyj2T3Sshk7utqCtMi/ZQ=='),
-        'key': base64.b64decode('DELOJgPsVaCcblDtTGMdHzM='),
-        'iv': 0xBA,
-    },
-]
+
+def api_get(url, api_url, params=None):
+    # API requests are signed and responses encrypted by an obfuscated module
+    # Run its own axios instance
+
+    if params:
+        api_url += '?' + urlencode(params, doseq=True)
+    js_code = """
+        (function() {
+            (async () => {
+                let polyfill = [...document.querySelectorAll('link[rel=modulepreload]')]
+                    .map((link) => link.href)
+                    .find((url) => /\\/polyfill-[^/]+\\.js$/.test(url));
+                if (!polyfill) throw new Error('polyfill script URL not found');
+                let m = await import(polyfill);
+                let api = m.c.create({ baseURL: '/api/v2', withCredentials: true, headers: { Accept: 'application/json' } });
+                api.interceptors.request.use((config) => m.a(config, (c) => api.getUri(c)));
+                api.interceptors.response.use((response) => m.r(response));
+                let results = await Promise.all(['%s'].map((path) => api.get(path).then(
+                    (response) => ({ status: response.status, data: response.data }),
+                    (e) => ({ status: e?.response?.status ?? 0, data: e?.response?.data ?? null, error: String(e?.message ?? e) }),
+                )));
+                window.result = JSON.stringify({results});
+                document.title = 'resolved';
+            })().catch((e) => {window.result = JSON.stringify({e}); document.title = 'resolved';});
+        })();
+    """
+    try:
+        return json.loads(eval_js(js_code % api_url, uri=url, wait_ready=True, wait_resolved=True))
+    except Exception:
+        return None
 
 
 def convert_old_slug(slug):
     # Old format: slug.hid
-    # New format: hid-slug
+    # New format: id-slug
     if '.' in slug:
-        slug, hid = slug.split('.')
-        slug = f'{hid}:{slug}'
+        slug, id_ = slug.split('.')
+        slug = f'{id_}:{slug}'
 
     return slug if ':' in slug else None
-
-
-def compute_vrf(url, params):
-    def encrypt_stage(data, table, key, iv):
-        key_size = len(key)
-        prev = iv
-
-        out = b''
-        for index, value in enumerate(data):
-            prev = table[(value ^ key[index % key_size] ^ prev) & 0xFF] & 0xFF
-            out += prev.to_bytes()
-
-        return out
-
-    new_params = []
-    if params:
-        params = dict(sorted(params.items()))
-        for name in params.keys():
-            if name.endswith('[]'):
-                for index, value in enumerate(params[name]):
-                    new_name = name.replace('[]', f'[{index}]')
-                    new_params.append(f'{new_name}={value}')
-            else:
-                new_params.append(f'{name}={params[name]}')
-
-    data = urlparse(url).path.replace('/api', '')
-    if new_params:
-        data += '?'
-        data += '&'.join(new_params)
-
-    data = data.encode()
-    for stage in VRF_STAGES:
-        data = encrypt_stage(data, stage['table'], stage['key'], stage['iv'])
-
-    return base64.b64encode(data, altchars=b'-_').rstrip(b'=')
 
 
 class Mangafire(Server):
@@ -97,25 +75,23 @@ class Mangafire(Server):
     name = 'MangaFire'
     lang = 'en'
 
-    has_cf = True
     is_nsfw = True
 
     base_url = 'https://mangafire.to'
-    logo_url = base_url + '/assets/mangafire/logo-sm.png'
+    logo_url = base_url + '/images/icons/favicon.ico'
 
     search_url = base_url + '/browse'
     manga_url = base_url + '/title/{0}'
-    chapter_url = base_url + 'title/{0}/chapter/{1}'
 
-    api_url = base_url + '/api'
+    api_url = base_url + '/api/v2'
     api_search_url = api_url + '/titles'
-    api_manga_url = api_url + '/titles/{0}'  # hid
-    api_chapters_url = api_url + '/titles/{0}/chapters'  # hid
+    api_manga_url = api_url + '/titles/{0}'  # id
+    api_chapters_url = api_url + '/titles/{0}/chapters'  # id
     api_chapter_url = api_url + '/chapters/{0}'
 
     filters = [
         {
-            'key': 'content_rating',
+            'key': 'content_ratings',
             'type': 'select',
             'name': _('Content Rating'),
             'description': _('Filter by Content Rating'),
@@ -141,19 +117,6 @@ class Mangafire(Server):
             ]
         },
         {
-            'key': 'demographics',
-            'type': 'select',
-            'name': _('Demographics'),
-            'description': _('Filter by Publication Demographics'),
-            'value_type': 'multiple',
-            'options': [
-                {'key': 'josei', 'name': _('Josei'), 'default': False},
-                {'key': 'seinen', 'name': _('Seinen'), 'default': False},
-                {'key': 'shoujo', 'name': _('Shoujo'), 'default': False},
-                {'key': 'shounen', 'name': _('Shounen'), 'default': False},
-            ]
-        },
-        {
             'key': 'statuses',
             'type': 'select',
             'name': _('Statuses'),
@@ -175,7 +138,6 @@ class Mangafire(Server):
     def __init__(self):
         self.session = None
 
-    @CompleteChallenge()
     def get_manga_data(self, initial_data):
         """
         Returns manga data using API
@@ -191,24 +153,14 @@ class Mangafire(Server):
                 # Invalid/obsolete slug
                 return None
 
-        hid, slug = initial_data['slug'].split(':')
-        url = self.api_manga_url.format(hid)
+        id_, slug = initial_data['slug'].split(':')
 
-        r = self.session_get(
-            url,
-            params={
-                'vrf': compute_vrf(url, None),
-            },
-            headers={
-                'Accept': 'application/json',
-                'Referer': self.get_manga_url(initial_data['slug'], None),
-                'X-Requested-With': 'XMLHttpRequest',
-            }
-        )
-        if r.status_code != 200:
+        url = self.api_manga_url.format(id_)
+        result = api_get(self.get_manga_url(initial_data['slug'], None), url)
+        if result.get('error') or result['results'][0]['status'] != 200:
             return None
 
-        resp_data = r.json()['data']
+        resp_data = result['results'][0]['data']['data']
 
         data = initial_data.copy()
         data.update({
@@ -227,9 +179,9 @@ class Mangafire(Server):
             data['cover'] = resp_data['poster']['medium']
 
         for author in resp_data.get('authors', []):
-            data['authors'].append(author['title'])
+            data['authors'].append(author['name'])
         for artist in resp_data.get('artists', []):
-            artist = artist['title']
+            artist = artist['name']
             if artist not in data['authors']:
                 data['authors'].append(artist.strip())
 
@@ -243,13 +195,15 @@ class Mangafire(Server):
             data['status'] = 'suspended'
 
         for genre in resp_data.get('genres', []):
-            data['genres'].append(genre['title'])
+            data['genres'].append(genre['name'])
         for demographic in resp_data.get('demographics', []):
-            data['genres'].append(demographic['title'])
+            data['genres'].append(demographic['name'])
+        for theme in resp_data.get('themes', []):
+            data['genres'].append(theme['name'])
         if type_ := resp_data.get('type'):
             data['genres'].append(type_)
 
-        if synopsis := resp_data.get('synopsisHtml'):
+        if synopsis := resp_data.get('synopsis_html'):
             synopsis = synopsis.replace('<br>', '')
             synopsis = synopsis.replace('target="_blank"', '')
             synopsis = synopsis.replace('rel="noopener noreferrer"', '')
@@ -259,7 +213,6 @@ class Mangafire(Server):
 
         return data
 
-    @CompleteChallenge()
     def get_manga_chapter_data(self, manga_slug, manga_name, chapter_slug, chapter_url):
         """
         Returns chapter data using API
@@ -267,25 +220,16 @@ class Mangafire(Server):
         Currently, only pages are expected.
         """
         url = self.api_chapter_url.format(chapter_slug)
-
-        r = self.session_get(
-            url,
-            params={
-                'vrf': compute_vrf(url, None),
-            },
-            headers={
-                'Accept': 'application/json',
-                'Referer': self.chapter_url.format(manga_slug.replace(':', '-'), chapter_slug),
-                'X-Requested-With': 'XMLHttpRequest',
-            }
-        )
-        if r.status_code != 200:
+        result = api_get(self.get_manga_url(manga_slug, None), url)
+        if result.get('error') or result['results'][0]['status'] != 200:
             return None
+
+        resp_data = result['results'][0]['data']
 
         data = {
             'pages': [],
         }
-        for index, page in enumerate(r.json()['data']['pages'], start=1):
+        for index, page in enumerate(resp_data['data']['pages']['items'], start=1):
             data['pages'].append({
                 'slug': None,
                 'image': page['url'],
@@ -298,32 +242,24 @@ class Mangafire(Server):
         if chapters is None:
             chapters = []
 
-        hid, _slug = slug.split(':')
-        url = self.api_chapters_url.format(hid)
+        id_, _slug = slug.split(':')
+
+        url = self.api_chapters_url.format(id_)
         params = {
             'language': LANGUAGES_CODES[self.lang],
             'order': 'desc',
             'page': page,
             'limit': CHAPTERS_PAGE_LIMIT,
+            'with_total': 1,
         }
-        params['vrf'] = compute_vrf(url, params)
-
-        r = self.session_get(
-            url,
-            params=params,
-            headers={
-                'Accept': 'application/json',
-                'Referer': self.get_manga_url(slug, None),
-                'X-Requested-With': 'XMLHttpRequest',
-            }
-        )
-        if r.status_code != 200:
+        result = api_get(self.get_manga_url(slug, None), url, params)
+        if result.get('error') or result['results'][0]['status'] != 200:
             return None
 
-        rtime = get_response_elapsed(r)
-        resp_data = r.json()
+        resp_data = result['results'][0]['data']
+        rtime = .25
 
-        for chapter in resp_data['items']:
+        for chapter in resp_data['data']:
             title = []
             if num := chapter.get('number'):
                 title.append(f'Ch. {num}')
@@ -336,10 +272,10 @@ class Mangafire(Server):
                 'title': ' '.join(title),
                 'scanlators': [type_] if type_ else None,
                 'num': num if is_number(num) else None,
-                'date': datetime.datetime.fromtimestamp(chapter['createdAt']).date(),
+                'date': datetime.datetime.fromtimestamp(chapter['created_at']).date(),
             })
 
-        if resp_data['meta']['hasNext']:
+        if resp_data['meta']['has_more']:
             if rtime:
                 time.sleep(min(rtime * 4, DOWNLOAD_MAX_DELAY))
 
@@ -377,52 +313,40 @@ class Mangafire(Server):
         slug = slug.replace(':', '-')
         return self.manga_url.format(slug)
 
-    def get_manga_list(self, term=None, content_rating=None, types=None, demographics=None, statuses=None, orderby=None):
+    def get_manga_list(self, term=None, content_ratings=None, types=None, statuses=None, orderby=None):
         def get_page(page):
             params = {}
             if term:
                 params['keyword'] = term
 
-            if content_rating:
-                params['content_rating[]'] = content_rating
+            if content_ratings:
+                params['content_ratings[]'] = content_ratings
             if types:
                 params['types[]'] = types
-            if demographics:
-                params['demographics[]'] = demographics
             if statuses:
                 params['statuses[]'] = statuses
 
             if orderby == 'popular':
-                params['order[trending]'] = 'desc'
+                params['order[views_30d]'] = 'desc'
             elif orderby == 'latest':
                 params['order[chapter_updated_at]'] = 'desc'
             else:
                 params['order[relevance]'] = 'desc'
 
             params.update({
+                'languages[]': [LANGUAGES_CODES[self.lang]],
                 'page': page,
                 'limit': SEARCH_RESULTS_PAGE_LIMIT,
+                'with_total': 1,
             })
 
-            params['vrf'] = compute_vrf(self.api_search_url, params)
-
-            r = self.session_get(
-                self.api_search_url,
-                params=params,
-                headers={
-                    'Accept': 'application/json',
-                    'Referer': self.search_url,
-                    'X-Requested-With': 'XMLHttpRequest',
-                }
-            )
-            if r.status_code != 200:
+            result = api_get(self.search_url, self.api_search_url, params)
+            if result.get('error') or result['results'][0]['status'] != 200:
                 return [], False, None
 
-            resp_data = r.json()
+            more = result['results'][0]['data']['meta']['has_more'] and page < SEARCH_RESULTS_PAGES
 
-            more = resp_data['meta']['hasNext'] and page < SEARCH_RESULTS_PAGES
-
-            return resp_data['items'], more, get_response_elapsed(r)
+            return result['results'][0]['data']['data'], more, .25
 
         results = []
         delay = None
@@ -435,10 +359,10 @@ class Mangafire(Server):
             items, more, rtime = get_page(page)
             for item in items:
                 results.append({
-                    'slug': f'{item["hid"]}:{item["slug"]}',  # noqa
+                    'slug': f'{item["id"]}:{item["slug"]}',  # noqa
                     'name': item['title'],
                     'cover': item['poster']['medium'],
-                    'last_chapter': item.get('latestChapter'),
+                    'last_chapter': item.get('latest_chapter'),
                 })
 
             delay = min(rtime * 4, DOWNLOAD_MAX_DELAY) if rtime else None
@@ -446,22 +370,19 @@ class Mangafire(Server):
 
         return results
 
-    @CompleteChallenge()
-    def get_latest_updates(self, content_rating=None, types=None, demographics=None, statuses=None):
+    def get_latest_updates(self, content_ratings=None, types=None, statuses=None):
         return self.get_manga_list(
-            content_rating=content_rating, types=types, demographics=demographics, statuses=statuses, orderby='latest'
+            content_ratings=content_ratings, types=types, statuses=statuses, orderby='latest'
         )
 
-    @CompleteChallenge()
-    def get_most_populars(self, content_rating=None, types=None, demographics=None, statuses=None):
+    def get_most_populars(self, content_ratings=None, types=None, statuses=None):
         return self.get_manga_list(
-            content_rating=content_rating, types=types, demographics=demographics, statuses=statuses, orderby='popular'
+            content_ratings=content_ratings, types=types, statuses=statuses, orderby='popular'
         )
 
-    @CompleteChallenge()
-    def search(self, term, content_rating=None, types=None, demographics=None, statuses=None):
+    def search(self, term, content_ratings=None, types=None, statuses=None):
         return self.get_manga_list(
-            term=term, content_rating=content_rating, types=types, demographics=demographics, statuses=statuses
+            term=term, content_ratings=content_ratings, types=types, statuses=statuses
         )
 
 
