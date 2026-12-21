@@ -66,7 +66,7 @@ class Comichubfree(Server):
 
         soup = BeautifulSoup(r.text, 'lxml')
 
-        data['name'] = soup.select_one('.breadcrumb li:last-child span[itemprop="name"]').text.strip()
+        data['name'] = soup.select_one('.breadcrumb li:last-child a').text.strip()
         data['cover'] = soup.select_one('.movie-image img').get('data-src')
 
         for element in soup.select('.movie-dl dd.status'):
@@ -148,8 +148,9 @@ class Comichubfree(Server):
             pages=[],
         )
         for index, img_element in enumerate(soup.select('.chapter-container .page-chapter img')):
+            url = img_element.get('data-src') or img_element.get('src')
             data['pages'].append(dict(
-                image=img_element.get('data-src').strip(),
+                image=url,
                 slug=None,
                 index=index + 1,
             ))
