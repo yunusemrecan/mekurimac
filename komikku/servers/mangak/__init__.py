@@ -237,7 +237,7 @@ class Mangak(Server):
         if script_element := soup.select_one('script#__NEXT_DATA__'):
             script = script_element.string
             if script:
-                images = json.loads(script)['props']['pageProps']['initialChapter']['images']
+                images = json.loads(script)['props']['pageProps']['initialChapter']['pages']
 
         if images is None:
             return None
@@ -248,7 +248,7 @@ class Mangak(Server):
         for index, image in enumerate(images, start=1):
             data['pages'].append(dict(
                 slug=None,
-                image=image,
+                image=image['url'],
                 index=index,
             ))
 
