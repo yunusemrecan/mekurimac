@@ -19,11 +19,11 @@ class Zerobyway(Server):
     name = 'zero搬运网'
     lang = 'zh_Hans'
 
-    base_url = 'https://www.zerobywai.com'
+    base_url = 'https://www.zerobyw33.com'
     logo_url = base_url + '/favicon.ico'
-    search_url = base_url + '/pc/pc.php'
-    manga_url = base_url + '/pc/manga_pc.php?kuid={0}'
-    chapter_url = base_url + '/pc/manga_read_pc.php?zjid={0}'
+    search_url = base_url + '/pc/pc/'
+    manga_url = base_url + '/pc/details/?kuid={0}'
+    chapter_url = base_url + '/pc/view/index.php?zjid={0}'
 
     filters = [
         {
@@ -99,11 +99,8 @@ class Zerobyway(Server):
             data['synopsis'] = element.text.strip()
 
         # Chapters
-        for element in soup.select('main > div:nth-child(2) a'):
+        for element in soup.select('.grid a'):
             url = element.get('href')
-            if 'manga_read_pc' not in url:
-                continue
-
             slug = parse_qs(urlparse(url).query)['zjid'][0]
             num = element.text.strip()
             data['chapters'].append({
@@ -191,7 +188,7 @@ class Zerobyway(Server):
             slug = parse_qs(urlparse(element.get('href')).query)['kuid'][0]
             img_element = element.select_one('img')
             if last_chapter_element := element.select_one('p'):
-                last_chapter = last_chapter_element.text.split('第')[1][:-1]
+                last_chapter = last_chapter_element.text.split('话')[0].split('-')[-1]
             else:
                 last_chapter = None
 
