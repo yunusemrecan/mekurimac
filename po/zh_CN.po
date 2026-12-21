@@ -5,13 +5,14 @@
 # Inaha <sakuovds@gmail.com>, 2023.
 # LS-Shandong <ls-shandong@outlook.com>, 2025.
 # xiezhihai <xiezhihai@users.noreply.hosted.weblate.org>, 2026.
+# Valéry Febvre <valos@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-12 01:37+0100\n"
-"PO-Revision-Date: 2026-12-11 13:51+0000\n"
-"Last-Translator: xiezhihai <xiezhihai@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-21 20:09+0000\n"
+"Last-Translator: Valéry Febvre <valos@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/komikku/main/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -19,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-Bookmarks: -1,118,-1,-1,-1,-1,-1,-1,-1,-1\n"
 
 #: ../data/info.febvre.Komikku.desktop.in:2
@@ -38,7 +39,7 @@ msgstr ""
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:11
 msgid "Discover and read manga & comics"
-msgstr "发现并阅读漫画&连环画"
+msgstr "发现并阅读漫画&amp;连环画"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:13
 msgid ""
