@@ -19,9 +19,8 @@
 # Hunlight Scans [EN] (disabled)
 # Leomanga [ES]
 # Leviatanscans [EN] (disabled)
-# Lovers Toon [pt_BR]
+# Lovers Toon [pt_BR] (disabled)
 # Manga-Scantrad [FR]
-# Mangas Origines [FR]
 # MangaWeebs [EN] (disabled)
 # Manhuaus [EN]
 # Manhwa Hentai [EN] (disabled)
@@ -229,7 +228,7 @@ class Madara(Server):
                     headers={
                         'Origin': self.base_url,
                         'Referer': self.manga_url.format(data['slug']),
-                        'X-rRquested-With': 'XMLHttpRequest',
+                        'X-Requested-With': 'XMLHttpRequest',
                     }
                 )
 
