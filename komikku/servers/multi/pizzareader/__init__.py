@@ -40,17 +40,17 @@ class PizzaReader(Server):
         resp_data = r.json()['comic']
 
         data = initial_data.copy()
-        data.update(dict(
-            name=resp_data['title'],
-            cover=resp_data['thumbnail_small'],
-            authors=[],
-            scanlators=[],  # not available
-            genres=[],
-            status=None,
-            synopsis=resp_data['description'],
-            chapters=[],
-            server_id=self.id,
-        ))
+        data.update({
+            'name': resp_data['title'],
+            'cover': resp_data['thumbnail_small'],
+            'authors': [],
+            'scanlators': [],  # not available
+            'genres': [],
+            'status': None,
+            'synopsis': resp_data['description'],
+            'chapters': [],
+            'server_id': self.id,
+        })
 
         if resp_data['author']:
             data['authors'].append(resp_data['author'])
@@ -59,23 +59,26 @@ class PizzaReader(Server):
 
         for genre in resp_data['genres']:
             data['genres'] += genre['name'].split(' - ')
+        if target := resp_data.get('target'):
+            if target not in data['genres']:
+                data['genres'].append(target)
 
-        if resp_data['status'].lower().startswith(('in corso', 'on going')):
+        if resp_data['status'].lower().startswith(('en cours', 'in corso', 'on going')):
             data['status'] = 'ongoing'
         else:
             data['status'] = 'complete'
 
         # Chapters
         for chapter in reversed(resp_data['chapters']):
-            data['chapters'].append(dict(
-                slug=chapter['slug_lang_vol_ch_sub'],
-                url=chapter['url'],
-                title=chapter['full_title'],
-                num=chapter['chapter'],
-                num_volume=chapter['volume'],
-                scanlators=[team['name'] for team in chapter['teams'] if team],
-                date=convert_date_string(chapter['published_on'].split('T')[0], format='%Y-%m-%d'),
-            ))
+            data['chapters'].append({
+                'slug': chapter['slug_lang_vol_ch_sub'],
+                'url': chapter['url'],
+                'title': chapter['full_title'],
+                'num': chapter['chapter'],
+                'num_volume': chapter['volume'],
+                'scanlators': [team['name'] for team in chapter['teams'] if team],
+                'date': convert_date_string(chapter['published_on'].split('T')[0], format='%Y-%m-%d'),
+            })
 
         return data
 
@@ -84,14 +87,14 @@ class PizzaReader(Server):
         if r.status_code != 200:
             return None
 
-        data = dict(
-            pages=[],
-        )
+        data = {
+            'pages': [],
+        }
         for url in r.json()['chapter']['pages']:
-            data['pages'].append(dict(
-                slug=None,
-                image=url,
-            ))
+            data['pages'].append({
+                'slug': None,
+                'image': url,
+            })
 
         return data
 
@@ -107,11 +110,11 @@ class PizzaReader(Server):
         if not mime_type.startswith('image'):
             return None
 
-        return dict(
-            buffer=r.content,
-            mime_type=mime_type,
-            name=page['image'].split('?')[0].split('/')[-1],
-        )
+        return {
+            'buffer': r.content,
+            'mime_type': mime_type,
+            'name': page['image'].split('?')[0].split('/')[-1],
+        }
 
     def get_manga_url(self, slug, url):
         """
@@ -128,12 +131,12 @@ class PizzaReader(Server):
 
         results = []
         for item in sorted(resp_data['comics'], key=lambda m: m['updated_at'], reverse=True):
-            results.append(dict(
-                slug=item['slug'],
-                name=item['title'],
-                cover=item['thumbnail_small'],
-                last_chapter=item['last_chapter']['full_title'] if item['last_chapter'] else None,
-            ))
+            results.append({
+                'slug': item['slug'],
+                'name': item['title'],
+                'cover': item['thumbnail_small'],
+                'last_chapter': item['last_chapter']['full_title'] if item['last_chapter'] else None,
+            })
 
         return results
 
@@ -146,12 +149,12 @@ class PizzaReader(Server):
 
         results = []
         for item in sorted(resp_data['comics'], key=lambda m: m['views'], reverse=True):
-            results.append(dict(
-                slug=item['slug'],
-                name=item['title'],
-                cover=item['thumbnail_small'],
-                last_chapter=item['last_chapter']['full_title'] if item['last_chapter'] else None,
-            ))
+            results.append({
+                'slug': item['slug'],
+                'name': item['title'],
+                'cover': item['thumbnail_small'],
+                'last_chapter': item['last_chapter']['full_title'] if item['last_chapter'] else None,
+            })
 
         return results
 
@@ -164,11 +167,11 @@ class PizzaReader(Server):
 
         results = []
         for item in resp_data['comics']:
-            results.append(dict(
-                slug=item['slug'],
-                name=item['title'],
-                cover=item['thumbnail_small'],
-                last_chapter=item['last_chapter']['full_title'] if item['last_chapter'] else None,
-            ))
+            results.append({
+                'slug': item['slug'],
+                'name': item['title'],
+                'cover': item['thumbnail_small'],
+                'last_chapter': item['last_chapter']['full_title'] if item['last_chapter'] else None,
+            })
 
         return results
