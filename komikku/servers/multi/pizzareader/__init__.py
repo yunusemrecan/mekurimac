@@ -45,7 +45,7 @@ class PizzaReader(Server):
             cover=resp_data['thumbnail_small'],
             authors=[],
             scanlators=[],  # not available
-            genres=[genre['name'] for genre in resp_data['genres']],
+            genres=[],
             status=None,
             synopsis=resp_data['description'],
             chapters=[],
@@ -56,6 +56,9 @@ class PizzaReader(Server):
             data['authors'].append(resp_data['author'])
         if resp_data['artist'] and resp_data['artist'] not in data['authors']:
             data['authors'].append(resp_data['artist'])
+
+        for genre in resp_data['genres']:
+            data['genres'] += genre['name'].split(' - ')
 
         if resp_data['status'].lower().startswith(('in corso', 'on going')):
             data['status'] = 'ongoing'
