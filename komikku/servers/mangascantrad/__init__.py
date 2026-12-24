@@ -11,9 +11,10 @@ class Mangascantrad(Madara):
     lang = 'fr'
     is_nsfw = True
 
-    has_cf = True
-
     date_format = None
 
     base_url = 'https://manga-scantrad.com'
+    logo_url = base_url + '/wp-content/uploads/2020/03/manga-scantrad-logo-2-150x150.png'
     chapters_url = base_url + '/manga/{0}/ajax/chapters/'
+
+    images_src_attr = 'data-mst-reader-src'
