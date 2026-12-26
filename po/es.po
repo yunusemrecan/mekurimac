@@ -8,21 +8,22 @@
 # Klauss <lukasfigueroa.09@gmail.com>, 2025.
 # Champiñon Traductor <300458929+champinondev-lab@users.noreply.github.com>, 2026.
 # Libre <6n0n1m0s@proton.me>, 2026.
+# thorin <thorin@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Komikku 0.30.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-12 01:37+0100\n"
-"PO-Revision-Date: 2026-07-20 17:01+0000\n"
-"Last-Translator: Libre <6n0n1m0s@proton.me>\n"
-"Language-Team: Spanish <https://hosted.weblate.org/projects/komikku/main/es/"
-">\n"
+"PO-Revision-Date: 2026-12-26 20:33+0000\n"
+"Last-Translator: thorin <thorin@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Spanish <https://hosted.weblate.org/projects/komikku/main/es/>"
+"\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../data/info.febvre.Komikku.desktop.in:2
 msgid "@prettyname@"
@@ -68,7 +69,7 @@ msgstr "Modos de lectura RTL, LTR, vertical y Webtoon"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:20
 msgid "Double page view"
-msgstr ""
+msgstr "Vista de doble página"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:21
 msgid ""
@@ -185,7 +186,7 @@ msgstr "La página del lector"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:92
 msgid "The Reader double page view"
-msgstr ""
+msgstr "Vista de doble página del lector"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:96
 msgid "The Reader page in mobile format"
@@ -193,7 +194,7 @@ msgstr "La página del lector en formato móvil"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:100
 msgid "The Reader page with the OCR Translator in use"
-msgstr ""
+msgstr "La página del lector con el traductor OCR en funcionamiento"
 
 #: ../data/info.febvre.Komikku.metainfo.xml.in.in:104
 msgid "The Category editor page in mobile format"
@@ -328,7 +329,7 @@ msgstr "Buscar por nombre, servidor o género"
 #: ../data/ui/library.blp:113
 msgctxt "Library: verb"
 msgid "Update"
-msgstr ""
+msgstr "Actualizar"
 
 #: ../data/ui/library.blp:202
 msgid "Discover Comics"
@@ -502,7 +503,7 @@ msgstr "Portada desenfocada"
 
 #: ../data/ui/preferences.blp:101
 msgid "Notifications"
-msgstr ""
+msgstr "Notificaciones"
 
 #: ../data/ui/preferences.blp:104
 msgid "Desktop Notifications"
@@ -561,7 +562,7 @@ msgstr "Número de capítulos recientes y no leídos"
 #: ../data/ui/preferences.blp:207
 msgctxt "Settings: noun"
 msgid "Update"
-msgstr ""
+msgstr "Actualizar"
 
 #: ../data/ui/preferences.blp:210
 msgid "Update at Startup"
@@ -704,11 +705,11 @@ msgstr "Tipo de escalado para adaptar la imagen"
 
 #: ../data/ui/preferences.blp:344
 msgid "Double Page"
-msgstr ""
+msgstr "Doble página"
 
 #: ../data/ui/preferences.blp:345
 msgid "Use two pages side by side view"
-msgstr ""
+msgstr "Usar dos páginas, vista de lado a lado"
 
 #: ../data/ui/preferences.blp:349
 msgid "Landscape Pages Zoom"
@@ -739,11 +740,13 @@ msgstr ""
 
 #: ../data/ui/preferences.blp:359 ../data/ui/reader_settings.blp:48
 msgid "Borders Cropping Threshold"
-msgstr ""
+msgstr "Umbral de recorte de bordes"
 
 #: ../data/ui/preferences.blp:360 ../data/ui/reader_settings.blp:49
 msgid "Control which pixels are classified as 'white' during borders detection"
 msgstr ""
+"Controlar qué píxeles se clasifican como \"blancos\" durante la detección de "
+"bordes"
 
 #: ../data/ui/preferences.blp:365 ../data/ui/shortcuts.blp:98
 #: ../data/ui/shortcuts.blp:104
@@ -786,27 +789,27 @@ msgstr "Multiplicador de la sensibilidad de desplazamiento"
 
 #: ../data/ui/preferences.blp:415 ../data/ui/reader_settings.blp:59
 msgid "OCR Translator"
-msgstr ""
+msgstr "Traductor OCR"
 
 #: ../data/ui/preferences.blp:418 ../data/ui/reader_settings.blp:62
 msgid "OCR Language"
-msgstr ""
+msgstr "Idioma OCR"
 
 #: ../data/ui/preferences.blp:419
 msgid "Default language to use for OCR text recognitions"
-msgstr ""
+msgstr "Idioma predeterminado para el reconocimiento de texto mediante OCR"
 
 #: ../data/ui/preferences.blp:423
 msgid "Translator"
-msgstr ""
+msgstr "Traductor"
 
 #: ../data/ui/preferences.blp:424
 msgid "Service to use for translations"
-msgstr ""
+msgstr "Servicio que se utilizará para las traducciones"
 
 #: ../data/ui/preferences.blp:435
 msgid "Edit Translator Settings"
-msgstr ""
+msgstr "Editar la configuración del traductor"
 
 #: ../data/ui/preferences.blp:447
 msgid "Advanced"
@@ -924,35 +927,37 @@ msgstr "Idiomas de los servidores"
 #: ../data/ui/preferences_translator_params.blp:10
 #: ../data/ui/preferences_translator_params.blp:16
 msgid "Translator Settings"
-msgstr ""
+msgstr "Ajustes del traductor"
 
 #: ../data/ui/preferences_translator_params.blp:22
 msgid "Service"
-msgstr ""
+msgstr "Servicio"
 
 #: ../data/ui/preferences_translator_params.blp:27
 msgid "Instance URL"
-msgstr ""
+msgstr "URL de la instancia"
 
 #: ../data/ui/preferences_translator_params.blp:36
 msgid "API Key"
-msgstr ""
+msgstr "Key API"
 
 #: ../data/ui/preferences_translator_params.blp:56
 msgid "Validate"
-msgstr ""
+msgstr "Validar"
 
 #: ../data/ui/preferences_translator_params.blp:69
 msgid "Behavior"
-msgstr ""
+msgstr "Comportamiento"
 
 #: ../data/ui/preferences_translator_params.blp:72
 msgid "Translator Language"
-msgstr ""
+msgstr "Idioma de la traducción"
 
 #: ../data/ui/preferences_translator_params.blp:73
 msgid "Default language to use as target language for translations"
 msgstr ""
+"Idioma predeterminado que se utilizará como idioma de destino para las "
+"traducciones"
 
 #: ../data/ui/reader.blp:27
 msgid "Back"
@@ -964,35 +969,35 @@ msgstr "Conmutar el modo de pantalla completa"
 
 #: ../data/ui/reader.blp:47
 msgid "Toggle OCR Translator"
-msgstr ""
+msgstr "Activar/desactivar el traductor OCR"
 
 #: ../data/ui/reader.blp:104 ../data/ui/reader.blp:158
 msgid "Copy"
-msgstr ""
+msgstr "Copiar"
 
 #: ../data/ui/reader.blp:122
 msgid "Translate"
-msgstr ""
+msgstr "Traducir"
 
 #: ../data/ui/reader_settings.blp:9
 msgid "Reader Settings"
-msgstr ""
+msgstr "Ajustes del lector"
 
 #: ../data/ui/reader_settings.blp:14
 msgid "Custom"
-msgstr ""
+msgstr "Personalizado"
 
 #: ../data/ui/reader_settings.blp:18
 msgid "Pages"
-msgstr ""
+msgstr "Páginas"
 
 #: ../data/ui/reader_settings.blp:33
 msgid "Offset Double Pages"
-msgstr ""
+msgstr "Páginas dobles con sangría"
 
 #: ../data/ui/reader_settings.blp:34
 msgid "Offset double spreads by one page"
-msgstr ""
+msgstr "Desplazar las páginas dobles una página"
 
 #: ../data/ui/reader_settings.blp:38
 msgid "Zoom Landscape Pages"
@@ -1004,7 +1009,7 @@ msgstr "Ajustar bordes"
 
 #: ../data/ui/reader_settings.blp:44
 msgid "Crop white borders of pages"
-msgstr ""
+msgstr "Recortar los bordes blancos de las páginas"
 
 #: ../data/ui/reader_settings.blp:53
 msgid "Hide Page Numbering"
@@ -1033,12 +1038,12 @@ msgstr "Salir"
 #: ../data/ui/shortcuts.blp:29
 msgctxt "Shortcut window description"
 msgid "Explorer"
-msgstr ""
+msgstr "Explorador"
 
 #: ../data/ui/shortcuts.blp:32
 msgctxt "Shortcut window description"
 msgid "Search For Servers"
-msgstr ""
+msgstr "Buscar servidores"
 
 #: ../data/ui/shortcuts.blp:38
 msgctxt "Shortcut window description"
@@ -1128,17 +1133,17 @@ msgstr "Restablecer zoom"
 #: ../data/ui/shortcuts.blp:128
 msgctxt "Shortcut window description"
 msgid "Toggle Double Page View"
-msgstr ""
+msgstr "Activar/desactivar la vista de doble página"
 
 #: ../data/ui/shortcuts.blp:133
 msgctxt "Shortcut window description"
 msgid "Toggle Double Pages Offset"
-msgstr ""
+msgstr "Activar/desactivar el desplazamiento de las páginas dobles"
 
 #: ../data/ui/shortcuts.blp:140
 msgctxt "Shortcut window description"
 msgid "Toggle OCR Translator"
-msgstr ""
+msgstr "Activar/desactivar el traductor OCR"
 
 #: ../data/ui/shortcuts.blp:147
 msgctxt "Shortcut window description"
@@ -1163,7 +1168,7 @@ msgstr "Seleccionar todas las descargas"
 #: ../data/ui/shortcuts.blp:169
 msgctxt "Shortcut window description"
 msgid "History"
-msgstr ""
+msgstr "Historial"
 
 #: ../data/ui/support.blp:10 ../data/ui/support.blp:16
 msgid "Support Development"
@@ -1473,6 +1478,8 @@ msgid ""
 "The chapter numbers are unknown. Automatic synchronization of reading "
 "progress is not possible."
 msgstr ""
+"Se desconocen los números de los capítulos. No es posible sincronizar "
+"automáticamente el progreso de la lectura."
 
 #: ../komikku/card/tracking.py:195
 msgid "Track"
@@ -2110,16 +2117,16 @@ msgstr ""
 
 #: ../komikku/preferences/__init__.py:746
 msgid "Invalid instance URL"
-msgstr ""
+msgstr "URL de instancia no válida"
 
 #: ../komikku/preferences/__init__.py:748
 #: ../komikku/preferences/__init__.py:762
 msgid "Unavailable service"
-msgstr ""
+msgstr "Servicio no disponible"
 
 #: ../komikku/preferences/__init__.py:760
 msgid "Invalid API key"
-msgstr ""
+msgstr "Clave de API no válida"
 
 #: ../komikku/preferences/servers.py:44
 msgid "User Account"
@@ -2143,7 +2150,7 @@ msgstr "Prueba"
 
 #: ../komikku/preferences/servers.py:419 ../komikku/preferences/servers.py:456
 msgid "Edit Server Settings"
-msgstr ""
+msgstr "Editar la configuración del servidor"
 
 #: ../komikku/preferences/trackers.py:36 ../komikku/preferences/trackers.py:88
 #: ../komikku/preferences/trackers.py:118
@@ -2179,7 +2186,7 @@ msgstr "Página guardada correctamente"
 #: ../komikku/reader/ocr_translator.py:149
 #: ../komikku/reader/ocr_translator.py:154
 msgid "Copied to clipboard"
-msgstr ""
+msgstr "Copiado en el portapapeles"
 
 #: ../komikku/reader/pagers/__init__.py:176
 msgid "Failed to sync read progress with server"
@@ -2244,6 +2251,7 @@ msgstr ""
 #: ../komikku/reader/settings.py:43
 msgid "Convert pages to grayscale and invert black and white"
 msgstr ""
+"Convertir las páginas a escala de grises e invertir el blanco y el negro"
 
 #: ../komikku/reader/settings.py:50
 msgid "Sepia"
@@ -2453,11 +2461,11 @@ msgstr "Manhua"
 
 #: ../komikku/servers/bdplus/__init__.py:58
 msgid "Genre"
-msgstr ""
+msgstr "Género"
 
 #: ../komikku/servers/bdplus/__init__.py:59
 msgid "Filter by Genre"
-msgstr ""
+msgstr "Filtrar por género"
 
 #: ../komikku/servers/bilibili/__init__.py:38
 msgid "Price"
@@ -3086,7 +3094,7 @@ msgstr "Contenido para adultos (+18)"
 #: ../komikku/servers/multi/madara/__init__.py:435
 #: ../komikku/servers/shadowmanga/__init__.py:40
 msgid "Whether to show series containing adult content"
-msgstr ""
+msgstr "Si se deben mostrar series con contenido para adultos"
 
 #: ../komikku/servers/mangadex/__init__.py:74
 #: ../komikku/servers/mangafire/__init__.py:127
@@ -3147,15 +3155,15 @@ msgstr "Filtrar por clasificación de contenido"
 
 #: ../komikku/servers/mangafire/__init__.py:146
 msgid "Demographics"
-msgstr ""
+msgstr "Datos demográficos"
 
 #: ../komikku/servers/mangak/__init__.py:80
 msgid "Boy (Shounen + Seinen)"
-msgstr ""
+msgstr "Chico (Shounen + Seinen)"
 
 #: ../komikku/servers/mangak/__init__.py:81
 msgid "Girl (Shoujo + Josei)"
-msgstr ""
+msgstr "Chica (Shoujo + Josei)"
 
 #: ../komikku/servers/mangakawaii/__init__.py:70
 #: ../komikku/servers/mangatube/__init__.py:134
@@ -3221,11 +3229,11 @@ msgstr "Si se muestra el manga con contenido inapropiado"
 
 #: ../komikku/servers/skymangas/__init__.py:65
 msgid "Manfra"
-msgstr ""
+msgstr "Manfra"
 
 #: ../komikku/servers/skymangas/__init__.py:83
 msgid "Kodomo"
-msgstr ""
+msgstr "Kodomo"
 
 #: ../komikku/servers/suwayomi/__init__.py:33
 msgid "Manga reader server"
