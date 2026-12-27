@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: Komikku 0.30.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-12 01:37+0100\n"
-"PO-Revision-Date: 2026-12-26 20:33+0000\n"
+"PO-Revision-Date: 2026-12-27 22:58+0000\n"
 "Last-Translator: thorin <thorin@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/komikku/main/es/>"
 "\n"
@@ -634,7 +634,7 @@ msgstr "Lector"
 
 #: ../data/ui/preferences.blp:278
 msgid "Layout"
-msgstr ""
+msgstr "Disposición"
 
 #: ../data/ui/preferences.blp:281
 msgid "Reading Mode"
