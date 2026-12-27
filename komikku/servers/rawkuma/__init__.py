@@ -3,18 +3,15 @@
 # Author: Valéry Febvre <vfebvre@easter-eggs.com>
 
 from gettext import gettext as _
-import json
 import logging
-from urllib.parse import parse_qs
-from urllib.parse import urlparse
 
-from bs4 import BeautifulSoup
 import requests
 
 from komikku.consts import USER_AGENT
 from komikku.servers import Server
 from komikku.servers.utils import convert_date_string
 from komikku.utils import get_buffer_mime_type
+from komikku.utils import is_number
 
 logger = logging.getLogger(__name__)
 
@@ -23,30 +20,48 @@ class Rawkuma(Server):
     id = 'rawkuma'
     name = 'Rawkuma'
     lang = 'ja'
-    status = 'disabled'
 
     is_nsfw = True
 
     base_url = 'https://rawkuma.net'
-    logo_url = base_url + '/wp-content/uploads/2025/09/ラークマのサイトアイコンHEADER-96x96.png'
-    manga_list_url = base_url + '/wp-admin/admin-ajax.php?action=advanced_search'
-    manga_url = base_url + '/manga/{0}/'
-    chapters_url = base_url + '/wp-admin/admin-ajax.php?action=chapter_list&manga_id={0}&page=1'
-    chapter_url = base_url + '/manga/{0}/{1}/'
-    nonce_url = base_url + '/wp-admin/admin-ajax.php?type=search_form&action=get_nonce'
+    logo_url = base_url + '/favicon.ico'
+
+    api_base_url = base_url + '/api/v1'
+    api_manga_list_url = api_base_url + '/series'
+    api_manga_url = api_base_url + '/series/{0}'
+    api_chapters_url = api_base_url + '/series/{0}/chapters'
+    api_chapter_url = api_base_url + '/series/{0}/chapters/{1}'
+
+    manga_url = base_url + '/series/{0}'
+    chapter_url = base_url + '/series/{0}/chapter/{1}'
 
     filters = [
         {
-            'key': 'types',
+            'key': 'type_',
             'type': 'select',
-            'name': _('Types'),
+            'name': _('Type'),
             'description': _('Filter by Type'),
-            'value_type': 'multiple',
+            'value_type': 'single',
+            'default': '',
             'options': [
-                {'key': 'manga', 'name': _('Manga'), 'default': True},
-                {'key': 'manhwa', 'name': _('Manhwa'), 'default': True},
-                {'key': 'manhua', 'name': _('Manhua'), 'default': True},
-                {'key': 'novel', 'name': _('Novel'), 'default': True},
+                {'key': '', 'name': _('All')},
+                {'key': 'manga', 'name': _('Manga')},
+                {'key': 'manhwa', 'name': _('Manhwa')},
+                {'key': 'manhua', 'name': _('Manhua')},
+            ],
+        },
+        {
+            'key': 'status',
+            'type': 'select',
+            'name': _('Status'),
+            'description': _('Filter by Status'),
+            'value_type': 'single',
+            'default': '',
+            'options': [
+                {'key': '', 'name': _('All')},
+                {'key': 'ongoing', 'name': _('Ongoing')},
+                {'key': 'completed', 'name': _('Completed')},
+                {'key': 'hiatus', 'name': _('Hiatus')},
             ],
         },
     ]
@@ -64,16 +79,25 @@ class Rawkuma(Server):
         """
         assert 'slug' in initial_data, 'Manga slug is missing in initial data'
 
-        r = self.session_get(self.manga_url.format(initial_data['slug']))
+        r = self.session_get(
+            self.api_manga_url.format(initial_data['slug']),
+            headers={
+                'Referer': self.manga_url.format(initial_data['slug'])
+            }
+        )
         if r.status_code != 200:
             return None
 
-        soup = BeautifulSoup(r.text, 'lxml')
+        resp_data = r.json()
+        if resp_data['status'] != 'OK':
+            return None
+
+        resp_data = resp_data['data']
 
         data = initial_data.copy()
         data.update({
             'authors': [],
-            'scanlators': [],  # not available
+            'scanlators': [],
             'genres': [],
             'status': None,
             'synopsis': None,
@@ -81,90 +105,63 @@ class Rawkuma(Server):
             'server_id': self.id,
         })
 
-        success = False
-        for script_element in soup.select('script[type="application/ld+json"]'):
-            script = script_element.string
-            if not script or '"ComicSeries"' not in script:
-                continue
+        data['name'] = resp_data['title']
+        data['cover'] = resp_data['coverUrl']
 
-            details = json.loads(script)
-            success = True
+        if status := resp_data['status']:
+            if status == 'ongoing':
+                data['status'] = 'ongoing'
+            elif status == 'completed':
+                data['status'] = 'complete'
+            elif status == 'hiatus':
+                data['status'] = 'hiatus'
 
-            data['name'] = details['name']
-            data['cover'] = details['image']['url']
+        for genre in resp_data.get('genres', []):
+            data['genres'].append(genre['name'])
+        if type_ := resp_data.get('type'):
+            data['genres'].append(type_.capitalize())
 
-            if status := details.get('creativeWorkStatus'):
-                if status == 'Ongoing':
-                    data['status'] = 'ongoing'
-                elif status == 'Completed':
-                    data['status'] = 'complete'
-                elif status == 'Cancelled':
-                    data['status'] = 'suspended'
-                elif status == 'On Hiatus':
-                    data['status'] = 'hiatus'
-
-            if genres := details.get('genre'):
-                data['genres'] = genres
-
-            if author := details.get('author'):
+        for author in resp_data.get('authors', []):
+            data['authors'].append(author['name'])
+        for author in resp_data.get('artists', []):
+            if author['name'] not in data['authors']:
                 data['authors'].append(author['name'])
-            if author := details.get('illustrator'):
-                if author['name'] not in data['authors']:
-                    data['authors'].append(author['name'])
 
-            data['synopsis'] = details.get('description')
-            if data['synopsis']:
-                data['synopsis'] = data['synopsis'].replace('[&hellip;]', '[…]')
+        if scanlator := resp_data.get('serialization'):
+            data['scanlators'].append(scanlator)
 
-            break
-
-        if not success:
-            logger.error('Failed to retrieved serie data: JSON data not found')
-            return None
+        if synopsis := resp_data.get('synopsis'):
+            data['synopsis'] = synopsis.replace('<hr>', '').strip()
 
         # Chapters
-        if manga_id_element := soup.select_one('#gallery-list'):
-            url = manga_id_element.get('hx-get').strip()
-            manga_id = parse_qs(urlparse(url).query)['manga_id'][0]
-        else:
-            logger.error('Failed to retrieved serie Id')
-            return None
-
-        chapters = self.get_manga_chapters_data(manga_id)
-        if chapters is not None:
-            data['chapters'] = list(reversed(chapters))
-        else:
-            return None
-
-        return data
-
-    def get_manga_chapters_data(self, manga_id):
-        r = self.session_get(self.chapters_url.format(manga_id))
+        r = self.session_get(
+            self.api_chapters_url.format(data['slug']),
+            params={
+                'view': 'index',
+            },
+            headers={
+                'Referer': self.manga_url.format(initial_data['slug']),
+            }
+        )
         if r.status_code != 200:
             return None
 
-        soup = BeautifulSoup(r.text, 'lxml')
+        resp_data = r.json()
+        if resp_data['status'] != 'OK':
+            return None
 
-        chapters = []
-        for element in soup.select('[data-chapter-number]'):
-            a_element = element.a
+        for chapter in reversed(resp_data['data']):
+            num = chapter['number']
+            date = chapter.get('publishedAt')
 
-            num = element.get('data-chapter-number')
-
-            title = a_element.select_one('div > div > div > span').text.strip()
-            if date_element := element.select_one('time'):
-                date = convert_date_string(date_element.get('datetime').split('T')[0], format='%Y-%m-%d')
-            else:
-                date = None
-
-            chapters.append({
-                'slug': a_element.get('href').split('/')[-2],
-                'title': title,
-                'num': num,
-                'date': date,
+            data['chapters'].append({
+                'slug': num,
+                'title': f'Chapter {num}',
+                'num': num if is_number(num) else None,
+                'date': convert_date_string(date.split('T')[0], format='%Y-%m-%d') if date else None,
             })
 
-        return chapters
+        return data
 
     def get_manga_chapter_data(self, manga_slug, manga_name, chapter_slug, chapter_url):
         """
@@ -173,22 +170,26 @@ class Rawkuma(Server):
         Currently, only pages are expected.
         """
         r = self.session_get(
-            self.chapter_url.format(manga_slug, chapter_slug),
+            self.api_chapter_url.format(manga_slug, chapter_slug),
             headers={
                 'Referer': self.manga_url.format(manga_slug),
             })
         if r.status_code != 200:
             return None
 
-        soup = BeautifulSoup(r.text, 'lxml')
+        resp_data = r.json()
+        if resp_data['status'] != 'OK':
+            return None
+
+        resp_data = resp_data['data']
 
         data = {
             'pages': [],
         }
-        for element in soup.select('section > img'):
+        for image in resp_data['images']:
             data['pages'].append({
                 'slug': None,
-                'image': element.get('src'),
+                'image': image['url'],
             })
 
         return data
@@ -216,50 +217,45 @@ class Rawkuma(Server):
             'name': page['image'].split('/')[-1],
         }
 
-    def get_manga_list(self, title=None, types=None, orderby=None):
-        r = self.session_post(
-            self.manga_list_url,
-            data={
-                'nonce': self.get_nonce(),
-                'inclusion': 'OR',
-                'exclusion': 'OR',
-                'page': 1,
-                'genre': '[]',
-                'genre_exclude': '[]',
-                'author': '[]',
-                'artist': '[]',
-                'project': 0,
-                'type': json.dumps(types) or '[]',
-                'status': '[]',
-                'order': 'desc',
-                'orderby': orderby or 'title',
-                'query': title or '',
-            },
+    def get_manga_list(self, term=None, status=None, type_=None, orderby=None):
+        params = {}
+        if term:
+            params['q'] = term
+
+        if status:
+            params['status'] = status
+
+        if type_:
+            params['type'] = type_
+
+        if orderby:
+            params['sort'] = 'updated' if orderby == 'latest' else 'views'
+            params['order'] = 'desc'
+            params['page'] = 1
+
+        params['limit'] = 50
+
+        r = self.session_get(
+            self.api_manga_list_url,
+            params=params,
             headers={
-                'Referer': f'{self.base_url}/library/',
+                'Referer': f'{self.base_url}/',
             }
         )
         if r.status_code != 200:
             return None
 
-        soup = BeautifulSoup(r.text, 'lxml')
+        resp_data = r.json()
+        if resp_data['status'] != 'OK':
+            return None
 
         results = []
-        for element in soup.select('div.rounded-lg'):
-            a_element = element.a
-
-            slug = a_element.get('href').split('/')[-2]
-            name = a_element.img.get('alt')
-            if span_element := element.select_one('div:-soup-contains("Chapter") > span'):
-                last_chapter = span_element.text.strip()
-            else:
-                last_chapter = None
-
+        for item in resp_data['data']:
             results.append({
-                'slug': slug,
-                'name': name,
-                'cover': a_element.img.get('src'),
-                'last_chapter': last_chapter,
+                'slug': item['slug'],
+                'name': item['title'],
+                'cover': item['coverUrl'],
+                'last_chapter': item['latestChapters'][0]['number'] if item.get('latestChapters') else None,
             })
 
         return results
@@ -270,23 +266,11 @@ class Rawkuma(Server):
         """
         return self.manga_url.format(slug)
 
-    def get_nonce(self):
-        r = self.session_get(self.nonce_url)
-        if r.status_code != 200:
-            return None
+    def get_latest_updates(self, status=None, type_=None):
+        return self.get_manga_list(status=status, type_=type_, orderby='latest')
 
-        soup = BeautifulSoup(r.text, 'lxml')
+    def get_most_populars(self, status=None, type_=None):
+        return self.get_manga_list(status=status, type_=type_, orderby='popular')
 
-        if input := soup.select_one('input'):
-            return input.get('value')
-
-        return None
-
-    def get_latest_updates(self, types=None):
-        return self.get_manga_list(types=types, orderby='updated')
-
-    def get_most_populars(self, types=None):
-        return self.get_manga_list(types=types, orderby='popular')
-
-    def search(self, term, types=None):
-        return self.get_manga_list(title=term, types=types)
+    def search(self, term, status=None, type_=None):
+        return self.get_manga_list(term=term, status=status, type_=type_)
